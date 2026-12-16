@@ -1,0 +1,839 @@
+{
+  "question_count": 30,
+  "top_k": 5,
+  "rrf_k": 60,
+  "dense": {
+    "hit_count": 29,
+    "recall_at_k": 0.9666666666666667
+  },
+  "hybrid": {
+    "hit_count": 30,
+    "recall_at_k": 1.0
+  },
+  "rewrite": {
+    "strategy": "step-back",
+    "query_count_total": 60,
+    "query_count_mean": 2.0
+  },
+  "latency_ms": {
+    "dense_mean": 17.69520999902549,
+    "hybrid_mean": 1.686713338131085,
+    "dense_p95": 3.4034999553114176,
+    "hybrid_p95": 2.1129000233486295,
+    "rewrite_mean": 1330.1099833353267,
+    "rewrite_p95": 1828.7706000264734
+  },
+  "cases": [
+    {
+      "id": "q001",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "rag-intro"
+      ],
+      "rewrite_queries": [
+        "RAG 的核心定义和一次完整的工作流程是什么？",
+        "什么是检索增强生成（RAG）技术，其基本定义与一次完整的工作流程包含哪些环节？"
+      ],
+      "dense_chunks": [
+        "rag-intro-0000",
+        "rag-intro-0014",
+        "rag-intro-0005",
+        "rag-intro-0011",
+        "rag-intro-0002"
+      ],
+      "hybrid_chunks": [
+        "rag-intro-0000",
+        "rag-intro-0005",
+        "rag-intro-0014",
+        "system-evaluation-0001",
+        "query-rewriting-0004"
+      ]
+    },
+    {
+      "id": "q002",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "rag-intro"
+      ],
+      "rewrite_queries": [
+        "RAG 与微调分别解决什么问题？应该从哪些角度进行技术选型？",
+        "检索增强生成与模型微调分别适用于解决哪些大模型应用问题？技术选型时应考虑哪些关键因素？"
+      ],
+      "dense_chunks": [
+        "rag-intro-0005",
+        "rag-intro-0011",
+        "rag-intro-0003",
+        "rag-intro-0000",
+        "vector-embedding-0003"
+      ],
+      "hybrid_chunks": [
+        "rag-intro-0005",
+        "query-rewriting-0004",
+        "rag-intro-0000",
+        "vector-embedding-0003",
+        "rag-intro-0011"
+      ]
+    },
+    {
+      "id": "q003",
+      "question_type": "single_hop",
+      "dense_hit": false,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "rag-quickstart"
+      ],
+      "rewrite_queries": [
+        "教程中的四步 RAG 最小可行系统包含哪些阶段？",
+        "检索增强生成（RAG）的最小可行系统通常由哪几个阶段或步骤构成？"
+      ],
+      "dense_chunks": [
+        "rag-intro-0011",
+        "rag-intro-0012",
+        "rag-intro-0000",
+        "rag-intro-0014",
+        "rag-intro-0015"
+      ],
+      "hybrid_chunks": [
+        "rag-intro-0011",
+        "rag-intro-0012",
+        "rag-intro-0000",
+        "rag-quickstart-0004",
+        "knowledge-graph-rag-0002"
+      ]
+    },
+    {
+      "id": "q004",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "data-loading"
+      ],
+      "rewrite_queries": [
+        "RAG 文档加载器需要承担哪些主要职责？",
+        "在检索增强生成（RAG）系统中，文档加载器的定义、作用及其需要承担的主要功能职责是什么？"
+      ],
+      "dense_chunks": [
+        "data-loading-0000",
+        "data-loading-0004",
+        "rag-intro-0011",
+        "rag-intro-0014",
+        "data-loading-0002"
+      ],
+      "hybrid_chunks": [
+        "data-loading-0000",
+        "data-loading-0004",
+        "rag-intro-0000",
+        "vector-database-0007",
+        "data-loading-0002"
+      ]
+    },
+    {
+      "id": "q005",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "data-loading"
+      ],
+      "rewrite_queries": [
+        "Unstructured 能够把复杂文档解析成哪些类型的元素？",
+        "Unstructured 文档解析工具（partition）的功能是什么，它能把文档拆解为哪些结构化元素类型？"
+      ],
+      "dense_chunks": [
+        "data-loading-0005",
+        "data-loading-0010",
+        "text-chunking-0013",
+        "data-loading-0013",
+        "data-loading-0012"
+      ],
+      "hybrid_chunks": [
+        "data-loading-0010",
+        "data-loading-0005",
+        "text-chunking-0013",
+        "data-loading-0012",
+        "data-loading-0009"
+      ]
+    },
+    {
+      "id": "q006",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "rewrite_queries": [
+        "文本分块为什么会影响 RAG 的检索质量？",
+        "为什么文本分块策略会影响检索增强生成（RAG）系统中检索结果的质量与相关性？"
+      ],
+      "dense_chunks": [
+        "text-chunking-0000",
+        "text-chunking-0002",
+        "knowledge-graph-rag-0001",
+        "knowledge-graph-rag-0000",
+        "system-evaluation-0003"
+      ],
+      "hybrid_chunks": [
+        "text-chunking-0000",
+        "text-chunking-0002",
+        "data-loading-0000",
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0001"
+      ]
+    },
+    {
+      "id": "q007",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "rewrite_queries": [
+        "固定大小分块和递归字符分块有什么差异？",
+        "文本切分（chunking）中常见的分块策略有哪些，它们分别依据什么规则划分文本、各有何特点与适用场景？"
+      ],
+      "dense_chunks": [
+        "text-chunking-0004",
+        "text-chunking-0006",
+        "text-chunking-0007",
+        "text-chunking-0005",
+        "text-chunking-0000"
+      ],
+      "hybrid_chunks": [
+        "text-chunking-0004",
+        "text-chunking-0005",
+        "text-chunking-0000",
+        "text-chunking-0006",
+        "milvus-practice-0004"
+      ]
+    },
+    {
+      "id": "q008",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "rewrite_queries": [
+        "语义分块的基本思路是什么？它和固定大小分块的差别在哪里？",
+        "文本切分（chunking）有哪些常见方法，语义分块的原理是什么，与固定大小分块有何区别？"
+      ],
+      "dense_chunks": [
+        "text-chunking-0009",
+        "text-chunking-0007",
+        "text-chunking-0000",
+        "text-chunking-0008",
+        "text-chunking-0002"
+      ],
+      "hybrid_chunks": [
+        "text-chunking-0007",
+        "text-chunking-0000",
+        "text-chunking-0009",
+        "text-chunking-0002",
+        "text-chunking-0004"
+      ]
+    },
+    {
+      "id": "q009",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "rewrite_queries": [
+        "基于文档结构的分块为什么适合标题、表格或代码较多的资料？",
+        "基于文档结构的分块方法是什么，它为什么比固定长度分块更适合包含标题、表格、代码等结构化内容的资料？"
+      ],
+      "dense_chunks": [
+        "text-chunking-0012",
+        "text-chunking-0013",
+        "text-chunking-0000",
+        "text-chunking-0011",
+        "text-chunking-0015"
+      ],
+      "hybrid_chunks": [
+        "text-chunking-0012",
+        "text-chunking-0011",
+        "rag-intro-0000",
+        "text-chunking-0013",
+        "text-chunking-0000"
+      ]
+    },
+    {
+      "id": "q010",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-embedding"
+      ],
+      "rewrite_queries": [
+        "Embedding 在 RAG 系统中承担什么作用？",
+        "RAG（检索增强生成）系统的基本工作原理是什么，其中 Embedding（文本向量化）技术在其中起到什么作用？"
+      ],
+      "dense_chunks": [
+        "vector-embedding-0001",
+        "vector-embedding-0002",
+        "vector-embedding-0003",
+        "rag-intro-0000",
+        "rag-intro-0011"
+      ],
+      "hybrid_chunks": [
+        "vector-embedding-0001",
+        "rag-intro-0000",
+        "vector-embedding-0002",
+        "rag-intro-0005",
+        "vector-embedding-0003"
+      ]
+    },
+    {
+      "id": "q011",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-embedding"
+      ],
+      "rewrite_queries": [
+        "选择 Embedding 模型时应该关注哪些评估维度？",
+        "如何评估和比较文本嵌入（Embedding）模型的质量，通常需要从哪些维度和基准指标来衡量？"
+      ],
+      "dense_chunks": [
+        "vector-embedding-0006",
+        "vector-embedding-0002",
+        "vector-embedding-0004",
+        "vector-embedding-0007",
+        "system-evaluation-0006"
+      ],
+      "hybrid_chunks": [
+        "vector-embedding-0006",
+        "vector-embedding-0002",
+        "vector-embedding-0007",
+        "system-evaluation-0006",
+        "system-evaluation-0001"
+      ]
+    },
+    {
+      "id": "q012",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-database"
+      ],
+      "rewrite_queries": [
+        "向量数据库与传统数据库分别适合保存和查询什么类型的数据？",
+        "向量数据库与传统关系型数据库在数据存储结构、索引方式和查询模式上有何差异，各自适用于哪些类型的数据与应用场景？"
+      ],
+      "dense_chunks": [
+        "vector-database-0002",
+        "vector-database-0001",
+        "vector-database-0000",
+        "vector-database-0003",
+        "hybrid-search-0002"
+      ],
+      "hybrid_chunks": [
+        "vector-database-0001",
+        "vector-database-0002",
+        "vector-database-0003",
+        "vector-database-0000",
+        "hybrid-search-0002"
+      ]
+    },
+    {
+      "id": "q013",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-database"
+      ],
+      "rewrite_queries": [
+        "向量数据库执行相似度检索的大致过程是什么？",
+        "向量数据库的基本原理是什么，它是如何对数据向量执行相似度检索的？"
+      ],
+      "dense_chunks": [
+        "vector-database-0000",
+        "vector-database-0002",
+        "vector-database-0001",
+        "milvus-practice-0009",
+        "vector-database-0003"
+      ],
+      "hybrid_chunks": [
+        "vector-database-0000",
+        "vector-database-0001",
+        "vector-database-0002",
+        "vector-database-0006",
+        "rag-intro-0000"
+      ]
+    },
+    {
+      "id": "q014",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-database"
+      ],
+      "rewrite_queries": [
+        "使用 FAISS 做本地向量存储时，保存和加载索引需要注意什么？",
+        "FAISS 索引的保存与加载机制是什么，包括索引序列化方法、维度与元数据的保留以及加载时的注意事项？"
+      ],
+      "dense_chunks": [
+        "vector-database-0006",
+        "vector-database-0005",
+        "vector-database-0008",
+        "vector-database-0007",
+        "vector-database-0004"
+      ],
+      "hybrid_chunks": [
+        "vector-database-0006",
+        "vector-database-0005",
+        "vector-database-0008",
+        "vector-database-0007",
+        "vector-database-0004"
+      ]
+    },
+    {
+      "id": "q015",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "milvus-practice"
+      ],
+      "rewrite_queries": [
+        "Milvus 中 Collection、Index 和 Search 分别承担什么职责？",
+        "向量数据库中 Collection、Index 和 Search 分别承担什么职责？"
+      ],
+      "dense_chunks": [
+        "milvus-practice-0003",
+        "milvus-practice-0023",
+        "milvus-practice-0008",
+        "vector-database-0000",
+        "milvus-practice-0006"
+      ],
+      "hybrid_chunks": [
+        "milvus-practice-0005",
+        "milvus-practice-0003",
+        "milvus-practice-0006",
+        "vector-database-0002",
+        "milvus-practice-0008"
+      ]
+    },
+    {
+      "id": "q016",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "milvus-practice"
+      ],
+      "rewrite_queries": [
+        "在 Windows 上运行教程中的 Milvus 实践需要经过哪些准备和验证步骤？",
+        "在 Windows 系统上部署并运行 Milvus 向量数据库环境，需要完成哪些前置准备与验证步骤？"
+      ],
+      "dense_chunks": [
+        "milvus-practice-0000",
+        "milvus-practice-0002",
+        "milvus-practice-0001",
+        "hybrid-search-0007",
+        "milvus-practice-0023"
+      ],
+      "hybrid_chunks": [
+        "milvus-practice-0000",
+        "milvus-practice-0002",
+        "milvus-practice-0001",
+        "system-evaluation-0002",
+        "knowledge-graph-rag-0008"
+      ]
+    },
+    {
+      "id": "q017",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "hybrid-search"
+      ],
+      "rewrite_queries": [
+        "稀疏向量和密集向量各自擅长处理什么类型的匹配？",
+        "在信息检索与向量表示中，稀疏向量与密集向量各自适用于哪类匹配任务（如基于词项的精确匹配与基于语义的相似匹配）？"
+      ],
+      "dense_chunks": [
+        "hybrid-search-0000",
+        "hybrid-search-0002",
+        "hybrid-search-0001",
+        "hybrid-search-0003",
+        "hybrid-search-0015"
+      ],
+      "hybrid_chunks": [
+        "hybrid-search-0000",
+        "hybrid-search-0003",
+        "hybrid-search-0002",
+        "hybrid-search-0004",
+        "hybrid-search-0001"
+      ]
+    },
+    {
+      "id": "q018",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "hybrid-search"
+      ],
+      "rewrite_queries": [
+        "混合检索为什么要融合稀疏检索和密集检索？常见的融合思路是什么？",
+        "信息检索中基于词项匹配的稀疏检索与基于向量语义匹配的密集检索各自的优势与局限是什么，如何将二者结合以提升检索效果？"
+      ],
+      "dense_chunks": [
+        "hybrid-search-0004",
+        "hybrid-search-0000",
+        "hybrid-search-0005",
+        "hybrid-search-0003",
+        "hybrid-search-0020"
+      ],
+      "hybrid_chunks": [
+        "hybrid-search-0004",
+        "hybrid-search-0000",
+        "hybrid-search-0003",
+        "hybrid-search-0005",
+        "hybrid-search-0020"
+      ]
+    },
+    {
+      "id": "q019",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "hybrid-search"
+      ],
+      "rewrite_queries": [
+        "教程中的 BGE-M3 双向量实践为什么需要同时生成两类向量？",
+        "BGE-M3 模型为什么需要同时生成稠密向量与稀疏/多向量这两类向量表示？"
+      ],
+      "dense_chunks": [
+        "hybrid-search-0010",
+        "milvus-practice-0012",
+        "hybrid-search-0000",
+        "milvus-practice-0011",
+        "hybrid-search-0002"
+      ],
+      "hybrid_chunks": [
+        "hybrid-search-0010",
+        "milvus-practice-0012",
+        "milvus-practice-0011",
+        "hybrid-search-0000",
+        "milvus-practice-0000"
+      ]
+    },
+    {
+      "id": "q020",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-construction"
+      ],
+      "rewrite_queries": [
+        "文本到元数据过滤器要解决什么问题？",
+        "什么是文本到元数据过滤器（text-to-metadata filter），它的核心功能、工作原理和典型应用场景是什么？"
+      ],
+      "dense_chunks": [
+        "query-construction-0011",
+        "query-rewriting-0003",
+        "query-construction-0000",
+        "text-chunking-0000",
+        "query-construction-0001"
+      ],
+      "hybrid_chunks": [
+        "query-construction-0011",
+        "query-construction-0000",
+        "query-construction-0001",
+        "query-rewriting-0003",
+        "query-rewriting-0007"
+      ]
+    },
+    {
+      "id": "q021",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-construction"
+      ],
+      "rewrite_queries": [
+        "文本到 Cypher 的基本原理是什么？它适合查询哪类知识？",
+        "自然语言转图查询语言（Cypher）的技术原理是什么，适用于哪类知识查询？"
+      ],
+      "dense_chunks": [
+        "query-construction-0011",
+        "query-construction-0010",
+        "knowledge-graph-rag-0005",
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0003"
+      ],
+      "hybrid_chunks": [
+        "query-construction-0011",
+        "knowledge-graph-rag-0004",
+        "query-construction-0010",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0000"
+      ]
+    },
+    {
+      "id": "q022",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "rewrite_queries": [
+        "Multi-query 查询分解如何帮助系统处理复杂问题？",
+        "在多查询分解（multi-query）机制中，把一个复杂问题拆分为多个子查询是如何改善信息检索与问答系统处理复杂问题的效果的？"
+      ],
+      "dense_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0000",
+        "rag-intro-0003",
+        "query-rewriting-0006",
+        "query-rewriting-0007"
+      ],
+      "hybrid_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0000",
+        "query-rewriting-0005",
+        "query-rewriting-0006",
+        "query-rewriting-0007"
+      ]
+    },
+    {
+      "id": "q023",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "rewrite_queries": [
+        "Step-Back Prompting 在 RAG 查询中有什么用途？",
+        "Step-Back Prompting 的基本原理是什么，它在检索增强生成（RAG）的查询改写与检索过程中能起到什么作用？"
+      ],
+      "dense_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0005",
+        "query-rewriting-0014",
+        "rag-intro-0003",
+        "rag-intro-0012"
+      ],
+      "hybrid_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0005",
+        "query-rewriting-0014",
+        "rag-intro-0000",
+        "rag-intro-0012"
+      ]
+    },
+    {
+      "id": "q024",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "rewrite_queries": [
+        "HyDE 的基本思路是什么？它如何影响向量检索？",
+        "HyDE（假设性文档嵌入）方法的核心原理是什么，它如何改变查询表示并影响向量检索的效果？"
+      ],
+      "dense_chunks": [
+        "query-rewriting-0006",
+        "query-rewriting-0005",
+        "hybrid-search-0000",
+        "hybrid-search-0005",
+        "hybrid-search-0001"
+      ],
+      "hybrid_chunks": [
+        "query-rewriting-0005",
+        "query-rewriting-0006",
+        "hybrid-search-0000",
+        "query-rewriting-0007",
+        "text-chunking-0000"
+      ]
+    },
+    {
+      "id": "q025",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "rewrite_queries": [
+        "查询路由器应该根据哪些信息选择不同的检索链？",
+        "在智能检索或多路召回系统中，路由器（查询路由）如何依据查询特征、数据源特性与系统配置等信息，动态选择合适的检索链路或工具？"
+      ],
+      "dense_chunks": [
+        "query-rewriting-0007",
+        "query-rewriting-0013",
+        "query-rewriting-0006",
+        "rag-intro-0003",
+        "query-construction-0001"
+      ],
+      "hybrid_chunks": [
+        "query-rewriting-0006",
+        "query-rewriting-0007",
+        "query-rewriting-0013",
+        "query-rewriting-0009",
+        "rag-intro-0011"
+      ]
+    },
+    {
+      "id": "q026",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "system-evaluation"
+      ],
+      "rewrite_queries": [
+        "RAG 评估三元组包含哪些部分？",
+        "检索增强生成（RAG）系统的评估指标体系中，核心的三个评估维度（三元组）分别是什么？"
+      ],
+      "dense_chunks": [
+        "system-evaluation-0000",
+        "system-evaluation-0001",
+        "system-evaluation-0009",
+        "system-evaluation-0003",
+        "system-evaluation-0005"
+      ],
+      "hybrid_chunks": [
+        "system-evaluation-0000",
+        "system-evaluation-0001",
+        "system-evaluation-0005",
+        "system-evaluation-0003",
+        "system-evaluation-0009"
+      ]
+    },
+    {
+      "id": "q027",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "system-evaluation"
+      ],
+      "rewrite_queries": [
+        "检索评估和响应评估分别检查什么？",
+        "在检索增强生成系统中，检索环节与响应生成环节的评估各自关注哪些指标和内容？"
+      ],
+      "dense_chunks": [
+        "system-evaluation-0001",
+        "system-evaluation-0005",
+        "system-evaluation-0003",
+        "system-evaluation-0000",
+        "system-evaluation-0002"
+      ],
+      "hybrid_chunks": [
+        "system-evaluation-0001",
+        "system-evaluation-0005",
+        "system-evaluation-0000",
+        "system-evaluation-0002",
+        "system-evaluation-0003"
+      ]
+    },
+    {
+      "id": "q028",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "knowledge-graph-rag"
+      ],
+      "rewrite_queries": [
+        "传统文本块 RAG 在跨文档关系和全局问题上有哪些局限？",
+        "检索文本分块（chunking）在检索增强生成中的作用与局限，以及基于知识图谱/图结构的 RAG 方法如何解决跨文档多跳推理和全局性问答问题"
+      ],
+      "dense_chunks": [
+        "knowledge-graph-rag-0001",
+        "knowledge-graph-rag-0000",
+        "text-chunking-0000",
+        "rag-intro-0007",
+        "knowledge-graph-rag-0002"
+      ],
+      "hybrid_chunks": [
+        "knowledge-graph-rag-0001",
+        "knowledge-graph-rag-0000",
+        "text-chunking-0000",
+        "knowledge-graph-rag-0002",
+        "vector-embedding-0002"
+      ]
+    },
+    {
+      "id": "q029",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "knowledge-graph-rag"
+      ],
+      "rewrite_queries": [
+        "Graph RAG 的通用架构通常包含哪些阶段？",
+        "知识图谱增强的大语言模型检索生成（Graph RAG）系统的一般处理流程包含哪些关键环节？"
+      ],
+      "dense_chunks": [
+        "knowledge-graph-rag-0003",
+        "knowledge-graph-rag-0002",
+        "knowledge-graph-rag-0000",
+        "rag-intro-0001",
+        "knowledge-graph-rag-0004"
+      ],
+      "hybrid_chunks": [
+        "knowledge-graph-rag-0003",
+        "knowledge-graph-rag-0002",
+        "knowledge-graph-rag-0000",
+        "rag-intro-0001",
+        "rag-intro-0012"
+      ]
+    },
+    {
+      "id": "q030",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "hybrid-search",
+        "knowledge-graph-rag"
+      ],
+      "rewrite_queries": [
+        "LightRAG 相比传统向量 RAG 增加了哪些能力？这些能力适合解决什么问题？",
+        "LightRAG在基础向量检索增强生成（RAG）之上引入了哪些核心机制，这些机制主要适用于解决哪些复杂的检索与问答问题？"
+      ],
+      "dense_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0014",
+        "vector-database-0001",
+        "knowledge-graph-rag-0000",
+        "rag-intro-0000"
+      ],
+      "hybrid_chunks": [
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0006",
+        "rag-intro-0014",
+        "query-rewriting-0004",
+        "vector-database-0001"
+      ]
+    }
+  ]
+}

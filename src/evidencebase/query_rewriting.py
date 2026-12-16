@@ -1,0 +1,67 @@
+from __future__ import annotations
+
+import re
+from typing import Literal
+
+from evidencebase.generation import QwenChatProvider
+
+
+RewriteStrategy = Literal["original", "multi-query", "step-back"]
+
+
+def _clean_query(line: str) -> str:
+    return re.sub(r"^(?:[-*•]|\d+[.)])\s*", "", line).strip()
+
+
+class QwenQueryRewriter:
+    def __init__(self, chat_provider: QwenChatProvider, max_queries: int = 3) -> None:
+        self.chat_provider = chat_provider
+        self.max_queries = max_queries
+
+    @classmethod
+    def from_env(cls) -> "QwenQueryRewriter":
+        return cls(QwenChatProvider.from_env())
+
+    def rewrite(self, question: str, strategy: RewriteStrategy) -> list[str]:
+        if strategy == "original":
+            return [question]
+        if strategy == "multi-query":
+            response = self.chat_provider.complete(
+                system_prompt=(
+                    "你是检索查询改写器。请根据用户问题生成三个互补的检索问题。"
+                    "每行只输出一个问题，不要编号、解释或 Markdown。"
+                ),
+                user_prompt=question,
+            )
+            queries = [
+                _clean_query(line)
+                for line in response.splitlines()
+                if _clean_query(line)
+            ]
+            return _unique_queries([question, *queries])[: self.max_queries]
+        if strategy == "step-back":
+            response = self.chat_provider.complete(
+                system_prompt=(
+                    "你是检索查询改写器。请把用户问题改写成一个更一般的背景问题，"
+                    "保留回答原问题所需的核心概念。只输出一行问题，不要解释或 Markdown。"
+                ),
+                user_prompt=question,
+            )
+            queries = [
+                _clean_query(line)
+                for line in response.splitlines()
+                if _clean_query(line)
+            ]
+            return _unique_queries([question, *queries])[:2]
+        raise ValueError(f"unsupported rewrite strategy: {strategy}")
+
+
+def _unique_queries(queries: list[str]) -> list[str]:
+    seen: set[str] = set()
+    unique = []
+    for query in queries:
+        normalized = query.strip()
+        if normalized and normalized not in seen:
+            seen.add(normalized)
+            unique.append(normalized)
+    return unique

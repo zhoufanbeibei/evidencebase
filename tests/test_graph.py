@@ -1,0 +1,195 @@
+from pathlib import Path
+
+from evidencebase.graph import QwenGraphExtractor
+from evidencebase.graph import SQLiteGraphIndex
+from evidencebase.graph import build_graph
+from evidencebase.graph import entity_aliases
+from evidencebase.graph import export_neo4j_cypher
+from evidencebase.graph import Neo4jGraphIndex
+from evidencebase.graph import normalize_name
+
+
+class FakeChatProvider:
+    def __init__(self, response: str) -> None:
+        self.response = response
+
+    def complete(self, system_prompt: str, user_prompt: str, **kwargs) -> str:
+        return self.response
+
+
+class FakePlanner:
+    def __init__(self, entities: list[str]) -> None:
+        self.entities = entities
+
+    def extract_entities(self, question: str) -> list[str]:
+        return self.entities
+
+
+def _chunk(chunk_id: str, text: str, index: int) -> dict:
+    return {
+        "chunk_id": chunk_id,
+        "document_id": "doc-1",
+        "title": "Graph test",
+        "source_url": "https://example.com/graph",
+        "text": text,
+        "chunk_index": index,
+        "heading_path": ["Test"],
+    }
+
+
+def test_normalize_name_removes_spaces_and_case() -> None:
+    assert normalize_name("  RAG System ") == "ragsystem"
+
+
+def test_entity_aliases_include_acronym() -> None:
+    assert entity_aliases("Retrieval Augmented Generation") == [
+        "retrievalaugmentedgeneration",
+        "rag",
+    ]
+
+
+def test_graph_extractor_parses_json_response() -> None:
+    provider = FakeChatProvider(
+        '{"entities":[{"name":"RAG","type":"method"}],'
+        '"relations":[{"source":"RAG","target":"LLM",'
+        '"type":"uses"}]}'
+    )
+
+    result = QwenGraphExtractor(provider).extract("RAG uses LLM")
+
+    assert result["entities"] == [{"name": "RAG", "type": "method"}]
+    assert result["relations"][0]["type"] == "uses"
+
+
+def test_sqlite_graph_index_replaces_document_and_searches_mentions(tmp_path: Path) -> None:
+    index = SQLiteGraphIndex(tmp_path / "graph.db", recreate=True)
+    chunks = [
+        _chunk("doc-1-0000", "RAG uses LLM for grounded answers.", 0),
+        _chunk("doc-1-0001", "LLM generates grounded answers.", 1),
+    ]
+    extraction = {
+        "entities": [
+            {"name": "RAG", "type": "method"},
+            {"name": "LLM", "type": "model"},
+        ],
+        "relations": [
+            {"source": "RAG", "target": "LLM", "type": "uses"},
+        ],
+    }
+    index.replace_document("doc-1", chunks, extraction)
+
+    hits = index.search("How does RAG use LLM?", FakePlanner(["RAG"]))
+
+    assert hits
+    assert hits[0]["entity"]["chunk_id"] == "doc-1-0000"
+    assert any(hit["entity"]["chunk_id"] == "doc-1-0001" for hit in hits)
+    assert index.counts() == {
+        "documents": 1,
+        "chunks": 2,
+        "entities": 2,
+        "relations": 1,
+    }
+    index.close()
+
+
+def test_build_graph_reuses_extraction_cache(tmp_path: Path, monkeypatch) -> None:
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks_path.write_text(
+        '{"chunk_id":"doc-1-0000","document_id":"doc-1",'
+        '"title":"Test","source_url":"https://example.com",'
+        '"text":"RAG uses LLM.","chunk_index":0,"heading_path":[]}'
+        + "\n",
+        encoding="utf-8",
+    )
+
+    class FakeExtractor:
+        calls = 0
+
+        def extract(self, text: str) -> dict:
+            FakeExtractor.calls += 1
+            return {
+                "entities": [
+                    {"name": "RAG", "type": "method"},
+                    {"name": "LLM", "type": "model"},
+                ],
+                "relations": [
+                    {"source": "RAG", "target": "LLM", "type": "uses"}
+                ],
+            }
+
+    monkeypatch.setattr(
+        "evidencebase.graph.QwenGraphExtractor.from_env",
+        lambda: FakeExtractor(),
+    )
+    graph_db = tmp_path / "graph.db"
+
+    first = build_graph(chunks_path, graph_db, recreate=True)
+    second = build_graph(chunks_path, graph_db, recreate=True)
+
+    assert first["documents_extracted"] == 1
+    assert first["documents_cached"] == 0
+    assert second["documents_extracted"] == 0
+    assert second["documents_cached"] == 1
+    assert FakeExtractor.calls == 1
+
+
+def test_export_neo4j_cypher_writes_graph_entities_and_relations(tmp_path: Path) -> None:
+    graph_db = tmp_path / "graph.db"
+    index = SQLiteGraphIndex(graph_db, recreate=True)
+    index.replace_document(
+        "doc-1",
+        [_chunk("doc-1-0000", "RAG uses LLM.", 0)],
+        {
+            "entities": [
+                {"name": "RAG", "type": "method"},
+                {"name": "LLM", "type": "model"},
+            ],
+            "relations": [
+                {"source": "RAG", "target": "LLM", "type": "uses"}
+            ],
+        },
+    )
+    index.close()
+
+    output = tmp_path / "export.cypher"
+    counts = export_neo4j_cypher(graph_db, output)
+    content = output.read_text(encoding="utf-8")
+
+    assert counts == {"entities": 2, "chunks": 1, "mentions": 2, "relations": 1}
+    assert "CREATE CONSTRAINT" in content
+    assert "MERGE (s)-[r:RELATED_TO" in content
+
+
+def test_neo4j_graph_index_maps_driver_records() -> None:
+    class Session:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def run(self, query, **parameters):
+            return [
+                {
+                    "chunk_id": "doc-1-0000",
+                    "document_id": "doc-1",
+                    "title": "Test",
+                    "source_url": "https://example.com",
+                    "text": "Evidence",
+                    "chunk_index": 0,
+                    "entities": ["RAG"],
+                    "score": 2,
+                }
+            ]
+
+    class Driver:
+        def session(self, database):
+            return Session()
+
+        def close(self):
+            pass
+
+    hits = Neo4jGraphIndex(Driver()).search("RAG", FakePlanner(["RAG"]))
+
+    assert hits[0]["entity"]["chunk_id"] == "doc-1-0000"
+    assert hits[0]["graph_entities"] == ["RAG"]

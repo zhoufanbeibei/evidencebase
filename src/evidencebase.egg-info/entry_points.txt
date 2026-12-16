@@ -1,0 +1,2 @@
+[console_scripts]
+evidencebase = evidencebase.__main__:main

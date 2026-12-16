@@ -1,0 +1,951 @@
+{
+  "question_count": 30,
+  "top_k": 5,
+  "graph": {
+    "hit_count": 22,
+    "recall_at_k": 0.7333333333333333
+  },
+  "latency_ms": {
+    "graph_mean": 1202.2349400018963,
+    "graph_p95": 1637.4271000386216,
+    "graph_augmented_mean": 139.8990366627307,
+    "graph_augmented_p95": 237.61529999319464
+  },
+  "cases": [
+    {
+      "id": "q001",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "rag-intro"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "RAG",
+        "工作流程",
+        "核心定义",
+        "检索增强生成",
+        "的核心定义和一次完整的工作流程是什么"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "rag-intro-0000",
+        "knowledge-graph-rag-0006",
+        "rag-intro-0014",
+        "rag-intro-0005",
+        "knowledge-graph-rag-0005"
+      ]
+    },
+    {
+      "id": "q002",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "rag-intro"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "RAG",
+        "与微调分别解决什么问题",
+        "应该从哪些角度进行技术选型",
+        "微调",
+        "技术选型"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "rag-intro-0000",
+        "rag-intro-0005",
+        "knowledge-graph-rag-0006",
+        "rag-intro-0011",
+        "knowledge-graph-rag-0005"
+      ]
+    },
+    {
+      "id": "q003",
+      "question_type": "single_hop",
+      "graph_hit": false,
+      "expected_source_ids": [
+        "rag-quickstart"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "RAG",
+        "四步 RAG 最小可行系统",
+        "教程",
+        "教程中的四步",
+        "最小可行系统",
+        "最小可行系统包含哪些阶段"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "rag-intro-0000",
+        "rag-intro-0012",
+        "rag-intro-0011",
+        "knowledge-graph-rag-0006",
+        "rag-quickstart-0004"
+      ]
+    },
+    {
+      "id": "q004",
+      "question_type": "single_hop",
+      "graph_hit": false,
+      "expected_source_ids": [
+        "data-loading"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "RAG",
+        "RAG 文档加载器",
+        "文档加载器",
+        "文档加载器需要承担哪些主要职责"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "data-loading-0000",
+        "knowledge-graph-rag-0006",
+        "data-loading-0004",
+        "rag-intro-0000",
+        "vector-database-0007"
+      ]
+    },
+    {
+      "id": "q005",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "data-loading"
+      ],
+      "graph_chunks": [
+        "data-loading-0010",
+        "data-loading-0012",
+        "data-loading-0013",
+        "data-loading-0002",
+        "data-loading-0005"
+      ],
+      "graph_entities": [
+        "Unstructured",
+        "能够把复杂文档解析成哪些类型的元素"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "data-loading-0010",
+        "data-loading-0005",
+        "data-loading-0013",
+        "data-loading-0012",
+        "text-chunking-0013"
+      ]
+    },
+    {
+      "id": "q006",
+      "question_type": "single_hop",
+      "graph_hit": false,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "RAG",
+        "文本分块",
+        "文本分块为什么会影响",
+        "检索质量",
+        "的检索质量"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "text-chunking-0000",
+        "knowledge-graph-rag-0006",
+        "text-chunking-0002",
+        "rag-intro-0000",
+        "data-loading-0000"
+      ]
+    },
+    {
+      "id": "q007",
+      "question_type": "comparison",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "graph_chunks": [
+        "text-chunking-0004",
+        "text-chunking-0005",
+        "text-chunking-0002",
+        "text-chunking-0003",
+        "text-chunking-0006"
+      ],
+      "graph_entities": [
+        "固定大小分块",
+        "固定大小分块和递归字符分块有什么差异",
+        "递归字符分块"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "text-chunking-0005",
+        "text-chunking-0004",
+        "text-chunking-0006",
+        "text-chunking-0007",
+        "text-chunking-0002"
+      ]
+    },
+    {
+      "id": "q008",
+      "question_type": "comparison",
+      "graph_hit": false,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "graph_chunks": [
+        "vector-embedding-0001",
+        "vector-embedding-0000",
+        "rag-intro-0000",
+        "vector-embedding-0002",
+        "vector-embedding-0005"
+      ],
+      "graph_entities": [
+        "分块大小",
+        "句子边界",
+        "固定大小分块",
+        "嵌入向量",
+        "嵌入模型",
+        "文本分块",
+        "文档分块",
+        "检索增强生成",
+        "相似度计算",
+        "相似度阈值",
+        "语义分块",
+        "重叠窗口"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "text-chunking-0007",
+        "vector-embedding-0001",
+        "text-chunking-0002",
+        "vector-embedding-0000",
+        "text-chunking-0009"
+      ]
+    },
+    {
+      "id": "q009",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "graph_chunks": [
+        "text-chunking-0004",
+        "text-chunking-0005",
+        "text-chunking-0007",
+        "rag-intro-0011",
+        "rag-quickstart-0006"
+      ],
+      "graph_entities": [
+        "代码",
+        "分块",
+        "基于文档结构的分块",
+        "基于文档结构的分块为什么适合标题",
+        "文档结构",
+        "标题",
+        "表格",
+        "表格或代码较多的资料"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "text-chunking-0012",
+        "text-chunking-0004",
+        "text-chunking-0011",
+        "text-chunking-0005",
+        "rag-intro-0000"
+      ]
+    },
+    {
+      "id": "q010",
+      "question_type": "single_hop",
+      "graph_hit": false,
+      "expected_source_ids": [
+        "vector-embedding"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "Embedding",
+        "RAG",
+        "RAG 系统",
+        "系统中承担什么作用"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "rag-intro-0000",
+        "vector-embedding-0001",
+        "knowledge-graph-rag-0006",
+        "vector-embedding-0002",
+        "knowledge-graph-rag-0005"
+      ]
+    },
+    {
+      "id": "q011",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "vector-embedding"
+      ],
+      "graph_chunks": [
+        "rag-quickstart-0008",
+        "hybrid-search-0006",
+        "rag-quickstart-0005",
+        "vector-embedding-0000",
+        "hybrid-search-0000"
+      ],
+      "graph_entities": [
+        "Embedding",
+        "Embedding模型",
+        "模型时应该关注哪些评估维度",
+        "评估维度",
+        "选择"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "vector-embedding-0006",
+        "rag-quickstart-0008",
+        "vector-embedding-0007",
+        "hybrid-search-0006",
+        "system-evaluation-0001"
+      ]
+    },
+    {
+      "id": "q012",
+      "question_type": "comparison",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "vector-database"
+      ],
+      "graph_chunks": [
+        "vector-database-0000",
+        "vector-database-0002",
+        "vector-embedding-0001",
+        "vector-database-0001",
+        "rag-intro-0011"
+      ],
+      "graph_entities": [
+        "传统数据库",
+        "向量数据库",
+        "向量数据库与传统数据库分别适合保存和查询什么类型的数据"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "vector-database-0002",
+        "vector-database-0001",
+        "vector-database-0000",
+        "vector-database-0003",
+        "vector-embedding-0001"
+      ]
+    },
+    {
+      "id": "q013",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "vector-database"
+      ],
+      "graph_chunks": [
+        "vector-database-0000",
+        "vector-embedding-0001",
+        "rag-intro-0000",
+        "vector-database-0002",
+        "vector-embedding-0000"
+      ],
+      "graph_entities": [
+        "HNSW",
+        "余弦相似度",
+        "内积",
+        "向量嵌入",
+        "向量数据库",
+        "向量索引",
+        "嵌入模型",
+        "查询向量",
+        "欧氏距离",
+        "相似度检索",
+        "距离度量",
+        "近似最近邻搜索(ANN)"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "vector-database-0000",
+        "vector-database-0002",
+        "vector-database-0001",
+        "vector-embedding-0001",
+        "vector-database-0006"
+      ]
+    },
+    {
+      "id": "q014",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "vector-database"
+      ],
+      "graph_chunks": [
+        "vector-database-0004",
+        "vector-database-0005",
+        "milvus-practice-0006",
+        "rag-intro-0000",
+        "vector-database-0000"
+      ],
+      "graph_entities": [
+        "FAISS",
+        "Index.read_index",
+        "Index.write_index",
+        "faiss.read_index",
+        "faiss.write_index",
+        "反序列化",
+        "向量存储",
+        "向量索引",
+        "序列化",
+        "索引保存",
+        "索引加载",
+        "索引文件"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "vector-database-0005",
+        "vector-database-0004",
+        "vector-database-0006",
+        "vector-database-0008",
+        "milvus-practice-0006"
+      ]
+    },
+    {
+      "id": "q015",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "milvus-practice"
+      ],
+      "graph_chunks": [
+        "hybrid-search-0006",
+        "milvus-practice-0000",
+        "milvus-practice-0012",
+        "hybrid-search-0009",
+        "milvus-practice-0008"
+      ],
+      "graph_entities": [
+        "Collection",
+        "Index",
+        "Milvus",
+        "Search",
+        "分别承担什么职责"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "milvus-practice-0008",
+        "milvus-practice-0006",
+        "hybrid-search-0006",
+        "milvus-practice-0005",
+        "milvus-practice-0000"
+      ]
+    },
+    {
+      "id": "q016",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "milvus-practice"
+      ],
+      "graph_chunks": [
+        "hybrid-search-0006",
+        "milvus-practice-0002",
+        "milvus-practice-0012",
+        "milvus-practice-0000",
+        "milvus-practice-0001"
+      ],
+      "graph_entities": [
+        "Milvus",
+        "Windows",
+        "上运行教程中的",
+        "实践需要经过哪些准备和验证步骤"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "milvus-practice-0002",
+        "milvus-practice-0000",
+        "milvus-practice-0001",
+        "hybrid-search-0006",
+        "milvus-practice-0012"
+      ]
+    },
+    {
+      "id": "q017",
+      "question_type": "comparison",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "hybrid-search"
+      ],
+      "graph_chunks": [
+        "hybrid-search-0000",
+        "hybrid-search-0002",
+        "milvus-practice-0010",
+        "hybrid-search-0001",
+        "hybrid-search-0010"
+      ],
+      "graph_entities": [
+        "密集向量",
+        "稀疏向量",
+        "稀疏向量和密集向量各自擅长处理什么类型的匹配"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "hybrid-search-0000",
+        "hybrid-search-0002",
+        "hybrid-search-0001",
+        "hybrid-search-0003",
+        "milvus-practice-0010"
+      ]
+    },
+    {
+      "id": "q018",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "hybrid-search"
+      ],
+      "graph_chunks": [
+        "hybrid-search-0000",
+        "vector-embedding-0003",
+        "hybrid-search-0003",
+        "hybrid-search-0004",
+        "hybrid-search-0005"
+      ],
+      "graph_entities": [
+        "BM25",
+        "互补性",
+        "倒数排名融合(RRF)",
+        "关键词匹配",
+        "加权融合",
+        "召回率",
+        "向量检索",
+        "密集检索",
+        "检索融合",
+        "混合检索",
+        "稀疏检索",
+        "语义匹配"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "hybrid-search-0000",
+        "hybrid-search-0004",
+        "hybrid-search-0003",
+        "hybrid-search-0005",
+        "vector-embedding-0003"
+      ]
+    },
+    {
+      "id": "q019",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "hybrid-search"
+      ],
+      "graph_chunks": [
+        "hybrid-search-0000",
+        "vector-database-0000",
+        "hybrid-search-0006",
+        "hybrid-search-0010",
+        "hybrid-search-0002"
+      ],
+      "graph_entities": [
+        "BGE-M3",
+        "双向量实践",
+        "双向量实践为什么需要同时生成两类向量",
+        "向量",
+        "教程",
+        "教程中的"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "hybrid-search-0010",
+        "hybrid-search-0000",
+        "milvus-practice-0011",
+        "vector-database-0000",
+        "milvus-practice-0000"
+      ]
+    },
+    {
+      "id": "q020",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "query-construction"
+      ],
+      "graph_chunks": [
+        "query-construction-0000",
+        "query-construction-0011",
+        "query-construction-0001",
+        "query-construction-0008",
+        "query-construction-0003"
+      ],
+      "graph_entities": [
+        "元数据",
+        "文本到元数据过滤器",
+        "文本到元数据过滤器要解决什么问题",
+        "过滤器"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "query-construction-0011",
+        "query-construction-0000",
+        "query-construction-0001",
+        "query-rewriting-0003",
+        "query-construction-0008"
+      ]
+    },
+    {
+      "id": "q021",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "query-construction"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0003",
+        "query-construction-0011",
+        "knowledge-graph-rag-0002",
+        "query-construction-0010",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "Cypher查询语言",
+        "Neo4j",
+        "Schema匹配",
+        "Text-to-Cypher",
+        "关系抽取",
+        "图数据库",
+        "实体识别",
+        "文本到",
+        "文本到Cypher",
+        "知识图谱",
+        "自然语言处理",
+        "语义解析"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "query-construction-0011",
+        "query-construction-0010",
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0003",
+        "knowledge-graph-rag-0005"
+      ]
+    },
+    {
+      "id": "q022",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "graph_chunks": [
+        "query-rewriting-0003",
+        "query-rewriting-0004"
+      ],
+      "graph_entities": [
+        "Multi-query",
+        "Multi-query 查询分解",
+        "复杂问题处理",
+        "查询分解",
+        "查询分解如何帮助系统处理复杂问题"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0003",
+        "query-rewriting-0000",
+        "query-rewriting-0005",
+        "query-rewriting-0007"
+      ]
+    },
+    {
+      "id": "q023",
+      "question_type": "single_hop",
+      "graph_hit": false,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "graph_chunks": [
+        "rag-intro-0000",
+        "knowledge-graph-rag-0006",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0005",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "Prompting",
+        "RAG",
+        "Step-Back",
+        "Step-Back Prompting",
+        "查询中有什么用途",
+        "检索增强生成"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "rag-intro-0012",
+        "query-rewriting-0004",
+        "rag-intro-0000",
+        "query-rewriting-0014",
+        "knowledge-graph-rag-0006"
+      ]
+    },
+    {
+      "id": "q024",
+      "question_type": "single_hop",
+      "graph_hit": false,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0000",
+        "vector-embedding-0001",
+        "hybrid-search-0001",
+        "vector-embedding-0000",
+        "vector-embedding-0005"
+      ],
+      "graph_entities": [
+        "HyDE",
+        "假设文档嵌入",
+        "向量检索",
+        "它如何影响向量检索",
+        "嵌入向量",
+        "查询改写",
+        "的基本思路是什么",
+        "稠密检索"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "query-rewriting-0005",
+        "knowledge-graph-rag-0000",
+        "query-rewriting-0006",
+        "vector-embedding-0001",
+        "query-rewriting-0007"
+      ]
+    },
+    {
+      "id": "q025",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "graph_chunks": [
+        "data-loading-0000",
+        "query-rewriting-0000",
+        "query-rewriting-0006",
+        "query-rewriting-0007",
+        "query-rewriting-0013"
+      ],
+      "graph_entities": [
+        "查询路由器",
+        "查询路由器应该根据哪些信息选择不同的检索链",
+        "检索链"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "query-rewriting-0007",
+        "query-rewriting-0006",
+        "query-rewriting-0013",
+        "data-loading-0000",
+        "query-rewriting-0000"
+      ]
+    },
+    {
+      "id": "q026",
+      "question_type": "single_hop",
+      "graph_hit": false,
+      "expected_source_ids": [
+        "system-evaluation"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0005",
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "RAG",
+        "RAG评估",
+        "RAG评估三元组",
+        "评估三元组包含哪些部分"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "system-evaluation-0000",
+        "knowledge-graph-rag-0005",
+        "system-evaluation-0001",
+        "knowledge-graph-rag-0006",
+        "system-evaluation-0005"
+      ]
+    },
+    {
+      "id": "q027",
+      "question_type": "comparison",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "system-evaluation"
+      ],
+      "graph_chunks": [
+        "system-evaluation-0001",
+        "data-loading-0000",
+        "system-evaluation-0003",
+        "system-evaluation-0005"
+      ],
+      "graph_entities": [
+        "响应评估",
+        "检索评估",
+        "检索评估和响应评估分别检查什么"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "system-evaluation-0001",
+        "system-evaluation-0005",
+        "system-evaluation-0003",
+        "data-loading-0000",
+        "system-evaluation-0000"
+      ]
+    },
+    {
+      "id": "q028",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "knowledge-graph-rag"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "RAG",
+        "传统文本块",
+        "传统文本块 RAG",
+        "全局问题",
+        "在跨文档关系和全局问题上有哪些局限",
+        "文本块切分",
+        "跨文档关系"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0001",
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "text-chunking-0000"
+      ]
+    },
+    {
+      "id": "q029",
+      "question_type": "single_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "knowledge-graph-rag"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0000",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0012",
+        "knowledge-graph-rag-0000"
+      ],
+      "graph_entities": [
+        "Graph",
+        "Graph RAG",
+        "RAG",
+        "的通用架构通常包含哪些阶段"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "rag-intro-0012",
+        "knowledge-graph-rag-0003",
+        "knowledge-graph-rag-0006",
+        "rag-intro-0001",
+        "rag-intro-0000"
+      ]
+    },
+    {
+      "id": "q030",
+      "question_type": "multi_hop",
+      "graph_hit": true,
+      "expected_source_ids": [
+        "hybrid-search",
+        "knowledge-graph-rag"
+      ],
+      "graph_chunks": [
+        "knowledge-graph-rag-0002",
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0006",
+        "knowledge-graph-rag-0005",
+        "rag-intro-0000"
+      ],
+      "graph_entities": [
+        "LightRAG",
+        "RAG",
+        "传统向量RAG",
+        "关系抽取",
+        "双层检索",
+        "向量RAG",
+        "图索引",
+        "图结构检索",
+        "实体抽取",
+        "检索增强生成",
+        "知识图谱",
+        "语义检索"
+      ],
+      "graph_augmented_hit": true,
+      "graph_augmented_chunks": [
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0006",
+        "knowledge-graph-rag-0002",
+        "rag-intro-0014",
+        "vector-database-0001"
+      ]
+    }
+  ],
+  "graph_augmented": {
+    "hit_count": 30,
+    "recall_at_k": 1.0
+  }
+}

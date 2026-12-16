@@ -1,0 +1,155 @@
+from __future__ import annotations
+
+import time
+import json
+from pathlib import Path
+
+import streamlit as st
+
+from evidencebase.query import answer_question_with_trace
+from evidencebase.request_log import RequestLogger
+
+
+st.set_page_config(page_title="EvidenceBase", page_icon="🔎", layout="wide")
+request_logger = RequestLogger.from_env()
+
+
+def _render_hit(hit: dict, index: int) -> None:
+    entity = hit["entity"]
+    title = f"{index}. {entity['chunk_id']} · score {hit.get('fusion_score', hit.get('score', 0)):.4f}"
+    with st.expander(title):
+        st.write(f"**标题**：{entity['title']}")
+        st.write(f"**来源**：{entity['source_url']}")
+        st.text(entity["text"])
+        if hit.get("graph_entities"):
+            st.write("**图谱实体**")
+            st.write(", ".join(hit["graph_entities"]))
+        if hit.get("graph_relations"):
+            st.write("**关系路径**")
+            st.json(hit["graph_relations"])
+
+
+def _render_dashboard() -> None:
+    st.subheader("请求与实验概览")
+    summaries = request_logger.summary()
+    if summaries:
+        st.dataframe(summaries, use_container_width=True, hide_index=True)
+    else:
+        st.caption("还没有请求日志")
+
+    report_specs = [
+        ("Dense", Path("experiments/baseline/retrieval_report.json"), "dense"),
+        ("Hybrid", Path("experiments/baseline/retrieval_report.json"), "hybrid"),
+        ("Rerank", Path("experiments/reranker/retrieval_report.json"), "rerank"),
+        (
+            "Graph + Hybrid",
+            Path("experiments/graph_rag/retrieval_optimized_augmented_report.json"),
+            "graph_augmented",
+        ),
+    ]
+    rows = []
+    for label, path, key in report_specs:
+        if not path.exists():
+            continue
+        report = json.loads(path.read_text(encoding="utf-8"))
+        metric = report.get(key)
+        if metric is None:
+            continue
+        rows.append(
+            {
+                "strategy": label,
+                "recall_at_k": metric.get("recall_at_k"),
+                "report": str(path),
+            }
+        )
+    if rows:
+        st.dataframe(rows, use_container_width=True, hide_index=True)
+
+    recent = request_logger.recent()
+    if recent:
+        with st.expander("最近请求"):
+            st.dataframe(recent, use_container_width=True, hide_index=True)
+
+
+def main() -> None:
+    st.title("EvidenceBase")
+    st.caption("可追溯的本地 RAG 与 Graph RAG 实验台")
+
+    with st.sidebar:
+        st.header("检索配置")
+        strategy = st.selectbox(
+            "检索策略",
+            ["dense", "hybrid", "rerank", "graph"],
+            index=1,
+        )
+        rewrite = st.selectbox(
+            "查询改写",
+            ["original", "multi-query", "step-back"],
+        )
+        limit = st.slider("返回 Top-K", min_value=1, max_value=10, value=5)
+        candidate_limit = st.slider(
+            "候选数量",
+            min_value=limit,
+            max_value=30,
+            value=max(10, limit),
+        )
+        uri = st.text_input("Milvus Lite 路径", "data/evidencebase_milvus.db")
+        chunks = st.text_input("文本块路径", "data/chunks/initial.jsonl")
+        graph_db = st.text_input("图谱路径", "data/graph/evidencebase_graph.db")
+        collection = st.text_input("Collection", "evidencebase_chunks")
+        show_dashboard = st.checkbox("显示请求和实验概览", value=True)
+
+    if show_dashboard:
+        _render_dashboard()
+
+    question = st.text_area(
+        "问题",
+        placeholder="例如：What is Graph RAG and why use it?",
+        height=100,
+    )
+    submitted = st.button("开始检索", type="primary", disabled=not question.strip())
+    if not submitted:
+        st.info("输入问题后开始检索。")
+        return
+
+    started = time.perf_counter()
+    try:
+        answer, hits, queries = answer_question_with_trace(
+            question=question.strip(),
+            uri=Path(uri),
+            collection_name=collection,
+            limit=limit,
+            strategy=strategy,
+            chunks_path=Path(chunks),
+            graph_db=Path(graph_db),
+            candidate_limit=candidate_limit,
+            rewrite_strategy=rewrite,
+        )
+    except (OSError, ValueError, RuntimeError) as error:
+        request_logger.record(
+            question.strip(), strategy, rewrite,
+            (time.perf_counter() - started) * 1000, 0, str(error),
+        )
+        st.error(str(error))
+        return
+
+    elapsed_ms = (time.perf_counter() - started) * 1000
+    request_logger.record(
+        question.strip(), strategy, rewrite, elapsed_ms, len(hits),
+    )
+    metric_columns = st.columns(3)
+    metric_columns[0].metric("策略", strategy)
+    metric_columns[1].metric("证据数量", len(hits))
+    metric_columns[2].metric("耗时", f"{elapsed_ms:.0f} ms")
+
+    st.subheader("回答")
+    st.markdown(answer)
+    st.subheader("检索查询")
+    st.write(queries)
+    st.subheader("证据与关系路径")
+    for index, hit in enumerate(hits, start=1):
+        _render_hit(hit, index)
+
+
+if __name__ == "__main__":
+    main()

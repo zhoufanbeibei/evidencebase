@@ -1,0 +1,24 @@
+name: evidencebase
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - pymilvus
+      - milvus-lite
+      - pydantic
+      - pydantic-settings
+      - openai
+      - python-dotenv
+      - langchain-text-splitters
+      - rank-bm25
+      - fastapi
+      - uvicorn
+      - streamlit
+      - pytest
+      - pypdf
+      - python-docx
+      - beautifulsoup4
+      - trafilatura
+      - markdown-it-py

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evidencebase"
+version = "0.1.0"
+description = "A traceable RAG system for AI engineering knowledge"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "langchain-text-splitters",
+    "pydantic>=2",
+    "openai",
+    "python-dotenv",
+    "pymilvus",
+    "milvus-lite",
+    "rank-bm25",
+    "fastapi",
+    "uvicorn",
+    "streamlit",
+    "pypdf",
+    "python-docx",
+    "beautifulsoup4",
+    "trafilatura",
+    "markdown-it-py",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+graph = ["neo4j>=5"]
+
+[project.scripts]
+evidencebase = "evidencebase.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

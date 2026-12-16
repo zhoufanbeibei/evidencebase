@@ -1,0 +1,265 @@
+from __future__ import annotations
+
+import json
+import re
+import time
+from pathlib import Path
+
+from evidencebase.generation import QwenChatProvider
+from evidencebase.ingestion.pipeline import load_chunks
+from evidencebase.query import answer_question_with_trace
+from evidencebase.query import build_context
+from evidencebase.query_rewriting import RewriteStrategy
+
+
+_CITATION_PATTERN = re.compile(r"\[([A-Za-z0-9][A-Za-z0-9_-]*)\]")
+_POINT_SPLIT_PATTERN = re.compile(r"\s*(?:/|、|或|或者|\bor\b)\s*", re.IGNORECASE)
+
+
+def extract_citation_ids(answer: str) -> list[str]:
+    return list(dict.fromkeys(_CITATION_PATTERN.findall(answer)))
+
+
+def answer_point_coverage(answer: str, answer_points: list[str]) -> float:
+    if not answer_points:
+        return 1.0
+    normalized_answer = _normalize(answer)
+    matched = 0
+    for point in answer_points:
+        alternatives = _POINT_SPLIT_PATTERN.split(point)
+        if any(_normalize(item) in normalized_answer for item in alternatives if item):
+            matched += 1
+    return matched / len(answer_points)
+
+
+class QwenAnswerJudge:
+    def __init__(self, chat_provider: QwenChatProvider) -> None:
+        self.chat_provider = chat_provider
+
+    @classmethod
+    def from_env(cls) -> "QwenAnswerJudge":
+        return cls(QwenChatProvider.from_env())
+
+    def score(
+        self,
+        question: str,
+        answer: str,
+        context: str,
+        answer_points: list[str],
+    ) -> dict:
+        response = self.chat_provider.complete(
+            system_prompt=(
+                "你是 RAG 答案评估器。只能根据给定证据评估答案。"
+                "请只输出 JSON，不要 Markdown。JSON 必须包含四个 1 到 5 的整数："
+                "relevance、faithfulness、completeness、citation_accuracy，"
+                "以及一个简短的 reason 字段。"
+            ),
+            user_prompt=(
+                f"问题：{question}\n\n"
+                f"答案要点：{json.dumps(answer_points, ensure_ascii=False)}\n\n"
+                f"证据：\n{context}\n\n"
+                f"答案：\n{answer}"
+            ),
+        )
+        try:
+            parsed = _parse_json_object(response)
+            return _normalize_judge_result(parsed)
+        except ValueError as error:
+            return {"parse_error": str(error), "raw": response}
+
+
+def evaluate_answers(
+    questions_path: Path,
+    chunks_path: Path,
+    uri: Path,
+    collection_name: str,
+    strategy: str = "hybrid",
+    graph_db: Path | None = None,
+    rewrite_strategy: RewriteStrategy = "original",
+    limit: int = 5,
+    candidate_limit: int = 10,
+    rrf_k: int = 60,
+    with_judge: bool = False,
+) -> dict:
+    questions = _load_questions(questions_path)
+    chunks = load_chunks(chunks_path)
+    chunk_documents = {
+        chunk["chunk_id"]: chunk["document_id"]
+        for chunk in chunks
+    }
+    judge = QwenAnswerJudge.from_env() if with_judge else None
+    cases = []
+    answer_latencies = []
+
+    for question in questions:
+        started = time.perf_counter()
+        answer, hits, queries = answer_question_with_trace(
+            question=question["question"],
+            uri=uri,
+            collection_name=collection_name,
+            limit=limit,
+            strategy=strategy,
+            chunks_path=chunks_path,
+            graph_db=graph_db,
+            rrf_k=rrf_k,
+            candidate_limit=candidate_limit,
+            rewrite_strategy=rewrite_strategy,
+        )
+        answer_latencies.append((time.perf_counter() - started) * 1000)
+
+        retrieved_chunk_ids = [hit["entity"]["chunk_id"] for hit in hits]
+        retrieved_documents = {
+            hit["entity"]["document_id"]
+            for hit in hits
+        }
+        expected_documents = set(question["expected_source_ids"])
+        citation_ids = extract_citation_ids(answer)
+        valid_citations = [
+            citation_id
+            for citation_id in citation_ids
+            if citation_id in chunk_documents
+        ]
+        retrieved_citations = [
+            citation_id
+            for citation_id in citation_ids
+            if citation_id in retrieved_chunk_ids
+        ]
+        cited_documents = {
+            chunk_documents[citation_id]
+            for citation_id in valid_citations
+        }
+        point_coverage = answer_point_coverage(
+            answer,
+            question.get("answer_points", []),
+        )
+        case = {
+            "id": question["id"],
+            "question": question["question"],
+            "answer": answer,
+            "rewrite_queries": queries,
+            "retrieved_chunk_ids": retrieved_chunk_ids,
+            "expected_source_ids": sorted(expected_documents),
+            "retrieved_source_hit": bool(retrieved_documents & expected_documents),
+            "answer_point_coverage": point_coverage,
+            "must_cite": bool(question.get("must_cite", False)),
+            "citation_ids": citation_ids,
+            "valid_citation_ids": valid_citations,
+            "retrieved_citation_ids": retrieved_citations,
+            "citation_present": bool(citation_ids),
+            "citation_precision": _ratio(
+                len(valid_citations),
+                len(citation_ids),
+            ),
+            "citation_source_recall": _ratio(
+                len(cited_documents & expected_documents),
+                len(expected_documents),
+            ),
+        }
+        if judge is not None:
+            case["judge"] = judge.score(
+                question=question["question"],
+                answer=answer,
+                context=build_context(hits),
+                answer_points=question.get("answer_points", []),
+            )
+        cases.append(case)
+
+    report = {
+        "question_count": len(questions),
+        "strategy": strategy,
+        "rewrite_strategy": rewrite_strategy,
+        "limit": limit,
+        "candidate_limit": candidate_limit,
+        "rrf_k": rrf_k,
+        "metrics": _aggregate_rule_metrics(cases),
+        "latency_ms": {
+            "answer_mean": sum(answer_latencies) / len(answer_latencies),
+            "answer_p95": _p95(answer_latencies),
+        },
+        "cases": cases,
+    }
+    if with_judge:
+        report["judge"] = _aggregate_judge_metrics(cases)
+    return report
+
+
+def _load_questions(path: Path) -> list[dict]:
+    with path.open("r", encoding="utf-8") as handle:
+        return [json.loads(line) for line in handle if line.strip()]
+
+
+def _normalize(value: str) -> str:
+    return re.sub(r"\s+", "", value).casefold()
+
+
+def _normalize_judge_result(result: dict) -> dict:
+    normalized = {}
+    for key in ("relevance", "faithfulness", "completeness", "citation_accuracy"):
+        value = result.get(key)
+        if not isinstance(value, int) or not 1 <= value <= 5:
+            raise ValueError(f"judge field {key} must be an integer from 1 to 5")
+        normalized[key] = value
+    normalized["reason"] = str(result.get("reason", ""))
+    return normalized
+
+
+def _parse_json_object(response: str) -> dict:
+    stripped = response.strip()
+    if stripped.startswith("```"):
+        stripped = re.sub(r"^```(?:json)?\s*|\s*```$", "", stripped)
+    try:
+        parsed = json.loads(stripped)
+    except json.JSONDecodeError:
+        match = re.search(r"\{.*\}", stripped, flags=re.DOTALL)
+        if match is None:
+            raise ValueError("judge response does not contain a JSON object")
+        parsed = json.loads(match.group(0))
+    if not isinstance(parsed, dict):
+        raise ValueError("judge response must be a JSON object")
+    return parsed
+
+
+def _aggregate_rule_metrics(cases: list[dict]) -> dict:
+    count = len(cases)
+    required_citation_cases = [case for case in cases if case["must_cite"]]
+    return {
+        "retrieved_source_recall": _ratio(
+            sum(case["retrieved_source_hit"] for case in cases),
+            count,
+        ),
+        "answer_point_coverage_mean": sum(
+            case["answer_point_coverage"] for case in cases
+        ) / count,
+        "citation_presence": _ratio(
+            sum(case["citation_present"] for case in required_citation_cases),
+            len(required_citation_cases),
+        ),
+        "citation_precision_mean": sum(
+            case["citation_precision"] for case in cases
+        ) / count,
+        "citation_source_recall_mean": sum(
+            case["citation_source_recall"] for case in cases
+        ) / count,
+    }
+
+
+def _aggregate_judge_metrics(cases: list[dict]) -> dict:
+    valid_cases = [
+        case["judge"]
+        for case in cases
+        if "judge" in case and "parse_error" not in case["judge"]
+    ]
+    result = {"valid_count": len(valid_cases), "parse_error_count": len(cases) - len(valid_cases)}
+    if not valid_cases:
+        return result
+    for key in ("relevance", "faithfulness", "completeness", "citation_accuracy"):
+        result[f"{key}_mean"] = sum(item[key] for item in valid_cases) / len(valid_cases)
+    return result
+
+
+def _ratio(numerator: int, denominator: int) -> float:
+    return numerator / denominator if denominator else 0.0
+
+
+def _p95(values: list[float]) -> float:
+    return sorted(values)[max(0, int(len(values) * 0.95) - 1)]

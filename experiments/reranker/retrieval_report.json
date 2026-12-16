@@ -1,0 +1,959 @@
+{
+  "question_count": 30,
+  "top_k": 5,
+  "rrf_k": 60,
+  "dense": {
+    "hit_count": 29,
+    "recall_at_k": 0.9666666666666667
+  },
+  "hybrid": {
+    "hit_count": 30,
+    "recall_at_k": 1.0
+  },
+  "latency_ms": {
+    "dense_mean": 9.918213333003223,
+    "hybrid_mean": 0.9880100027658045,
+    "dense_p95": 2.7198000461794436,
+    "hybrid_p95": 1.2176000163890421,
+    "rerank_mean": 353.41835999279283,
+    "rerank_p95": 382.96790001913905
+  },
+  "cases": [
+    {
+      "id": "q001",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "rag-intro"
+      ],
+      "dense_chunks": [
+        "rag-intro-0000",
+        "rag-intro-0014",
+        "rag-intro-0011",
+        "rag-intro-0005",
+        "rag-intro-0002"
+      ],
+      "hybrid_chunks": [
+        "rag-intro-0000",
+        "rag-intro-0014",
+        "rag-intro-0005",
+        "system-evaluation-0001",
+        "query-rewriting-0004"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "rag-intro-0000",
+        "rag-intro-0002",
+        "rag-intro-0014",
+        "system-evaluation-0009",
+        "system-evaluation-0001"
+      ]
+    },
+    {
+      "id": "q002",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "rag-intro"
+      ],
+      "dense_chunks": [
+        "rag-intro-0005",
+        "rag-intro-0011",
+        "rag-intro-0000",
+        "rag-intro-0013",
+        "knowledge-graph-rag-0000"
+      ],
+      "hybrid_chunks": [
+        "rag-intro-0005",
+        "rag-intro-0000",
+        "rag-intro-0011",
+        "query-rewriting-0004",
+        "system-evaluation-0001"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "rag-intro-0005",
+        "rag-intro-0012",
+        "rag-intro-0000",
+        "rag-intro-0011",
+        "system-evaluation-0001"
+      ]
+    },
+    {
+      "id": "q003",
+      "question_type": "single_hop",
+      "dense_hit": false,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "rag-quickstart"
+      ],
+      "dense_chunks": [
+        "rag-intro-0011",
+        "rag-intro-0012",
+        "rag-intro-0000",
+        "rag-intro-0014",
+        "rag-intro-0001"
+      ],
+      "hybrid_chunks": [
+        "rag-intro-0011",
+        "rag-quickstart-0004",
+        "rag-intro-0012",
+        "text-chunking-0012",
+        "rag-intro-0000"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "rag-intro-0011",
+        "rag-quickstart-0004",
+        "rag-quickstart-0005",
+        "rag-intro-0001",
+        "rag-intro-0012"
+      ]
+    },
+    {
+      "id": "q004",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "data-loading"
+      ],
+      "dense_chunks": [
+        "data-loading-0000",
+        "data-loading-0004",
+        "data-loading-0002",
+        "rag-intro-0011",
+        "rag-intro-0014"
+      ],
+      "hybrid_chunks": [
+        "data-loading-0000",
+        "data-loading-0004",
+        "vector-database-0007",
+        "data-loading-0002",
+        "query-construction-0008"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "data-loading-0000",
+        "data-loading-0004",
+        "data-loading-0002",
+        "data-loading-0005",
+        "rag-intro-0011"
+      ]
+    },
+    {
+      "id": "q005",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "data-loading"
+      ],
+      "dense_chunks": [
+        "data-loading-0005",
+        "data-loading-0010",
+        "data-loading-0013",
+        "data-loading-0009",
+        "text-chunking-0013"
+      ],
+      "hybrid_chunks": [
+        "data-loading-0005",
+        "data-loading-0010",
+        "text-chunking-0013",
+        "data-loading-0009",
+        "data-loading-0013"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "data-loading-0005",
+        "data-loading-0009",
+        "text-chunking-0012",
+        "data-loading-0010",
+        "text-chunking-0013"
+      ]
+    },
+    {
+      "id": "q006",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "dense_chunks": [
+        "text-chunking-0000",
+        "text-chunking-0002",
+        "knowledge-graph-rag-0001",
+        "knowledge-graph-rag-0000",
+        "text-chunking-0012"
+      ],
+      "hybrid_chunks": [
+        "text-chunking-0000",
+        "text-chunking-0002",
+        "data-loading-0000",
+        "knowledge-graph-rag-0001",
+        "vector-embedding-0003"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "text-chunking-0000",
+        "text-chunking-0002",
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0001",
+        "text-chunking-0012"
+      ]
+    },
+    {
+      "id": "q007",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "dense_chunks": [
+        "text-chunking-0005",
+        "text-chunking-0006",
+        "text-chunking-0004",
+        "text-chunking-0007",
+        "text-chunking-0003"
+      ],
+      "hybrid_chunks": [
+        "text-chunking-0005",
+        "text-chunking-0006",
+        "text-chunking-0007",
+        "text-chunking-0004",
+        "rag-quickstart-0006"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "text-chunking-0006",
+        "text-chunking-0005",
+        "text-chunking-0004",
+        "text-chunking-0003",
+        "text-chunking-0007"
+      ]
+    },
+    {
+      "id": "q008",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "dense_chunks": [
+        "text-chunking-0009",
+        "text-chunking-0000",
+        "text-chunking-0007",
+        "text-chunking-0008",
+        "text-chunking-0002"
+      ],
+      "hybrid_chunks": [
+        "text-chunking-0007",
+        "text-chunking-0002",
+        "text-chunking-0009",
+        "rag-quickstart-0006",
+        "text-chunking-0000"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "text-chunking-0005",
+        "text-chunking-0006",
+        "text-chunking-0004",
+        "text-chunking-0007",
+        "text-chunking-0002"
+      ]
+    },
+    {
+      "id": "q009",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "text-chunking"
+      ],
+      "dense_chunks": [
+        "text-chunking-0012",
+        "text-chunking-0013",
+        "text-chunking-0000",
+        "text-chunking-0011",
+        "text-chunking-0015"
+      ],
+      "hybrid_chunks": [
+        "text-chunking-0012",
+        "text-chunking-0011",
+        "rag-intro-0000",
+        "text-chunking-0013",
+        "knowledge-graph-rag-0006"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "text-chunking-0011",
+        "text-chunking-0012",
+        "text-chunking-0013",
+        "data-loading-0005",
+        "text-chunking-0002"
+      ]
+    },
+    {
+      "id": "q010",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-embedding"
+      ],
+      "dense_chunks": [
+        "vector-embedding-0001",
+        "vector-embedding-0002",
+        "vector-embedding-0003",
+        "rag-intro-0000",
+        "rag-intro-0011"
+      ],
+      "hybrid_chunks": [
+        "vector-embedding-0001",
+        "vector-embedding-0002",
+        "rag-intro-0000",
+        "vector-embedding-0003",
+        "vector-embedding-0000"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "vector-embedding-0001",
+        "vector-embedding-0002",
+        "rag-intro-0000",
+        "vector-database-0000",
+        "vector-embedding-0003"
+      ]
+    },
+    {
+      "id": "q011",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-embedding"
+      ],
+      "dense_chunks": [
+        "vector-embedding-0006",
+        "vector-embedding-0007",
+        "vector-embedding-0002",
+        "vector-embedding-0004",
+        "vector-embedding-0001"
+      ],
+      "hybrid_chunks": [
+        "vector-embedding-0006",
+        "vector-embedding-0007",
+        "system-evaluation-0001",
+        "vector-embedding-0002",
+        "vector-embedding-0004"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "vector-embedding-0006",
+        "vector-embedding-0007",
+        "vector-embedding-0005",
+        "system-evaluation-0005",
+        "vector-embedding-0002"
+      ]
+    },
+    {
+      "id": "q012",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-database"
+      ],
+      "dense_chunks": [
+        "vector-database-0002",
+        "vector-database-0001",
+        "vector-database-0000",
+        "vector-database-0003",
+        "hybrid-search-0002"
+      ],
+      "hybrid_chunks": [
+        "vector-database-0001",
+        "vector-database-0002",
+        "vector-database-0003",
+        "vector-database-0000",
+        "hybrid-search-0002"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "vector-database-0001",
+        "vector-database-0002",
+        "vector-database-0000",
+        "vector-database-0003",
+        "vector-database-0004"
+      ]
+    },
+    {
+      "id": "q013",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-database"
+      ],
+      "dense_chunks": [
+        "vector-database-0000",
+        "vector-database-0001",
+        "vector-database-0002",
+        "milvus-practice-0009",
+        "vector-embedding-0001"
+      ],
+      "hybrid_chunks": [
+        "vector-database-0001",
+        "vector-database-0000",
+        "vector-database-0006",
+        "query-rewriting-0007",
+        "vector-database-0002"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "vector-database-0002",
+        "milvus-practice-0009",
+        "vector-embedding-0001",
+        "vector-database-0000",
+        "vector-database-0001"
+      ]
+    },
+    {
+      "id": "q014",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "vector-database"
+      ],
+      "dense_chunks": [
+        "vector-database-0005",
+        "vector-database-0006",
+        "vector-database-0008",
+        "vector-database-0004",
+        "vector-database-0007"
+      ],
+      "hybrid_chunks": [
+        "vector-database-0006",
+        "vector-database-0005",
+        "vector-database-0008",
+        "vector-database-0004",
+        "vector-database-0007"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "vector-database-0006",
+        "vector-database-0004",
+        "vector-database-0005",
+        "vector-database-0008",
+        "milvus-practice-0023"
+      ]
+    },
+    {
+      "id": "q015",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "milvus-practice"
+      ],
+      "dense_chunks": [
+        "milvus-practice-0003",
+        "milvus-practice-0008",
+        "milvus-practice-0006",
+        "milvus-practice-0023",
+        "milvus-practice-0005"
+      ],
+      "hybrid_chunks": [
+        "milvus-practice-0006",
+        "milvus-practice-0005",
+        "milvus-practice-0003",
+        "milvus-practice-0008",
+        "rag-quickstart-0013"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "milvus-practice-0006",
+        "milvus-practice-0003",
+        "hybrid-search-0009",
+        "milvus-practice-0008",
+        "milvus-practice-0002"
+      ]
+    },
+    {
+      "id": "q016",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "milvus-practice"
+      ],
+      "dense_chunks": [
+        "milvus-practice-0000",
+        "milvus-practice-0002",
+        "milvus-practice-0001",
+        "hybrid-search-0007",
+        "milvus-practice-0023"
+      ],
+      "hybrid_chunks": [
+        "milvus-practice-0000",
+        "milvus-practice-0002",
+        "milvus-practice-0001",
+        "system-evaluation-0002",
+        "hybrid-search-0007"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "milvus-practice-0002",
+        "milvus-practice-0000",
+        "milvus-practice-0001",
+        "hybrid-search-0009",
+        "hybrid-search-0007"
+      ]
+    },
+    {
+      "id": "q017",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "hybrid-search"
+      ],
+      "dense_chunks": [
+        "hybrid-search-0000",
+        "hybrid-search-0002",
+        "hybrid-search-0001",
+        "hybrid-search-0003",
+        "hybrid-search-0015"
+      ],
+      "hybrid_chunks": [
+        "hybrid-search-0000",
+        "hybrid-search-0003",
+        "hybrid-search-0002",
+        "hybrid-search-0004",
+        "hybrid-search-0001"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "hybrid-search-0000",
+        "hybrid-search-0003",
+        "hybrid-search-0004",
+        "hybrid-search-0002",
+        "milvus-practice-0010"
+      ]
+    },
+    {
+      "id": "q018",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "hybrid-search"
+      ],
+      "dense_chunks": [
+        "hybrid-search-0004",
+        "hybrid-search-0000",
+        "hybrid-search-0005",
+        "hybrid-search-0020",
+        "hybrid-search-0003"
+      ],
+      "hybrid_chunks": [
+        "hybrid-search-0004",
+        "hybrid-search-0000",
+        "hybrid-search-0020",
+        "hybrid-search-0003",
+        "hybrid-search-0005"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "hybrid-search-0004",
+        "hybrid-search-0003",
+        "hybrid-search-0000",
+        "hybrid-search-0020",
+        "hybrid-search-0005"
+      ]
+    },
+    {
+      "id": "q019",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "hybrid-search"
+      ],
+      "dense_chunks": [
+        "hybrid-search-0010",
+        "milvus-practice-0011",
+        "milvus-practice-0012",
+        "rag-quickstart-0004",
+        "hybrid-search-0000"
+      ],
+      "hybrid_chunks": [
+        "hybrid-search-0010",
+        "milvus-practice-0011",
+        "milvus-practice-0000",
+        "milvus-practice-0012",
+        "rag-quickstart-0004"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "hybrid-search-0010",
+        "milvus-practice-0012",
+        "vector-embedding-0003",
+        "rag-quickstart-0004",
+        "milvus-practice-0000"
+      ]
+    },
+    {
+      "id": "q020",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-construction"
+      ],
+      "dense_chunks": [
+        "query-construction-0011",
+        "query-rewriting-0003",
+        "query-construction-0000",
+        "text-chunking-0000",
+        "query-construction-0001"
+      ],
+      "hybrid_chunks": [
+        "query-construction-0011",
+        "query-construction-0000",
+        "query-construction-0001",
+        "query-rewriting-0003",
+        "rag-intro-0000"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "query-construction-0000",
+        "query-construction-0011",
+        "query-rewriting-0003",
+        "query-construction-0001",
+        "query-construction-0010"
+      ]
+    },
+    {
+      "id": "q021",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-construction"
+      ],
+      "dense_chunks": [
+        "query-construction-0011",
+        "query-construction-0010",
+        "knowledge-graph-rag-0000",
+        "query-construction-0000",
+        "knowledge-graph-rag-0005"
+      ],
+      "hybrid_chunks": [
+        "query-construction-0011",
+        "knowledge-graph-rag-0005",
+        "query-construction-0010",
+        "knowledge-graph-rag-0004",
+        "knowledge-graph-rag-0000"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "query-construction-0011",
+        "query-construction-0010",
+        "knowledge-graph-rag-0004",
+        "knowledge-graph-rag-0005",
+        "query-construction-0000"
+      ]
+    },
+    {
+      "id": "q022",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "dense_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0000",
+        "query-rewriting-0007",
+        "query-rewriting-0006",
+        "rag-intro-0003"
+      ],
+      "hybrid_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0000",
+        "query-rewriting-0005",
+        "query-rewriting-0007",
+        "query-rewriting-0003"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0003",
+        "query-rewriting-0006",
+        "rag-intro-0003",
+        "query-construction-0000"
+      ]
+    },
+    {
+      "id": "q023",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "dense_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0014",
+        "query-rewriting-0005",
+        "rag-intro-0012",
+        "rag-intro-0005"
+      ],
+      "hybrid_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0014",
+        "query-rewriting-0005",
+        "rag-intro-0012",
+        "query-rewriting-0007"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "query-rewriting-0004",
+        "query-rewriting-0014",
+        "query-rewriting-0005",
+        "rag-intro-0012",
+        "hybrid-search-0020"
+      ]
+    },
+    {
+      "id": "q024",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "dense_chunks": [
+        "query-rewriting-0006",
+        "query-rewriting-0005",
+        "hybrid-search-0000",
+        "hybrid-search-0005",
+        "hybrid-search-0016"
+      ],
+      "hybrid_chunks": [
+        "query-rewriting-0005",
+        "query-rewriting-0006",
+        "query-rewriting-0007",
+        "hybrid-search-0000",
+        "hybrid-search-0005"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "query-rewriting-0006",
+        "query-rewriting-0005",
+        "rag-intro-0003",
+        "hybrid-search-0000",
+        "hybrid-search-0004"
+      ]
+    },
+    {
+      "id": "q025",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "query-rewriting"
+      ],
+      "dense_chunks": [
+        "query-rewriting-0007",
+        "query-rewriting-0006",
+        "query-rewriting-0013",
+        "query-construction-0001",
+        "query-rewriting-0014"
+      ],
+      "hybrid_chunks": [
+        "query-rewriting-0007",
+        "query-rewriting-0006",
+        "query-rewriting-0009",
+        "query-rewriting-0013",
+        "query-construction-0001"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "query-rewriting-0009",
+        "query-rewriting-0013",
+        "query-rewriting-0007",
+        "query-rewriting-0014",
+        "query-rewriting-0006"
+      ]
+    },
+    {
+      "id": "q026",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "system-evaluation"
+      ],
+      "dense_chunks": [
+        "system-evaluation-0000",
+        "system-evaluation-0009",
+        "system-evaluation-0001",
+        "system-evaluation-0003",
+        "system-evaluation-0005"
+      ],
+      "hybrid_chunks": [
+        "system-evaluation-0000",
+        "system-evaluation-0001",
+        "system-evaluation-0005",
+        "system-evaluation-0009",
+        "system-evaluation-0003"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "system-evaluation-0000",
+        "system-evaluation-0005",
+        "system-evaluation-0003",
+        "system-evaluation-0009",
+        "system-evaluation-0001"
+      ]
+    },
+    {
+      "id": "q027",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "system-evaluation"
+      ],
+      "dense_chunks": [
+        "system-evaluation-0001",
+        "system-evaluation-0005",
+        "system-evaluation-0003",
+        "system-evaluation-0000",
+        "system-evaluation-0002"
+      ],
+      "hybrid_chunks": [
+        "system-evaluation-0001",
+        "system-evaluation-0005",
+        "system-evaluation-0000",
+        "system-evaluation-0003",
+        "system-evaluation-0002"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "system-evaluation-0005",
+        "system-evaluation-0003",
+        "system-evaluation-0001",
+        "system-evaluation-0009",
+        "system-evaluation-0000"
+      ]
+    },
+    {
+      "id": "q028",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "knowledge-graph-rag"
+      ],
+      "dense_chunks": [
+        "knowledge-graph-rag-0001",
+        "knowledge-graph-rag-0000",
+        "text-chunking-0000",
+        "rag-intro-0007",
+        "rag-intro-0000"
+      ],
+      "hybrid_chunks": [
+        "knowledge-graph-rag-0001",
+        "knowledge-graph-rag-0000",
+        "text-chunking-0000",
+        "vector-embedding-0002",
+        "rag-intro-0007"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "knowledge-graph-rag-0001",
+        "knowledge-graph-rag-0000",
+        "rag-intro-0007",
+        "rag-intro-0012",
+        "text-chunking-0000"
+      ]
+    },
+    {
+      "id": "q029",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "knowledge-graph-rag"
+      ],
+      "dense_chunks": [
+        "knowledge-graph-rag-0003",
+        "rag-intro-0001",
+        "knowledge-graph-rag-0002",
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0006"
+      ],
+      "hybrid_chunks": [
+        "knowledge-graph-rag-0003",
+        "rag-intro-0001",
+        "rag-intro-0012",
+        "milvus-practice-0003",
+        "knowledge-graph-rag-0002"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "knowledge-graph-rag-0003",
+        "knowledge-graph-rag-0002",
+        "rag-intro-0001",
+        "rag-intro-0000",
+        "knowledge-graph-rag-0006"
+      ]
+    },
+    {
+      "id": "q030",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "hybrid-search",
+        "knowledge-graph-rag"
+      ],
+      "dense_chunks": [
+        "vector-database-0001",
+        "knowledge-graph-rag-0000",
+        "knowledge-graph-rag-0006",
+        "rag-intro-0014",
+        "rag-intro-0007"
+      ],
+      "hybrid_chunks": [
+        "knowledge-graph-rag-0000",
+        "rag-intro-0014",
+        "knowledge-graph-rag-0006",
+        "vector-database-0001",
+        "query-rewriting-0004"
+      ],
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "knowledge-graph-rag-0006",
+        "rag-intro-0007",
+        "rag-intro-0008",
+        "knowledge-graph-rag-0000",
+        "rag-intro-0014"
+      ]
+    }
+  ],
+  "rerank": {
+    "hit_count": 30,
+    "recall_at_k": 1.0,
+    "candidate_limit": 10
+  }
+}

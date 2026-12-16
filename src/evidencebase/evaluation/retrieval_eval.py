@@ -1,0 +1,225 @@
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+
+from evidencebase.embeddings import QwenEmbeddingProvider
+from evidencebase.indexing.keyword_index import BM25KeywordIndex
+from evidencebase.indexing.vector_index import MilvusVectorIndex
+from evidencebase.ingestion.pipeline import load_chunks
+from evidencebase.query_rewriting import QwenQueryRewriter
+from evidencebase.query_rewriting import RewriteStrategy
+from evidencebase.retrieval.fusion import rrf_fuse
+from evidencebase.retrieval.reranker import QwenReranker
+
+
+def load_questions(path: Path) -> list[dict]:
+    with path.open("r", encoding="utf-8") as handle:
+        return [json.loads(line) for line in handle if line.strip()]
+
+
+def _hit_expected_source(results: list[dict], expected_sources: set[str]) -> bool:
+    return any(
+        result["entity"]["document_id"] in expected_sources
+        for result in results
+    )
+
+
+def evaluate_retrieval(
+    questions_path: Path,
+    chunks_path: Path,
+    uri: Path,
+    collection_name: str,
+    top_k: int = 5,
+    rrf_k: int = 60,
+    with_rerank: bool = False,
+    candidate_limit: int = 10,
+    rewrite_strategy: RewriteStrategy = "original",
+) -> dict:
+    if rewrite_strategy not in {"original", "multi-query", "step-back"}:
+        raise ValueError(f"unsupported rewrite strategy: {rewrite_strategy}")
+
+    questions = load_questions(questions_path)
+    chunks = load_chunks(chunks_path)
+    provider = QwenEmbeddingProvider.from_env()
+    vector_index = MilvusVectorIndex(uri, collection_name, provider.dimensions)
+    keyword_index = BM25KeywordIndex(chunks)
+    rewriter = (
+        QwenQueryRewriter.from_env()
+        if rewrite_strategy != "original"
+        else None
+    )
+
+    query_sets = []
+    rewrite_latency = []
+    for item in questions:
+        rewrite_started = time.perf_counter()
+        queries = (
+            [item["question"]]
+            if rewriter is None
+            else rewriter.rewrite(item["question"], rewrite_strategy)
+        )
+        query_sets.append(queries)
+        rewrite_latency.append((time.perf_counter() - rewrite_started) * 1000)
+
+    flat_queries = [query for queries in query_sets for query in queries]
+    flat_embeddings = provider.embed_documents(flat_queries)
+    reranker = QwenReranker.from_env() if with_rerank else None
+
+    cases = []
+    dense_hits = 0
+    hybrid_hits = 0
+    rerank_hits = 0
+    dense_latency = []
+    hybrid_latency = []
+    rerank_latency = []
+    embedding_offset = 0
+
+    for question, queries in zip(questions, query_sets, strict=True):
+        query_embeddings = flat_embeddings[
+            embedding_offset : embedding_offset + len(queries)
+        ]
+        embedding_offset += len(queries)
+        expected = set(question["expected_source_ids"])
+
+        dense_started = time.perf_counter()
+        dense_results_by_query = [
+            vector_index.search(query_embedding, limit=top_k)
+            for query_embedding in query_embeddings
+        ]
+        dense_results = _fuse_query_results(
+            dense_results_by_query,
+            limit=top_k,
+            rrf_k=rrf_k,
+        )
+        dense_latency.append((time.perf_counter() - dense_started) * 1000)
+
+        hybrid_started = time.perf_counter()
+        hybrid_results_by_query = [
+            rrf_fuse(
+                [
+                    dense_results_for_query,
+                    keyword_index.search(query, limit=top_k),
+                ],
+                limit=top_k,
+                rrf_k=rrf_k,
+            )
+            for query, dense_results_for_query in zip(
+                queries,
+                dense_results_by_query,
+                strict=True,
+            )
+        ]
+        hybrid_results = _fuse_query_results(
+            hybrid_results_by_query,
+            limit=top_k,
+            rrf_k=rrf_k,
+        )
+        hybrid_latency.append((time.perf_counter() - hybrid_started) * 1000)
+
+        dense_hit = _hit_expected_source(dense_results, expected)
+        hybrid_hit = _hit_expected_source(hybrid_results, expected)
+        dense_hits += int(dense_hit)
+        hybrid_hits += int(hybrid_hit)
+        case = {
+            "id": question["id"],
+            "question_type": question["question_type"],
+            "dense_hit": dense_hit,
+            "hybrid_hit": hybrid_hit,
+            "expected_source_ids": sorted(expected),
+            "rewrite_queries": queries,
+            "dense_chunks": [item["entity"]["chunk_id"] for item in dense_results],
+            "hybrid_chunks": [item["entity"]["chunk_id"] for item in hybrid_results],
+        }
+
+        if reranker is not None:
+            rerank_started = time.perf_counter()
+            candidates_by_query = [
+                rrf_fuse(
+                    [
+                        vector_index.search(
+                            query_embedding,
+                            limit=candidate_limit,
+                        ),
+                        keyword_index.search(query, limit=candidate_limit),
+                    ],
+                    limit=candidate_limit,
+                    rrf_k=rrf_k,
+                )
+                for query, query_embedding in zip(
+                    queries,
+                    query_embeddings,
+                    strict=True,
+                )
+            ]
+            candidates = _fuse_query_results(
+                candidates_by_query,
+                limit=candidate_limit,
+                rrf_k=rrf_k,
+            )
+            rerank_results = reranker.rerank(
+                question["question"],
+                candidates,
+                top_n=top_k,
+            )
+            rerank_latency.append((time.perf_counter() - rerank_started) * 1000)
+            rerank_hit = _hit_expected_source(rerank_results, expected)
+            rerank_hits += int(rerank_hit)
+            case["rerank_hit"] = rerank_hit
+            case["rerank_chunks"] = [
+                item["entity"]["chunk_id"] for item in rerank_results
+            ]
+        cases.append(case)
+
+    count = len(questions)
+    report = {
+        "question_count": count,
+        "top_k": top_k,
+        "rrf_k": rrf_k,
+        "dense": {
+            "hit_count": dense_hits,
+            "recall_at_k": dense_hits / count,
+        },
+        "hybrid": {
+            "hit_count": hybrid_hits,
+            "recall_at_k": hybrid_hits / count,
+        },
+        "rewrite": {
+            "strategy": rewrite_strategy,
+            "query_count_total": sum(len(queries) for queries in query_sets),
+            "query_count_mean": sum(len(queries) for queries in query_sets) / count,
+        },
+        "latency_ms": {
+            "dense_mean": sum(dense_latency) / count,
+            "hybrid_mean": sum(hybrid_latency) / count,
+            "dense_p95": _p95(dense_latency),
+            "hybrid_p95": _p95(hybrid_latency),
+            "rewrite_mean": sum(rewrite_latency) / count,
+            "rewrite_p95": _p95(rewrite_latency),
+        },
+        "cases": cases,
+    }
+    if reranker is not None:
+        report["rerank"] = {
+            "hit_count": rerank_hits,
+            "recall_at_k": rerank_hits / count,
+            "candidate_limit": candidate_limit,
+        }
+        report["latency_ms"]["rerank_mean"] = sum(rerank_latency) / count
+        report["latency_ms"]["rerank_p95"] = _p95(rerank_latency)
+    return report
+
+
+def _fuse_query_results(
+    result_lists: list[list[dict]],
+    limit: int,
+    rrf_k: int,
+) -> list[dict]:
+    if len(result_lists) == 1:
+        return result_lists[0][:limit]
+    return rrf_fuse(result_lists, limit=limit, rrf_k=rrf_k)
+
+
+def _p95(values: list[float]) -> float:
+    return sorted(values)[max(0, int(len(values) * 0.95) - 1)]

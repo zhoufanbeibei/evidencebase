@@ -1,0 +1,37 @@
+from __future__ import annotations
+
+from evidencebase.embeddings import QwenEmbeddingProvider
+from evidencebase.indexing.keyword_index import BM25KeywordIndex
+from evidencebase.indexing.vector_index import MilvusVectorIndex
+from evidencebase.retrieval.fusion import rrf_fuse
+from evidencebase.retrieval.reranker import QwenReranker
+
+
+class HybridRetriever:
+    def __init__(
+        self,
+        embedding_provider: QwenEmbeddingProvider,
+        vector_index: MilvusVectorIndex,
+        keyword_index: BM25KeywordIndex,
+    ) -> None:
+        self.embedding_provider = embedding_provider
+        self.vector_index = vector_index
+        self.keyword_index = keyword_index
+
+    def search(self, query: str, limit: int = 5, rrf_k: int = 60) -> list[dict]:
+        dense_hits = self.vector_index.search(
+            self.embedding_provider.embed_query(query),
+            limit=limit,
+        )
+        sparse_hits = self.keyword_index.search(query, limit=limit)
+        return rrf_fuse([dense_hits, sparse_hits], limit=limit, rrf_k=rrf_k)
+
+    def search_with_rerank(
+        self,
+        query: str,
+        limit: int = 5,
+        candidate_limit: int = 10,
+        rrf_k: int = 60,
+    ) -> list[dict]:
+        candidates = self.search(query, limit=candidate_limit, rrf_k=rrf_k)
+        return QwenReranker.from_env().rerank(query, candidates, top_n=limit)

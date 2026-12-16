@@ -1,0 +1,30 @@
+{"id":"q001","question":"RAG 的核心定义和一次完整的工作流程是什么？","question_type":"single_hop","expected_source_ids":["rag-intro"],"answer_points":["定义","检索","增强上下文","生成"],"must_cite":true}
+{"id":"q002","question":"RAG 与微调分别解决什么问题？应该从哪些角度进行技术选型？","question_type":"single_hop","expected_source_ids":["rag-intro"],"answer_points":["知识更新","模型行为","数据准备","成本或维护"],"must_cite":true}
+{"id":"q003","question":"教程中的四步 RAG 最小可行系统包含哪些阶段？","question_type":"single_hop","expected_source_ids":["rag-quickstart"],"answer_points":["数据准备","索引构建","查询检索","生成集成"],"must_cite":true}
+{"id":"q004","question":"RAG 文档加载器需要承担哪些主要职责？","question_type":"single_hop","expected_source_ids":["data-loading"],"answer_points":["读取文件","提取正文","保留元数据"],"must_cite":true}
+{"id":"q005","question":"Unstructured 能够把复杂文档解析成哪些类型的元素？","question_type":"single_hop","expected_source_ids":["data-loading"],"answer_points":["文档元素类型","文本或结构信息","解析结果"],"must_cite":true}
+{"id":"q006","question":"文本分块为什么会影响 RAG 的检索质量？","question_type":"single_hop","expected_source_ids":["text-chunking"],"answer_points":["上下文限制","语义完整性","召回和噪声"],"must_cite":true}
+{"id":"q007","question":"固定大小分块和递归字符分块有什么差异？","question_type":"comparison","expected_source_ids":["text-chunking"],"answer_points":["分隔规则","边界处理","适用场景"],"must_cite":true}
+{"id":"q008","question":"语义分块的基本思路是什么？它和固定大小分块的差别在哪里？","question_type":"comparison","expected_source_ids":["text-chunking"],"answer_points":["语义相似度","边界判断","计算代价"],"must_cite":true}
+{"id":"q009","question":"基于文档结构的分块为什么适合标题、表格或代码较多的资料？","question_type":"single_hop","expected_source_ids":["text-chunking"],"answer_points":["结构信息","标题路径","内容边界"],"must_cite":true}
+{"id":"q010","question":"Embedding 在 RAG 系统中承担什么作用？","question_type":"single_hop","expected_source_ids":["vector-embedding"],"answer_points":["文本表示","相似度检索","查询与文档匹配"],"must_cite":true}
+{"id":"q011","question":"选择 Embedding 模型时应该关注哪些评估维度？","question_type":"single_hop","expected_source_ids":["vector-embedding"],"answer_points":["语言支持","检索效果","速度","资源或成本"],"must_cite":true}
+{"id":"q012","question":"向量数据库与传统数据库分别适合保存和查询什么类型的数据？","question_type":"comparison","expected_source_ids":["vector-database"],"answer_points":["向量相似度","结构化条件","查询方式"],"must_cite":true}
+{"id":"q013","question":"向量数据库执行相似度检索的大致过程是什么？","question_type":"single_hop","expected_source_ids":["vector-database"],"answer_points":["向量化","索引","距离或相似度","Top-K"],"must_cite":true}
+{"id":"q014","question":"使用 FAISS 做本地向量存储时，保存和加载索引需要注意什么？","question_type":"single_hop","expected_source_ids":["vector-database"],"answer_points":["持久化","相同 Embedding 模型","加载索引"],"must_cite":true}
+{"id":"q015","question":"Milvus 中 Collection、Index 和 Search 分别承担什么职责？","question_type":"single_hop","expected_source_ids":["milvus-practice"],"answer_points":["数据集合","索引结构","检索操作"],"must_cite":true}
+{"id":"q016","question":"在 Windows 上运行教程中的 Milvus 实践需要经过哪些准备和验证步骤？","question_type":"single_hop","expected_source_ids":["milvus-practice"],"answer_points":["部署","启动","连接验证","管理命令"],"must_cite":true}
+{"id":"q017","question":"稀疏向量和密集向量各自擅长处理什么类型的匹配？","question_type":"comparison","expected_source_ids":["hybrid-search"],"answer_points":["关键词匹配","语义匹配","优势和局限"],"must_cite":true}
+{"id":"q018","question":"混合检索为什么要融合稀疏检索和密集检索？常见的融合思路是什么？","question_type":"single_hop","expected_source_ids":["hybrid-search"],"answer_points":["互补性","结果融合","排序"],"must_cite":true}
+{"id":"q019","question":"教程中的 BGE-M3 双向量实践为什么需要同时生成两类向量？","question_type":"single_hop","expected_source_ids":["hybrid-search"],"answer_points":["密集向量","稀疏向量","混合检索"],"must_cite":true}
+{"id":"q020","question":"文本到元数据过滤器要解决什么问题？","question_type":"single_hop","expected_source_ids":["query-construction"],"answer_points":["自然语言条件","结构化字段","过滤检索结果"],"must_cite":true}
+{"id":"q021","question":"文本到 Cypher 的基本原理是什么？它适合查询哪类知识？","question_type":"single_hop","expected_source_ids":["query-construction"],"answer_points":["自然语言到图查询","实体关系","图数据库"],"must_cite":true}
+{"id":"q022","question":"Multi-query 查询分解如何帮助系统处理复杂问题？","question_type":"single_hop","expected_source_ids":["query-rewriting"],"answer_points":["拆分子问题","分别检索","合并证据"],"must_cite":true}
+{"id":"q023","question":"Step-Back Prompting 在 RAG 查询中有什么用途？","question_type":"single_hop","expected_source_ids":["query-rewriting"],"answer_points":["抽象问题","补充背景","改善检索"],"must_cite":true}
+{"id":"q024","question":"HyDE 的基本思路是什么？它如何影响向量检索？","question_type":"single_hop","expected_source_ids":["query-rewriting"],"answer_points":["假设性文档","生成检索表示","向量匹配"],"must_cite":true}
+{"id":"q025","question":"查询路由器应该根据哪些信息选择不同的检索链？","question_type":"single_hop","expected_source_ids":["query-rewriting"],"answer_points":["问题类型","数据来源或领域","检索策略"],"must_cite":true}
+{"id":"q026","question":"RAG 评估三元组包含哪些部分？","question_type":"single_hop","expected_source_ids":["system-evaluation"],"answer_points":["问题","上下文或检索结果","答案"],"must_cite":true}
+{"id":"q027","question":"检索评估和响应评估分别检查什么？","question_type":"comparison","expected_source_ids":["system-evaluation"],"answer_points":["召回证据","答案质量","评估阶段"],"must_cite":true}
+{"id":"q028","question":"传统文本块 RAG 在跨文档关系和全局问题上有哪些局限？","question_type":"single_hop","expected_source_ids":["knowledge-graph-rag"],"answer_points":["碎片化上下文","实体关系","全局理解"],"must_cite":true}
+{"id":"q029","question":"Graph RAG 的通用架构通常包含哪些阶段？","question_type":"single_hop","expected_source_ids":["knowledge-graph-rag"],"answer_points":["图构建","图检索","上下文生成"],"must_cite":true}
+{"id":"q030","question":"LightRAG 相比传统向量 RAG 增加了哪些能力？这些能力适合解决什么问题？","question_type":"multi_hop","expected_source_ids":["knowledge-graph-rag","hybrid-search"],"answer_points":["知识图谱","向量检索","实体关系","复杂查询"],"must_cite":true}

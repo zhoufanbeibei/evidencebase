@@ -1,0 +1,51 @@
+services:
+  api:
+    build: .
+    env_file:
+      - .env
+    command: uvicorn evidencebase.api:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/data
+      - ./experiments:/app/experiments
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ui:
+    build: .
+    env_file:
+      - .env
+    command: streamlit run src/evidencebase/ui.py --server.address 0.0.0.0 --server.port 8502
+    ports:
+      - "8502:8502"
+    volumes:
+      - ./data:/app/data
+      - ./experiments:/app/experiments
+    depends_on:
+      api:
+        condition: service_healthy
+
+  neo4j:
+    image: neo4j:5.26-community
+    profiles: ["graph"]
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/change-me-now}
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:7474 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  neo4j_data:
+  neo4j_logs:

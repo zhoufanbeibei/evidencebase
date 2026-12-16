@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: evidencebase
+Version: 0.1.0
+Summary: A traceable RAG system for AI engineering knowledge
+Requires-Python: <3.12,>=3.11
+Requires-Dist: langchain-text-splitters
+Requires-Dist: pydantic>=2
+Requires-Dist: openai
+Requires-Dist: python-dotenv
+Requires-Dist: pymilvus
+Requires-Dist: milvus-lite
+Requires-Dist: rank-bm25
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: streamlit
+Requires-Dist: pypdf
+Requires-Dist: python-docx
+Requires-Dist: beautifulsoup4
+Requires-Dist: trafilatura
+Requires-Dist: markdown-it-py
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
