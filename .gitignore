@@ -10,6 +10,8 @@ data/raw/
 data/normalized/
 data/chunks/
 data/manifests/
+!data/manifests/
+!data/manifests/source_manifest.jsonl
 data/*.sqlite3
 data/*.db
 data/*.json
