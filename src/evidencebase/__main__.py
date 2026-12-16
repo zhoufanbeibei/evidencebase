@@ -10,6 +10,7 @@ from evidencebase.indexing.keyword_index import BM25KeywordIndex
 from evidencebase.indexing.pipeline import build_vector_index
 from evidencebase.evaluation.answer_eval import evaluate_answers
 from evidencebase.evaluation.graph_eval import evaluate_graph
+from evidencebase.evaluation.graph_eval import evaluate_graph_backends
 from evidencebase.graph import QwenGraphQueryPlanner
 from evidencebase.graph import SQLiteGraphIndex
 from evidencebase.graph import build_graph
@@ -204,6 +205,15 @@ def main() -> None:
     graph_eval_parser.add_argument("--uri", type=Path)
     graph_eval_parser.add_argument("--output", type=Path, required=True)
     graph_eval_parser.add_argument("--top-k", type=int, default=5)
+
+    graph_compare_parser = subparsers.add_parser(
+        "evaluate-graph-backends",
+        help="Compare SQLite and Neo4j graph retrieval",
+    )
+    graph_compare_parser.add_argument("--questions", type=Path, required=True)
+    graph_compare_parser.add_argument("--graph-db", type=Path, required=True)
+    graph_compare_parser.add_argument("--output", type=Path, required=True)
+    graph_compare_parser.add_argument("--top-k", type=int, default=5)
 
     args = parser.parse_args()
     if args.command == "ingest":
@@ -471,6 +481,31 @@ def main() -> None:
                 "graph_augmented_recall_at_k="
                 f"{report['graph_augmented']['recall_at_k']:.4f}"
             )
+    elif args.command == "evaluate-graph-backends":
+        neo4j_index = Neo4jGraphIndex.from_env()
+        try:
+            report = evaluate_graph_backends(
+                questions_path=args.questions,
+                sqlite_graph_db=args.graph_db,
+                neo4j_index=neo4j_index,
+                top_k=args.top_k,
+            )
+        except Exception:
+            neo4j_index.close()
+            raise
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(
+            "sqlite_recall_at_k="
+            f"{report['backends']['sqlite']['recall_at_k']:.4f} "
+            "neo4j_recall_at_k="
+            f"{report['backends']['neo4j']['recall_at_k']:.4f} "
+            "same_hit_count="
+            f"{report['agreement']['same_hit_count']}"
+        )
 
 
 if __name__ == "__main__":

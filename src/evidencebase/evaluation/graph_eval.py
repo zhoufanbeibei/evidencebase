@@ -128,6 +128,74 @@ def evaluate_graph(
     return report
 
 
+def evaluate_graph_backends(
+    questions_path: Path,
+    sqlite_graph_db: Path,
+    neo4j_index,
+    top_k: int = 5,
+) -> dict:
+    """Compare SQLite and Neo4j graph retrieval on the same labeled questions."""
+    questions = _load_questions(questions_path)
+    planner = QwenGraphQueryPlanner.from_env()
+    sqlite_index = SQLiteGraphIndex(sqlite_graph_db)
+    backends = {
+        "sqlite": sqlite_index,
+        "neo4j": neo4j_index,
+    }
+    reports = {}
+    try:
+        for name, index in backends.items():
+            hits = 0
+            latencies = []
+            cases = []
+            for question in questions:
+                started = time.perf_counter()
+                results = index.search(
+                    question["question"], planner=planner, limit=top_k
+                )
+                latencies.append((time.perf_counter() - started) * 1000)
+                expected = set(question["expected_source_ids"])
+                sources = {
+                    item["entity"]["document_id"] for item in results
+                }
+                hit = bool(sources & expected)
+                hits += int(hit)
+                cases.append(
+                    {
+                        "id": question["id"],
+                        "hit": hit,
+                        "chunks": [item["entity"]["chunk_id"] for item in results],
+                    }
+                )
+            count = len(questions)
+            reports[name] = {
+                "hit_count": hits,
+                "recall_at_k": hits / count if count else 0.0,
+                "latency_mean_ms": sum(latencies) / count if count else 0.0,
+                "latency_p95_ms": _p95(latencies),
+                "cases": cases,
+            }
+    finally:
+        sqlite_index.close()
+        neo4j_index.close()
+
+    sqlite_cases = {case["id"]: case for case in reports["sqlite"]["cases"]}
+    neo4j_cases = {case["id"]: case for case in reports["neo4j"]["cases"]}
+    agreement = {
+        "case_count": len(questions),
+        "same_hit_count": sum(
+            sqlite_cases[item_id]["hit"] == neo4j_cases[item_id]["hit"]
+            for item_id in sqlite_cases.keys() & neo4j_cases.keys()
+        ),
+    }
+    return {
+        "question_count": len(questions),
+        "top_k": top_k,
+        "backends": reports,
+        "agreement": agreement,
+    }
+
+
 def _load_questions(path: Path) -> list[dict]:
     with path.open("r", encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]

@@ -8,6 +8,7 @@ from evidencebase.graph import export_neo4j_cypher
 from evidencebase.graph import Neo4jGraphIndex
 from evidencebase.graph import import_neo4j_cypher
 from evidencebase.graph import normalize_name
+from evidencebase.evaluation.graph_eval import evaluate_graph_backends
 
 
 class FakeChatProvider:
@@ -237,3 +238,39 @@ def test_import_neo4j_cypher_skips_comments_and_executes_statements(tmp_path: Pa
 
     assert count == 2
     assert len(driver.session_instance.statements) == 2
+
+
+def test_evaluate_graph_backends_compares_recall_and_agreement(
+    tmp_path: Path, monkeypatch
+) -> None:
+    graph_db = tmp_path / "graph.db"
+    index = SQLiteGraphIndex(graph_db, recreate=True)
+    index.replace_document(
+        "doc-1",
+        [_chunk("doc-1-0000", "RAG uses LLM.", 0)],
+        {"entities": [{"name": "RAG", "type": "method"}], "relations": []},
+    )
+    index.close()
+    questions = tmp_path / "questions.jsonl"
+    questions.write_text(
+        '{"id":"q1","question":"What is RAG?",'
+        '"expected_source_ids":["doc-1"]}\n',
+        encoding="utf-8",
+    )
+
+    class FakeNeo4j:
+        def search(self, question, planner, limit):
+            return [{"entity": {"chunk_id": "doc-1-0000", "document_id": "doc-1"}}]
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(
+        "evidencebase.evaluation.graph_eval.QwenGraphQueryPlanner.from_env",
+        lambda: FakePlanner(["RAG"]),
+    )
+    report = evaluate_graph_backends(questions, graph_db, FakeNeo4j(), top_k=1)
+
+    assert report["backends"]["sqlite"]["recall_at_k"] == 1.0
+    assert report["backends"]["neo4j"]["recall_at_k"] == 1.0
+    assert report["agreement"] == {"case_count": 1, "same_hit_count": 1}
