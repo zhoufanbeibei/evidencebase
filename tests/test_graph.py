@@ -6,6 +6,7 @@ from evidencebase.graph import build_graph
 from evidencebase.graph import entity_aliases
 from evidencebase.graph import export_neo4j_cypher
 from evidencebase.graph import Neo4jGraphIndex
+from evidencebase.graph import import_neo4j_cypher
 from evidencebase.graph import normalize_name
 
 
@@ -193,3 +194,46 @@ def test_neo4j_graph_index_maps_driver_records() -> None:
 
     assert hits[0]["entity"]["chunk_id"] == "doc-1-0000"
     assert hits[0]["graph_entities"] == ["RAG"]
+
+
+def test_import_neo4j_cypher_skips_comments_and_executes_statements(tmp_path: Path) -> None:
+    cypher_path = tmp_path / "graph.cypher"
+    cypher_path.write_text(
+        "// comment\n\nCREATE (:Entity {name: 'RAG'});\n"
+        "MERGE (:Chunk {chunk_id: 'c1'});\n",
+        encoding="utf-8",
+    )
+
+    class Result:
+        def consume(self):
+            return None
+
+    class Session:
+        def __init__(self):
+            self.statements = []
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def run(self, statement):
+            self.statements.append(statement)
+            return Result()
+
+    class Driver:
+        def __init__(self):
+            self.session_instance = Session()
+
+        def session(self, database):
+            return self.session_instance
+
+        def close(self):
+            pass
+
+    driver = Driver()
+    count = import_neo4j_cypher(cypher_path, Neo4jGraphIndex(driver))
+
+    assert count == 2
+    assert len(driver.session_instance.statements) == 2

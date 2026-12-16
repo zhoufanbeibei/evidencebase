@@ -15,6 +15,7 @@ from evidencebase.graph import SQLiteGraphIndex
 from evidencebase.graph import build_graph
 from evidencebase.graph import export_neo4j_cypher
 from evidencebase.graph import Neo4jGraphIndex
+from evidencebase.graph import import_neo4j_cypher
 from evidencebase.incremental import sync_index
 from evidencebase.query import answer_question_with_trace
 from evidencebase.retrieval.hybrid import HybridRetriever
@@ -69,6 +70,11 @@ def main() -> None:
     )
     neo4j_search_parser.add_argument("--question", required=True)
     neo4j_search_parser.add_argument("--limit", type=int, default=5)
+
+    neo4j_import_parser = subparsers.add_parser(
+        "neo4j-import", help="Import an exported Cypher file into Neo4j"
+    )
+    neo4j_import_parser.add_argument("--cypher", type=Path, required=True)
 
     search_parser = subparsers.add_parser("search", help="Search the Milvus Lite vector index")
     search_parser.add_argument("--uri", type=Path, required=True)
@@ -249,6 +255,13 @@ def main() -> None:
             index.close()
         for hit in hits:
             print(json.dumps(hit, ensure_ascii=True))
+    elif args.command == "neo4j-import":
+        index = Neo4jGraphIndex.from_env()
+        try:
+            statement_count = import_neo4j_cypher(args.cypher, index)
+        finally:
+            index.close()
+        print(f"statements_imported={statement_count}")
     elif args.command == "search":
         from evidencebase.embeddings import QwenEmbeddingProvider
         from evidencebase.indexing.vector_index import MilvusVectorIndex

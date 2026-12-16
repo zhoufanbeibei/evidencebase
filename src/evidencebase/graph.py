@@ -507,6 +507,19 @@ class Neo4jGraphIndex:
             ]
 
 
+def import_neo4j_cypher(cypher_path: Path, index: Neo4jGraphIndex) -> int:
+    """Execute one exported Neo4j statement per non-empty line."""
+    statements = [
+        line.strip()
+        for line in cypher_path.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("//")
+    ]
+    with index.driver.session(database=index.database) as session:
+        for statement in statements:
+            session.run(statement).consume()
+    return len(statements)
+
+
 def build_graph(
     chunks_path: Path,
     graph_db: Path,

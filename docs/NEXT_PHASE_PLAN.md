@@ -245,3 +245,13 @@ Docker 可用后执行 `docker compose --profile graph up --build`，导入 Cyph
 - Push 和 Pull Request 都会触发 CI
 
 下一阶段在 GitHub CI 稳定后，再进行 Neo4j 在线对照和 LightRAG 评估。
+
+## 已完成的下一阶段十六
+
+完成 Neo4j 图谱导入命令：
+
+- 新增 `neo4j-import --cypher data/graph/evidencebase_neo4j.cypher`
+- 导入器跳过导出文件注释，逐条执行 Cypher 并报告导入语句数
+- 增加导入器单元测试，SQLite 默认后端保持不变
+
+当前机器仍没有 Docker 或 Neo4j 服务，因此只完成导入逻辑测试，未报告在线查询延迟。Neo4j 可用后，先执行导入，再运行 `neo4j-search` 和 SQLite/Neo4j Recall@5 对照。
