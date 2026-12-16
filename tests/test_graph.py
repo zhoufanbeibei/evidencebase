@@ -9,6 +9,7 @@ from evidencebase.graph import Neo4jGraphIndex
 from evidencebase.graph import import_neo4j_cypher
 from evidencebase.graph import normalize_name
 from evidencebase.evaluation.graph_eval import evaluate_graph_backends
+from evidencebase.lightrag import LightRAGHttpIndex
 
 
 class FakeChatProvider:
@@ -274,3 +275,34 @@ def test_evaluate_graph_backends_compares_recall_and_agreement(
     assert report["backends"]["sqlite"]["recall_at_k"] == 1.0
     assert report["backends"]["neo4j"]["recall_at_k"] == 1.0
     assert report["agreement"] == {"case_count": 1, "same_hit_count": 1}
+
+
+def test_lightrag_http_index_maps_references(monkeypatch) -> None:
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def read(self):
+            return (
+                b'{"references":[{"reference_id":"r1",'
+                b'"file_path":"doc-1.md","content":["RAG evidence"]}]}'
+            )
+
+    captured = {}
+
+    def fake_urlopen(request, timeout):
+        captured["request"] = request
+        captured["timeout"] = timeout
+        return Response()
+
+    monkeypatch.setattr("evidencebase.lightrag.urlopen", fake_urlopen)
+    hits = LightRAGHttpIndex("http://localhost:9621", "secret").search(
+        "What is RAG?", limit=1
+    )
+
+    assert hits[0]["entity"]["document_id"] == "doc-1"
+    assert hits[0]["entity"]["text"] == "RAG evidence"
+    assert captured["request"].get_header("X-api-key") == "secret"

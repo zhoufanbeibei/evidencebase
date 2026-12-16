@@ -269,6 +269,19 @@ $env:NEO4J_PASSWORD="your-password"
 python -m evidencebase neo4j-search --question "What is RAG?" --limit 5
 ```
 
+LightRAG Server 可以作为可选 HTTP 后端参与对照评估。服务启动后设置地址：
+
+```powershell
+$env:LIGHTRAG_URL="http://127.0.0.1:9621"
+$env:LIGHTRAG_API_KEY="your-api-key"
+python -m evidencebase lightrag-search --question "What is RAG?" --limit 5
+python -m evidencebase evaluate-lightrag `
+  --questions data/eval/questions.jsonl `
+  --graph-db data/graph/evidencebase_graph.db `
+  --output experiments/graph_rag/lightrag_comparison.json `
+  --top-k 5
+```
+
 Docker 可用后，可以使用 Compose 同时启动 API 和 Streamlit：
 
 ```powershell

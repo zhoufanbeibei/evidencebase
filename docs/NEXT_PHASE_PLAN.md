@@ -267,3 +267,16 @@ Docker 可用后执行 `docker compose --profile graph up --build`，导入 Cyph
 - 增加 Fake Neo4j Driver 单元测试
 
 当前机器没有 Neo4j 服务，因此本阶段只验证评估逻辑。服务可用后，导入图谱并执行该命令生成真实对照报告。
+
+## 已完成的下一阶段十八
+
+接入 LightRAG Server 对照适配器：
+
+- 新增 `LightRAGHttpIndex`，调用 LightRAG `/query` 接口
+- 请求启用 references 和 chunk content，统一映射为 EvidenceBase chunk 结构
+- 新增 `lightrag-search` 命令
+- 新增 `evaluate-lightrag`，复用 SQLite 与 Neo4j 对照评估逻辑
+- LightRAG 作为可选 HTTP 服务，不加入主 Python 依赖
+- 增加 Fake HTTP 响应测试
+
+当前机器没有 LightRAG Server，因此只完成适配和测试，未报告 LightRAG 在线结果。启动 LightRAG 后设置 `LIGHTRAG_URL`，再运行 `evaluate-lightrag`。

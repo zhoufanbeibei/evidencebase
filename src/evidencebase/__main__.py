@@ -17,6 +17,7 @@ from evidencebase.graph import build_graph
 from evidencebase.graph import export_neo4j_cypher
 from evidencebase.graph import Neo4jGraphIndex
 from evidencebase.graph import import_neo4j_cypher
+from evidencebase.lightrag import LightRAGHttpIndex
 from evidencebase.incremental import sync_index
 from evidencebase.query import answer_question_with_trace
 from evidencebase.retrieval.hybrid import HybridRetriever
@@ -76,6 +77,12 @@ def main() -> None:
         "neo4j-import", help="Import an exported Cypher file into Neo4j"
     )
     neo4j_import_parser.add_argument("--cypher", type=Path, required=True)
+
+    lightrag_search_parser = subparsers.add_parser(
+        "lightrag-search", help="Search a LightRAG Server"
+    )
+    lightrag_search_parser.add_argument("--question", required=True)
+    lightrag_search_parser.add_argument("--limit", type=int, default=5)
 
     search_parser = subparsers.add_parser("search", help="Search the Milvus Lite vector index")
     search_parser.add_argument("--uri", type=Path, required=True)
@@ -215,6 +222,14 @@ def main() -> None:
     graph_compare_parser.add_argument("--output", type=Path, required=True)
     graph_compare_parser.add_argument("--top-k", type=int, default=5)
 
+    lightrag_eval_parser = subparsers.add_parser(
+        "evaluate-lightrag", help="Compare SQLite graph retrieval with LightRAG"
+    )
+    lightrag_eval_parser.add_argument("--questions", type=Path, required=True)
+    lightrag_eval_parser.add_argument("--graph-db", type=Path, required=True)
+    lightrag_eval_parser.add_argument("--output", type=Path, required=True)
+    lightrag_eval_parser.add_argument("--top-k", type=int, default=5)
+
     args = parser.parse_args()
     if args.command == "ingest":
         count = ingest_manifest(
@@ -272,6 +287,10 @@ def main() -> None:
         finally:
             index.close()
         print(f"statements_imported={statement_count}")
+    elif args.command == "lightrag-search":
+        index = LightRAGHttpIndex.from_env()
+        for hit in index.search(args.question, limit=args.limit):
+            print(json.dumps(hit, ensure_ascii=True))
     elif args.command == "search":
         from evidencebase.embeddings import QwenEmbeddingProvider
         from evidencebase.indexing.vector_index import MilvusVectorIndex
@@ -505,6 +524,25 @@ def main() -> None:
             f"{report['backends']['neo4j']['recall_at_k']:.4f} "
             "same_hit_count="
             f"{report['agreement']['same_hit_count']}"
+        )
+    elif args.command == "evaluate-lightrag":
+        report = evaluate_graph_backends(
+            questions_path=args.questions,
+            sqlite_graph_db=args.graph_db,
+            neo4j_index=LightRAGHttpIndex.from_env(),
+            top_k=args.top_k,
+            secondary_name="lightrag",
+        )
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(
+            "sqlite_recall_at_k="
+            f"{report['backends']['sqlite']['recall_at_k']:.4f} "
+            "lightrag_recall_at_k="
+            f"{report['backends']['lightrag']['recall_at_k']:.4f}"
         )
 
 

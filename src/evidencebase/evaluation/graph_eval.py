@@ -133,6 +133,7 @@ def evaluate_graph_backends(
     sqlite_graph_db: Path,
     neo4j_index,
     top_k: int = 5,
+    secondary_name: str = "neo4j",
 ) -> dict:
     """Compare SQLite and Neo4j graph retrieval on the same labeled questions."""
     questions = _load_questions(questions_path)
@@ -140,7 +141,7 @@ def evaluate_graph_backends(
     sqlite_index = SQLiteGraphIndex(sqlite_graph_db)
     backends = {
         "sqlite": sqlite_index,
-        "neo4j": neo4j_index,
+        secondary_name: neo4j_index,
     }
     reports = {}
     try:
@@ -180,12 +181,14 @@ def evaluate_graph_backends(
         neo4j_index.close()
 
     sqlite_cases = {case["id"]: case for case in reports["sqlite"]["cases"]}
-    neo4j_cases = {case["id"]: case for case in reports["neo4j"]["cases"]}
+    secondary_cases = {
+        case["id"]: case for case in reports[secondary_name]["cases"]
+    }
     agreement = {
         "case_count": len(questions),
         "same_hit_count": sum(
-            sqlite_cases[item_id]["hit"] == neo4j_cases[item_id]["hit"]
-            for item_id in sqlite_cases.keys() & neo4j_cases.keys()
+            sqlite_cases[item_id]["hit"] == secondary_cases[item_id]["hit"]
+            for item_id in sqlite_cases.keys() & secondary_cases.keys()
         ),
     }
     return {
