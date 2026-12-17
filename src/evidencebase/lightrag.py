@@ -18,7 +18,8 @@ class LightRAGHttpIndex:
     @classmethod
     def from_env(cls) -> "LightRAGHttpIndex":
         base_url = os.getenv("LIGHTRAG_URL", "http://127.0.0.1:9621")
-        return cls(base_url, os.getenv("LIGHTRAG_API_KEY"))
+        timeout = float(os.getenv("LIGHTRAG_TIMEOUT", "30"))
+        return cls(base_url, os.getenv("LIGHTRAG_API_KEY"), timeout)
 
     def search(self, question: str, planner=None, limit: int = 5) -> list[dict]:
         payload = {

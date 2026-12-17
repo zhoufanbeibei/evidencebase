@@ -275,6 +275,7 @@ LightRAG Server 可以作为可选 HTTP 后端参与对照评估。服务启动�
 pip install -e ".[lightrag]"
 $env:LIGHTRAG_URL="http://127.0.0.1:9621"
 $env:LIGHTRAG_API_KEY="your-api-key"
+$env:LIGHTRAG_TIMEOUT="180"
 python -m evidencebase lightrag-search --question "What is RAG?" --limit 5
 python -m evidencebase evaluate-lightrag `
   --questions data/eval/questions.jsonl `
