@@ -303,3 +303,16 @@ Docker Desktop 已安装，但 Docker Linux 引擎仍未启动。WSL2 发行版�
 - LightRAG 日志确认 qwen-plus 和 text-embedding-v3 已加载
 
 Docker Linux 引擎仍未启动，Neo4j 在线对照等待 WSL2 初始化完成。
+
+## 已完成的下一阶段二十一
+
+完成 LightRAG 真实知识库和评估：
+
+- 向本地 LightRAG 导入 12 份 AI 工程文档
+- 使用 30 个标注问题运行真实查询
+- 修正 LightRAG 内部 reference ID 与 EvidenceBase 文档 ID 的映射
+- LightRAG Recall@5 为 1.0000，平均延迟 487.71 ms，P95 延迟 622.05 ms
+- SQLite 同批问题 Recall@5 为 0.9000，平均延迟 1418.54 ms
+- 报告保存到 `experiments/graph_rag/lightrag_comparison.json`
+
+Docker Desktop 日志仍报告 `WSL update required`，因此 Neo4j 服务和三后端完整对照尚未完成。
