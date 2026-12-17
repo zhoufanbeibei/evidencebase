@@ -227,6 +227,7 @@ def main() -> None:
     )
     lightrag_eval_parser.add_argument("--questions", type=Path, required=True)
     lightrag_eval_parser.add_argument("--graph-db", type=Path, required=True)
+    lightrag_eval_parser.add_argument("--chunks", type=Path, required=True)
     lightrag_eval_parser.add_argument("--output", type=Path, required=True)
     lightrag_eval_parser.add_argument("--top-k", type=int, default=5)
 
@@ -529,7 +530,7 @@ def main() -> None:
         report = evaluate_graph_backends(
             questions_path=args.questions,
             sqlite_graph_db=args.graph_db,
-            neo4j_index=LightRAGHttpIndex.from_env(),
+            neo4j_index=LightRAGHttpIndex.from_env(args.chunks),
             top_k=args.top_k,
             secondary_name="lightrag",
         )

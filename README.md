@@ -280,6 +280,7 @@ python -m evidencebase lightrag-search --question "What is RAG?" --limit 5
 python -m evidencebase evaluate-lightrag `
   --questions data/eval/questions.jsonl `
   --graph-db data/graph/evidencebase_graph.db `
+  --chunks data/chunks/initial.jsonl `
   --output experiments/graph_rag/lightrag_comparison.json `
   --top-k 5
 ```

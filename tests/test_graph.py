@@ -306,3 +306,35 @@ def test_lightrag_http_index_maps_references(monkeypatch) -> None:
     assert hits[0]["entity"]["document_id"] == "doc-1"
     assert hits[0]["entity"]["text"] == "RAG evidence"
     assert captured["request"].get_header("X-api-key") == "secret"
+
+
+def test_lightrag_http_index_matches_reference_content_to_document(
+    monkeypatch, tmp_path: Path
+) -> None:
+    chunks_path = tmp_path / "chunks.jsonl"
+    chunks_path.write_text(
+        '{"chunk_id":"c1","document_id":"doc-1","title":"Test",'
+        '"source_url":"source","text":"RAG evidence content",'
+        '"chunk_index":0,"heading_path":[]}\n',
+        encoding="utf-8",
+    )
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def read(self):
+            return (
+                b'{"references":[{"reference_id":"1",'
+                b'"file_path":"1","content":["RAG evidence content"]}]}'
+            )
+
+    monkeypatch.setattr("evidencebase.lightrag.urlopen", lambda *args, **kwargs: Response())
+    hits = LightRAGHttpIndex("http://localhost:9621", chunks_path=chunks_path).search(
+        "RAG", limit=1
+    )
+
+    assert hits[0]["entity"]["document_id"] == "doc-1"

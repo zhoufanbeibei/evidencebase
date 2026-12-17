@@ -6,20 +6,29 @@ from pathlib import Path
 from urllib.request import Request
 from urllib.request import urlopen
 
+from evidencebase.ingestion.pipeline import load_chunks
+
 
 class LightRAGHttpIndex:
     """Small adapter for LightRAG Server's /query endpoint."""
 
-    def __init__(self, base_url: str, api_key: str | None = None, timeout: float = 30):
+    def __init__(
+        self,
+        base_url: str,
+        api_key: str | None = None,
+        timeout: float = 30,
+        chunks_path: Path | None = None,
+    ):
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.timeout = timeout
+        self.chunks = load_chunks(chunks_path) if chunks_path else []
 
     @classmethod
-    def from_env(cls) -> "LightRAGHttpIndex":
+    def from_env(cls, chunks_path: Path | None = None) -> "LightRAGHttpIndex":
         base_url = os.getenv("LIGHTRAG_URL", "http://127.0.0.1:9621")
         timeout = float(os.getenv("LIGHTRAG_TIMEOUT", "30"))
-        return cls(base_url, os.getenv("LIGHTRAG_API_KEY"), timeout)
+        return cls(base_url, os.getenv("LIGHTRAG_API_KEY"), timeout, chunks_path)
 
     def search(self, question: str, planner=None, limit: int = 5) -> list[dict]:
         payload = {
@@ -41,18 +50,21 @@ class LightRAGHttpIndex:
         with urlopen(request, timeout=self.timeout) as response:
             body = json.loads(response.read().decode("utf-8"))
         references = body.get("references", [])
-        return [_reference_to_hit(reference, index) for index, reference in enumerate(references[:limit])]
+        return [
+            _reference_to_hit(reference, index, self.chunks)
+            for index, reference in enumerate(references[:limit])
+        ]
 
     def close(self) -> None:
         return None
 
 
-def _reference_to_hit(reference: dict, index: int) -> dict:
+def _reference_to_hit(reference: dict, index: int, chunks: list[dict]) -> dict:
     file_path = str(reference.get("file_path") or reference.get("document_id") or "")
-    document_id = Path(file_path).stem if file_path else "lightrag"
     content = reference.get("content", "")
     if isinstance(content, list):
         content = "\n\n".join(str(item) for item in content)
+    document_id = _match_document_id(str(content), file_path, chunks)
     chunk_id = str(reference.get("reference_id") or f"lightrag-{index}")
     return {
         "chunk_id": chunk_id,
@@ -66,3 +78,17 @@ def _reference_to_hit(reference: dict, index: int) -> dict:
             "chunk_index": index,
         },
     }
+
+
+def _match_document_id(content: str, file_path: str, chunks: list[dict]) -> str:
+    if file_path:
+        path_id = Path(file_path).stem
+        for chunk in chunks:
+            if chunk["document_id"] == path_id:
+                return path_id
+    sample = content.strip()[:80]
+    if sample:
+        for chunk in chunks:
+            if sample in chunk["text"]:
+                return chunk["document_id"]
+    return Path(file_path).stem if file_path else "lightrag"
