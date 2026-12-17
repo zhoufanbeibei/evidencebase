@@ -20,6 +20,7 @@ data/graph/*.db
 data/graph/*.json
 data/index/
 data/observability/
+lightrag.log
 
 experiments/*/outputs/
 experiments/*/logs/
