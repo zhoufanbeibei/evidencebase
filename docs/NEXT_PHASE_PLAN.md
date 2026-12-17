@@ -291,3 +291,15 @@ Docker 可用后执行 `docker compose --profile graph up --build`，导入 Cyph
 - `lightrag-server --help` 已验证服务入口可以加载
 
 Docker Desktop 已安装，但 Docker Linux 引擎仍未启动。WSL2 发行版和系统功能状态需要管理员权限或系统重启后继续验证。
+
+## 已完成的下一阶段二十
+
+完成本地 LightRAG 服务启动验证：
+
+- 使用 `DASHSCOPE_API_KEY` 配置 Qwen OpenAI 兼容接口
+- LLM 和 Embedding 地址均配置为 DashScope compatible-mode
+- 新增 `scripts/start_lightrag_local.ps1`
+- `/health` 返回 HTTP 200
+- LightRAG 日志确认 qwen-plus 和 text-embedding-v3 已加载
+
+Docker Linux 引擎仍未启动，Neo4j 在线对照等待 WSL2 初始化完成。

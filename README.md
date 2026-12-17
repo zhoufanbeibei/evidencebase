@@ -283,6 +283,12 @@ python -m evidencebase evaluate-lightrag `
   --top-k 5
 ```
 
+也可以使用项目脚本启动本地 LightRAG。脚本从 `DASHSCOPE_API_KEY` 读取密钥：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start_lightrag_local.ps1
+```
+
 Docker 可用后，可以使用 Compose 同时启动 API 和 Streamlit：
 
 ```powershell
