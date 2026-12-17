@@ -280,3 +280,14 @@ Docker 可用后执行 `docker compose --profile graph up --build`，导入 Cyph
 - 增加 Fake HTTP 响应测试
 
 当前机器没有 LightRAG Server，因此只完成适配和测试，未报告 LightRAG 在线结果。启动 LightRAG 后设置 `LIGHTRAG_URL`，再运行 `evaluate-lightrag`。
+
+## 已完成的下一阶段十九
+
+补齐本地 LightRAG 运行环境：
+
+- 安装 `lightrag-hku==1.5.8`
+- 补齐 `PyJWT` 和 `bcrypt` 运行时依赖
+- 新增 `.[lightrag]` 可选依赖组，便于重新安装
+- `lightrag-server --help` 已验证服务入口可以加载
+
+Docker Desktop 已安装，但 Docker Linux 引擎仍未启动。WSL2 发行版和系统功能状态需要管理员权限或系统重启后继续验证。

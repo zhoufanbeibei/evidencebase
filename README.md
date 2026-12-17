@@ -272,6 +272,7 @@ python -m evidencebase neo4j-search --question "What is RAG?" --limit 5
 LightRAG Server 可以作为可选 HTTP 后端参与对照评估。服务启动后设置地址：
 
 ```powershell
+pip install -e ".[lightrag]"
 $env:LIGHTRAG_URL="http://127.0.0.1:9621"
 $env:LIGHTRAG_API_KEY="your-api-key"
 python -m evidencebase lightrag-search --question "What is RAG?" --limit 5

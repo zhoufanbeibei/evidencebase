@@ -28,6 +28,11 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest"]
 graph = ["neo4j>=5"]
+lightrag = [
+    "lightrag-hku==1.5.8",
+    "PyJWT>=2.8",
+    "bcrypt>=4",
+]
 
 [project.scripts]
 evidencebase = "evidencebase.__main__:main"
