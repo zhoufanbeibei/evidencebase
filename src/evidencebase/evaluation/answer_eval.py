@@ -20,6 +20,20 @@ def extract_citation_ids(answer: str) -> list[str]:
     return list(dict.fromkeys(_CITATION_PATTERN.findall(answer)))
 
 
+def resolve_citation_ids(answer: str, hits: list[dict]) -> list[str]:
+    """Resolve numeric LightRAG references to the corresponding chunk IDs."""
+    resolved = []
+    hit_ids = [hit["entity"]["chunk_id"] for hit in hits]
+    for citation_id in extract_citation_ids(answer):
+        if citation_id.isdigit():
+            index = int(citation_id) - 1
+            if 0 <= index < len(hit_ids):
+                citation_id = hit_ids[index]
+        if citation_id not in resolved:
+            resolved.append(citation_id)
+    return resolved
+
+
 def answer_point_coverage(answer: str, answer_points: list[str]) -> float:
     if not answer_points:
         return 1.0
@@ -207,7 +221,7 @@ def evaluate_backend_answers(
                 hits = backend.search(question["question"], planner=planner, limit=limit)
                 answer = answer_provider.answer(question["question"], build_context(hits))
             latencies.append((time.perf_counter() - started) * 1000)
-            citation_ids = extract_citation_ids(answer)
+            citation_ids = resolve_citation_ids(answer, hits)
             valid_citations = [item for item in citation_ids if item in chunk_documents]
             retrieved_ids = [item["entity"]["chunk_id"] for item in hits]
             cited_documents = {chunk_documents[item] for item in valid_citations}

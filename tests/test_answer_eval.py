@@ -1,6 +1,7 @@
 from evidencebase.evaluation.answer_eval import answer_point_coverage
 from evidencebase.evaluation.answer_eval import extract_citation_ids
 from evidencebase.evaluation.answer_eval import summarize_answer_reports
+from evidencebase.evaluation.answer_eval import resolve_citation_ids
 
 
 def test_extract_citation_ids_deduplicates() -> None:
@@ -44,3 +45,14 @@ def test_summarize_answer_reports_uses_common_question_count(tmp_path) -> None:
     report = summarize_answer_reports({"sqlite": path})
     assert report["best_answer_coverage_backend"] == "sqlite"
     assert report["backends"]["sqlite"]["coverage_gap_to_best"] == 0.0
+
+
+def test_resolve_citation_ids_maps_numeric_references() -> None:
+    hits = [
+        {"entity": {"chunk_id": "doc-1-0000"}},
+        {"entity": {"chunk_id": "doc-2-0000"}},
+    ]
+    assert resolve_citation_ids("first [1], second [2]", hits) == [
+        "doc-1-0000",
+        "doc-2-0000",
+    ]
