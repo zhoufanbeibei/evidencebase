@@ -172,6 +172,7 @@ def test_neo4j_graph_index_maps_driver_records() -> None:
             return None
 
         def run(self, query, **parameters):
+            self.query = query
             return [
                 {
                     "chunk_id": "doc-1-0000",

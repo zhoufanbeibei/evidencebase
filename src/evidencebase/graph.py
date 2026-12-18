@@ -475,12 +475,20 @@ class Neo4jGraphIndex:
             return []
         query = """
         MATCH (e:Entity)
-        WHERE e.name_norm IN $names OR any(alias IN coalesce(e.aliases, []) WHERE alias IN $names)
+        WHERE any(name IN $names WHERE
+            e.name_norm = name OR e.name_norm CONTAINS name OR name CONTAINS e.name_norm
+            OR any(alias IN coalesce(e.aliases, []) WHERE
+                alias = name OR alias CONTAINS name OR name CONTAINS alias))
         OPTIONAL MATCH (e)-[:MENTIONS]->(direct:Chunk)
         OPTIONAL MATCH (e)-[:RELATED_TO*1..2]-(neighbor:Entity)-[:MENTIONS]->(related:Chunk)
-        WITH e, collect(DISTINCT direct) + collect(DISTINCT related) AS chunks
-        UNWIND chunks AS c
-        WITH c, collect(DISTINCT e.name) AS entities, count(*) AS score
+        WITH e,
+             collect(DISTINCT direct) AS direct_chunks,
+             collect(DISTINCT related) AS related_chunks
+        UNWIND (direct_chunks + related_chunks) AS c
+        WITH c,
+             collect(DISTINCT e.name) AS entities,
+             count(DISTINCT CASE WHEN c IN direct_chunks THEN e.name END) * 3
+             + count(DISTINCT CASE WHEN c IN related_chunks THEN e.name END) AS score
         RETURN c.chunk_id AS chunk_id, c.document_id AS document_id,
                c.title AS title, c.source_url AS source_url, c.text AS text,
                c.chunk_index AS chunk_index, entities, score

@@ -330,3 +330,15 @@ Docker Desktop 日志仍报告 `WSL update required`，因此 Neo4j 服务和三
 - 结果保存到 `experiments/graph_rag/neo4j_comparison.json`
 
 LightRAG 真实结果仍为 Recall@5 1.0000，平均延迟 487.71 ms。三后端结果已经分别完成，后续可整理最终对照报告并优化 Neo4j 查询。
+
+## 已完成的下一阶段二十三
+
+完成 Neo4j 查询评分优化：
+
+- 支持实体名称和别名的包含匹配
+- 提高直接实体 mention chunk 的评分权重
+- 保留一到两跳关系扩展作为补充证据
+- Neo4j Recall@5 从 0.7000 提升到 0.7333
+- Neo4j 平均延迟从 2807.66 ms 降到 1596.82 ms
+- P95 延迟为 2648.33 ms
+- 优化报告保存到 `experiments/graph_rag/neo4j_optimized_comparison.json`
