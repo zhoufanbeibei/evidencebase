@@ -352,3 +352,15 @@ LightRAG 真实结果仍为 Recall@5 1.0000，平均延迟 487.71 ms。三后端
 - 统一输出 Recall@K、平均延迟、P95 延迟
 - 计算距最佳 Recall 的差值和相对最快延迟倍数
 - 标记 Recall 最佳后端和延迟最快后端
+
+## 已完成的下一阶段二十五
+
+加入三后端答案级评估：
+
+- SQLite 和 Neo4j 使用统一的证据上下文与 Qwen 生成流程
+- LightRAG 保留服务端生成答案，同时统一映射引用证据
+- 统计答案要点覆盖率、引用精确率、引用来源召回率和答案延迟
+- 新增 `evaluate-backend-answers` 与 `summarize-answer-reports`
+- Neo4j 工厂方法自动加载 `.env`，减少本地启动配置遗漏
+
+本阶段代码与 CI 已验收。真实三后端答案评估需要 Docker Desktop 恢复 Neo4j 7687 端口后执行。

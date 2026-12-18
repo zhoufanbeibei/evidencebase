@@ -295,6 +295,18 @@ python -m evidencebase summarize-backends `
   --output experiments/graph_rag/backend_summary.json
 ```
 
+答案级三后端对照需要 Neo4j 和 LightRAG 服务同时运行：
+
+```powershell
+python -m evidencebase evaluate-backend-answers `
+  --questions data/eval/questions.jsonl `
+  --chunks data/chunks/initial.jsonl `
+  --graph-db data/graph/evidencebase_graph.db `
+  --output experiments/graph_rag/backend_answer_comparison.json
+```
+
+完成三份答案报告后，可以用 `summarize-answer-reports` 汇总答案要点覆盖率、引用准确率和延迟。
+
 也可以使用项目脚本启动本地 LightRAG。脚本从 `DASHSCOPE_API_KEY` 读取密钥：
 
 ```powershell
