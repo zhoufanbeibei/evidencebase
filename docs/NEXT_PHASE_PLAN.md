@@ -316,3 +316,17 @@ Docker Linux 引擎仍未启动，Neo4j 在线对照等待 WSL2 初始化完成�
 - 报告保存到 `experiments/graph_rag/lightrag_comparison.json`
 
 Docker Desktop 日志仍报告 `WSL update required`，因此 Neo4j 服务和三后端完整对照尚未完成。
+
+## 已完成的下一阶段二十二
+
+完成 Docker、Neo4j 在线验证和真实 Neo4j 评估：
+
+- 启动 WSL2 Ubuntu-22.04 后 Docker Engine 恢复，版本为 29.10.2
+- Neo4j 5.26 Community 容器健康检查通过，7474 和 7687 端口可用
+- 导入 3207 条 Cypher 语句
+- `neo4j-search` 真实查询返回图证据
+- 30 题 Neo4j Recall@5 为 0.7000，平均延迟 2807.66 ms，P95 延迟 3122.55 ms
+- SQLite 同次对照 Recall@5 为 0.8667，平均延迟 1904.59 ms
+- 结果保存到 `experiments/graph_rag/neo4j_comparison.json`
+
+LightRAG 真实结果仍为 Recall@5 1.0000，平均延迟 487.71 ms。三后端结果已经分别完成，后续可整理最终对照报告并优化 Neo4j 查询。
