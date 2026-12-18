@@ -1,0 +1,40 @@
+{
+  "question_count": 30,
+  "backends": {
+    "sqlite": {
+      "question_count": 30,
+      "top_k": 5,
+      "hit_count": 25,
+      "recall_at_k": 0.8333333333333334,
+      "latency_mean_ms": 1448.2032333334853,
+      "latency_p95_ms": 2192.4348000002283,
+      "source_report": "experiments\\graph_rag\\neo4j_optimized_comparison.json",
+      "recall_gap_to_best": 0.16666666666666663,
+      "latency_ratio_to_fastest": 2.9693648700897683
+    },
+    "neo4j": {
+      "question_count": 30,
+      "top_k": 5,
+      "hit_count": 22,
+      "recall_at_k": 0.7333333333333333,
+      "latency_mean_ms": 1596.8152866666667,
+      "latency_p95_ms": 2648.3336999999665,
+      "source_report": "experiments\\graph_rag\\neo4j_optimized_comparison.json",
+      "recall_gap_to_best": 0.2666666666666667,
+      "latency_ratio_to_fastest": 3.274075839021737
+    },
+    "lightrag": {
+      "question_count": 30,
+      "top_k": 5,
+      "hit_count": 30,
+      "recall_at_k": 1.0,
+      "latency_mean_ms": 487.714813333029,
+      "latency_p95_ms": 622.0463999998174,
+      "source_report": "experiments\\graph_rag\\lightrag_comparison.json",
+      "recall_gap_to_best": 0.0,
+      "latency_ratio_to_fastest": 1.0
+    }
+  },
+  "best_recall_backend": "lightrag",
+  "fastest_backend": "lightrag"
+}
