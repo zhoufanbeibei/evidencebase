@@ -311,6 +311,25 @@ def test_lightrag_http_index_maps_references(monkeypatch) -> None:
     assert captured["request"].get_header("X-api-key") == "secret"
 
 
+def test_lightrag_query_returns_answer_and_hits(monkeypatch) -> None:
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return None
+
+        def read(self):
+            return b'{"response":"answer","references":[]}'
+
+    monkeypatch.setattr(
+        "evidencebase.lightrag.urlopen", lambda *args, **kwargs: Response()
+    )
+    answer, hits = LightRAGHttpIndex("http://localhost:9621").query("RAG")
+    assert answer == "answer"
+    assert hits == []
+
+
 def test_lightrag_http_index_matches_reference_content_to_document(
     monkeypatch, tmp_path: Path
 ) -> None:

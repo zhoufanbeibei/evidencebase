@@ -9,6 +9,8 @@ from evidencebase.ingestion.pipeline import load_chunks
 from evidencebase.indexing.keyword_index import BM25KeywordIndex
 from evidencebase.indexing.pipeline import build_vector_index
 from evidencebase.evaluation.answer_eval import evaluate_answers
+from evidencebase.evaluation.answer_eval import evaluate_backend_answers
+from evidencebase.evaluation.answer_eval import summarize_answer_reports
 from evidencebase.evaluation.graph_eval import evaluate_graph
 from evidencebase.evaluation.graph_eval import evaluate_graph_backends
 from evidencebase.evaluation.graph_eval import summarize_backend_reports
@@ -19,6 +21,7 @@ from evidencebase.graph import export_neo4j_cypher
 from evidencebase.graph import Neo4jGraphIndex
 from evidencebase.graph import import_neo4j_cypher
 from evidencebase.lightrag import LightRAGHttpIndex
+from evidencebase.generation import QwenChatProvider
 from evidencebase.incremental import sync_index
 from evidencebase.query import answer_question_with_trace
 from evidencebase.retrieval.hybrid import HybridRetriever
@@ -239,6 +242,25 @@ def main() -> None:
     summarize_parser.add_argument("--neo4j", type=Path, required=True)
     summarize_parser.add_argument("--lightrag", type=Path, required=True)
     summarize_parser.add_argument("--output", type=Path, required=True)
+
+    answer_backend_parser = subparsers.add_parser(
+        "evaluate-backend-answers",
+        help="Compare generated answers from SQLite, Neo4j, and LightRAG",
+    )
+    answer_backend_parser.add_argument("--questions", type=Path, required=True)
+    answer_backend_parser.add_argument("--chunks", type=Path, required=True)
+    answer_backend_parser.add_argument("--graph-db", type=Path, required=True)
+    answer_backend_parser.add_argument("--output", type=Path, required=True)
+    answer_backend_parser.add_argument("--limit", type=int, default=5)
+
+    answer_summary_parser = subparsers.add_parser(
+        "summarize-answer-reports",
+        help="Summarize completed answer-level backend reports",
+    )
+    answer_summary_parser.add_argument("--sqlite", type=Path, required=True)
+    answer_summary_parser.add_argument("--neo4j", type=Path, required=True)
+    answer_summary_parser.add_argument("--lightrag", type=Path, required=True)
+    answer_summary_parser.add_argument("--output", type=Path, required=True)
 
     args = parser.parse_args()
     if args.command == "ingest":
@@ -573,6 +595,39 @@ def main() -> None:
             "fastest_backend="
             f"{report['fastest_backend']}"
         )
+    elif args.command == "evaluate-backend-answers":
+        from evidencebase.evaluation.answer_eval import evaluate_backend_answers
+
+        neo4j_index = Neo4jGraphIndex.from_env()
+        lightrag_index = LightRAGHttpIndex.from_env(args.chunks)
+        sqlite_index = SQLiteGraphIndex(args.graph_db)
+        try:
+            report = evaluate_backend_answers(
+                questions_path=args.questions,
+                chunks_path=args.chunks,
+                backends={
+                    "sqlite": sqlite_index,
+                    "neo4j": neo4j_index,
+                    "lightrag": lightrag_index,
+                },
+                answer_provider=QwenChatProvider.from_env(),
+                planner=QwenGraphQueryPlanner.from_env(),
+                limit=args.limit,
+            )
+        finally:
+            sqlite_index.close()
+            neo4j_index.close()
+            lightrag_index.close()
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"question_count={report['question_count']}")
+    elif args.command == "summarize-answer-reports":
+        report = summarize_answer_reports(
+            {"sqlite": args.sqlite, "neo4j": args.neo4j, "lightrag": args.lightrag}
+        )
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"best_answer_coverage_backend={report['best_answer_coverage_backend']}")
 
 
 if __name__ == "__main__":

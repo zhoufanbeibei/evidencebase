@@ -183,6 +183,101 @@ def evaluate_answers(
     return report
 
 
+def evaluate_backend_answers(
+    questions_path: Path,
+    chunks_path: Path,
+    backends: dict[str, object],
+    answer_provider: QwenChatProvider,
+    planner: object,
+    limit: int = 5,
+) -> dict:
+    """Compare answer quality for graph backends using the same labeled questions."""
+    questions = _load_questions(questions_path)
+    chunks = load_chunks(chunks_path)
+    chunk_documents = {chunk["chunk_id"]: chunk["document_id"] for chunk in chunks}
+    reports = {}
+    for name, backend in backends.items():
+        cases = []
+        latencies = []
+        for question in questions:
+            started = time.perf_counter()
+            if hasattr(backend, "query"):
+                answer, hits = backend.query(question["question"], limit=limit)
+            else:
+                hits = backend.search(question["question"], planner=planner, limit=limit)
+                answer = answer_provider.answer(question["question"], build_context(hits))
+            latencies.append((time.perf_counter() - started) * 1000)
+            citation_ids = extract_citation_ids(answer)
+            valid_citations = [item for item in citation_ids if item in chunk_documents]
+            retrieved_ids = [item["entity"]["chunk_id"] for item in hits]
+            cited_documents = {chunk_documents[item] for item in valid_citations}
+            expected = set(question["expected_source_ids"])
+            cases.append(
+                {
+                    "id": question["id"],
+                    "answer": answer,
+                    "retrieved_chunk_ids": retrieved_ids,
+                    "retrieved_source_hit": bool(
+                        {item["entity"]["document_id"] for item in hits} & expected
+                    ),
+                    "answer_point_coverage": answer_point_coverage(
+                        answer, question.get("answer_points", [])
+                    ),
+                    "citation_present": bool(citation_ids),
+                    "citation_precision": _ratio(len(valid_citations), len(citation_ids)),
+                    "citation_source_recall": _ratio(
+                        len(cited_documents & expected), len(expected)
+                    ),
+                }
+            )
+        reports[name] = {
+            "question_count": len(questions),
+            "limit": limit,
+            "metrics": _aggregate_backend_answer_metrics(cases),
+            "latency_ms": {
+                "answer_mean": sum(latencies) / len(latencies) if latencies else 0.0,
+                "answer_p95": _p95(latencies),
+            },
+            "cases": cases,
+        }
+    return {"question_count": len(questions), "backends": reports}
+
+
+def summarize_answer_reports(report_paths: dict[str, Path]) -> dict:
+    """Build one comparable summary from answer-level backend reports."""
+    reports = {}
+    counts = set()
+    for name, path in report_paths.items():
+        report = json.loads(path.read_text(encoding="utf-8"))
+        counts.add(report["question_count"])
+        metrics = report["backends"][name]
+        reports[name] = {
+            "question_count": report["question_count"],
+            "answer_point_coverage_mean": metrics["metrics"]["answer_point_coverage_mean"],
+            "citation_precision_mean": metrics["metrics"]["citation_precision_mean"],
+            "citation_source_recall_mean": metrics["metrics"]["citation_source_recall_mean"],
+            "answer_mean_ms": metrics["latency_ms"]["answer_mean"],
+            "answer_p95_ms": metrics["latency_ms"]["answer_p95"],
+            "source_report": str(path),
+        }
+    if len(counts) > 1:
+        raise ValueError("answer reports must use the same question count")
+    best_coverage = max(
+        (item["answer_point_coverage_mean"] for item in reports.values()), default=0.0
+    )
+    for item in reports.values():
+        item["coverage_gap_to_best"] = best_coverage - item["answer_point_coverage_mean"]
+    return {
+        "question_count": next(iter(counts), 0),
+        "backends": reports,
+        "best_answer_coverage_backend": max(
+            reports,
+            key=lambda name: reports[name]["answer_point_coverage_mean"],
+            default=None,
+        ),
+    }
+
+
 def _load_questions(path: Path) -> list[dict]:
     with path.open("r", encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
@@ -240,6 +335,24 @@ def _aggregate_rule_metrics(cases: list[dict]) -> dict:
         "citation_source_recall_mean": sum(
             case["citation_source_recall"] for case in cases
         ) / count,
+    }
+
+
+def _aggregate_backend_answer_metrics(cases: list[dict]) -> dict:
+    count = len(cases)
+    return {
+        "retrieved_source_recall": _ratio(
+            sum(case["retrieved_source_hit"] for case in cases), count
+        ),
+        "answer_point_coverage_mean": sum(
+            case["answer_point_coverage"] for case in cases
+        ) / count if count else 0.0,
+        "citation_precision_mean": sum(
+            case["citation_precision"] for case in cases
+        ) / count if count else 0.0,
+        "citation_source_recall_mean": sum(
+            case["citation_source_recall"] for case in cases
+        ) / count if count else 0.0,
     }
 
 

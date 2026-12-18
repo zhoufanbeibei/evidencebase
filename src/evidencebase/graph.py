@@ -444,6 +444,9 @@ class Neo4jGraphIndex:
     @classmethod
     def from_env(cls) -> "Neo4jGraphIndex":
         import os
+        from dotenv import load_dotenv
+
+        load_dotenv()
 
         try:
             from neo4j import GraphDatabase

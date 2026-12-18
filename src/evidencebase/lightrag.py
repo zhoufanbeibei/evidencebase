@@ -31,6 +31,10 @@ class LightRAGHttpIndex:
         return cls(base_url, os.getenv("LIGHTRAG_API_KEY"), timeout, chunks_path)
 
     def search(self, question: str, planner=None, limit: int = 5) -> list[dict]:
+        _, hits = self.query(question, limit=limit)
+        return hits
+
+    def query(self, question: str, limit: int = 5) -> tuple[str, list[dict]]:
         payload = {
             "query": question,
             "mode": os.getenv("LIGHTRAG_QUERY_MODE", "mix"),
@@ -50,10 +54,11 @@ class LightRAGHttpIndex:
         with urlopen(request, timeout=self.timeout) as response:
             body = json.loads(response.read().decode("utf-8"))
         references = body.get("references", [])
-        return [
+        hits = [
             _reference_to_hit(reference, index, self.chunks)
             for index, reference in enumerate(references[:limit])
         ]
+        return str(body.get("response") or body.get("answer") or ""), hits
 
     def close(self) -> None:
         return None
