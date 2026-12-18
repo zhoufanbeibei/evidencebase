@@ -199,6 +199,50 @@ def evaluate_graph_backends(
     }
 
 
+def summarize_backend_reports(report_paths: dict[str, Path]) -> dict:
+    """Build a compact comparison table from completed backend reports."""
+    backends = {}
+    question_counts = set()
+    for name, path in report_paths.items():
+        report = json.loads(path.read_text(encoding="utf-8"))
+        question_counts.add(report["question_count"])
+        metrics = report["backends"][name]
+        backends[name] = {
+            "question_count": report["question_count"],
+            "top_k": report["top_k"],
+            "hit_count": metrics["hit_count"],
+            "recall_at_k": metrics["recall_at_k"],
+            "latency_mean_ms": metrics["latency_mean_ms"],
+            "latency_p95_ms": metrics["latency_p95_ms"],
+            "source_report": str(path),
+        }
+    if len(question_counts) > 1:
+        raise ValueError("backend reports must use the same question count")
+    best_recall = max(
+        (metrics["recall_at_k"] for metrics in backends.values()),
+        default=0.0,
+    )
+    best_latency = min(
+        (metrics["latency_mean_ms"] for metrics in backends.values()),
+        default=0.0,
+    )
+    for metrics in backends.values():
+        metrics["recall_gap_to_best"] = best_recall - metrics["recall_at_k"]
+        metrics["latency_ratio_to_fastest"] = (
+            metrics["latency_mean_ms"] / best_latency if best_latency else 0.0
+        )
+    return {
+        "question_count": next(iter(question_counts), 0),
+        "backends": backends,
+        "best_recall_backend": max(
+            backends, key=lambda name: backends[name]["recall_at_k"], default=None
+        ),
+        "fastest_backend": min(
+            backends, key=lambda name: backends[name]["latency_mean_ms"], default=None
+        ),
+    }
+
+
 def _load_questions(path: Path) -> list[dict]:
     with path.open("r", encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]

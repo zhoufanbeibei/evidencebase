@@ -342,3 +342,13 @@ LightRAG 真实结果仍为 Recall@5 1.0000，平均延迟 487.71 ms。三后端
 - Neo4j 平均延迟从 2807.66 ms 降到 1596.82 ms
 - P95 延迟为 2648.33 ms
 - 优化报告保存到 `experiments/graph_rag/neo4j_optimized_comparison.json`
+
+## 已完成的下一阶段二十四
+
+新增三后端统一报告：
+
+- 新增 `summarize-backends` 命令
+- 读取 SQLite、优化后 Neo4j 和 LightRAG 真实报告
+- 统一输出 Recall@K、平均延迟、P95 延迟
+- 计算距最佳 Recall 的差值和相对最快延迟倍数
+- 标记 Recall 最佳后端和延迟最快后端

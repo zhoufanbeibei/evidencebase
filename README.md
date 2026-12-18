@@ -285,6 +285,16 @@ python -m evidencebase evaluate-lightrag `
   --top-k 5
 ```
 
+汇总三种后端的真实报告：
+
+```powershell
+python -m evidencebase summarize-backends `
+  --sqlite experiments/graph_rag/neo4j_optimized_comparison.json `
+  --neo4j experiments/graph_rag/neo4j_optimized_comparison.json `
+  --lightrag experiments/graph_rag/lightrag_comparison.json `
+  --output experiments/graph_rag/backend_summary.json
+```
+
 也可以使用项目脚本启动本地 LightRAG。脚本从 `DASHSCOPE_API_KEY` 读取密钥：
 
 ```powershell

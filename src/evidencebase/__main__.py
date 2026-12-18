@@ -11,6 +11,7 @@ from evidencebase.indexing.pipeline import build_vector_index
 from evidencebase.evaluation.answer_eval import evaluate_answers
 from evidencebase.evaluation.graph_eval import evaluate_graph
 from evidencebase.evaluation.graph_eval import evaluate_graph_backends
+from evidencebase.evaluation.graph_eval import summarize_backend_reports
 from evidencebase.graph import QwenGraphQueryPlanner
 from evidencebase.graph import SQLiteGraphIndex
 from evidencebase.graph import build_graph
@@ -230,6 +231,14 @@ def main() -> None:
     lightrag_eval_parser.add_argument("--chunks", type=Path, required=True)
     lightrag_eval_parser.add_argument("--output", type=Path, required=True)
     lightrag_eval_parser.add_argument("--top-k", type=int, default=5)
+
+    summarize_parser = subparsers.add_parser(
+        "summarize-backends", help="Summarize completed backend reports"
+    )
+    summarize_parser.add_argument("--sqlite", type=Path, required=True)
+    summarize_parser.add_argument("--neo4j", type=Path, required=True)
+    summarize_parser.add_argument("--lightrag", type=Path, required=True)
+    summarize_parser.add_argument("--output", type=Path, required=True)
 
     args = parser.parse_args()
     if args.command == "ingest":
@@ -544,6 +553,25 @@ def main() -> None:
             f"{report['backends']['sqlite']['recall_at_k']:.4f} "
             "lightrag_recall_at_k="
             f"{report['backends']['lightrag']['recall_at_k']:.4f}"
+        )
+    elif args.command == "summarize-backends":
+        report = summarize_backend_reports(
+            {
+                "sqlite": args.sqlite,
+                "neo4j": args.neo4j,
+                "lightrag": args.lightrag,
+            }
+        )
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(
+            "best_recall_backend="
+            f"{report['best_recall_backend']} "
+            "fastest_backend="
+            f"{report['fastest_backend']}"
         )
 
 

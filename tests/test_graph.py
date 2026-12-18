@@ -1,4 +1,5 @@
 from pathlib import Path
+import pytest
 
 from evidencebase.graph import QwenGraphExtractor
 from evidencebase.graph import SQLiteGraphIndex
@@ -9,6 +10,7 @@ from evidencebase.graph import Neo4jGraphIndex
 from evidencebase.graph import import_neo4j_cypher
 from evidencebase.graph import normalize_name
 from evidencebase.evaluation.graph_eval import evaluate_graph_backends
+from evidencebase.evaluation.graph_eval import summarize_backend_reports
 from evidencebase.lightrag import LightRAGHttpIndex
 
 
@@ -339,3 +341,25 @@ def test_lightrag_http_index_matches_reference_content_to_document(
     )
 
     assert hits[0]["entity"]["document_id"] == "doc-1"
+
+
+def test_summarize_backend_reports_computes_best_and_ratios(tmp_path: Path) -> None:
+    for name, recall, latency in (
+        ("sqlite", 0.8, 100.0),
+        ("neo4j", 0.7, 200.0),
+        ("lightrag", 1.0, 50.0),
+    ):
+        (tmp_path / f"{name}.json").write_text(
+            '{"question_count":30,"top_k":5,"backends":{"%s":'
+            '{"hit_count":24,"recall_at_k":%s,"latency_mean_ms":%s,'
+            '"latency_p95_ms":120,"cases":[]}}}' % (name, recall, latency),
+            encoding="utf-8",
+        )
+    report = summarize_backend_reports(
+        {name: tmp_path / f"{name}.json" for name in ("sqlite", "neo4j", "lightrag")}
+    )
+
+    assert report["best_recall_backend"] == "lightrag"
+    assert report["fastest_backend"] == "lightrag"
+    assert report["backends"]["neo4j"]["recall_gap_to_best"] == pytest.approx(0.3)
+    assert report["backends"]["sqlite"]["latency_ratio_to_fastest"] == pytest.approx(2.0)
