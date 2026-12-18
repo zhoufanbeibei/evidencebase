@@ -360,6 +360,7 @@ def test_lightrag_http_index_matches_reference_content_to_document(
     )
 
     assert hits[0]["entity"]["document_id"] == "doc-1"
+    assert hits[0]["entity"]["chunk_id"] == "c1"
 
 
 def test_summarize_backend_reports_computes_best_and_ratios(tmp_path: Path) -> None:

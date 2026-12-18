@@ -70,7 +70,10 @@ def _reference_to_hit(reference: dict, index: int, chunks: list[dict]) -> dict:
     if isinstance(content, list):
         content = "\n\n".join(str(item) for item in content)
     document_id = _match_document_id(str(content), file_path, chunks)
-    chunk_id = str(reference.get("reference_id") or f"lightrag-{index}")
+    reference_id = str(reference.get("reference_id") or "")
+    chunk_id = _match_chunk_id(content=str(content), chunks=chunks)
+    if not chunk_id:
+        chunk_id = reference_id or f"lightrag-{index}"
     return {
         "chunk_id": chunk_id,
         "score": float(reference.get("score", 0.0) or 0.0),
@@ -97,3 +100,13 @@ def _match_document_id(content: str, file_path: str, chunks: list[dict]) -> str:
             if sample in chunk["text"]:
                 return chunk["document_id"]
     return Path(file_path).stem if file_path else "lightrag"
+
+
+def _match_chunk_id(content: str, chunks: list[dict]) -> str | None:
+    sample = content.strip()[:120]
+    if not sample:
+        return None
+    for chunk in chunks:
+        if sample in chunk["text"] or chunk["text"][:120] in content:
+            return chunk["chunk_id"]
+    return None

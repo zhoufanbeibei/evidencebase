@@ -329,3 +329,175 @@ docker compose --profile graph up --build
 ```
 
 Neo4j Browser 地址为 `http://127.0.0.1:7474`，Bolt 地址为 `bolt://127.0.0.1:7687`。首次启动后执行 `data/graph/evidencebase_neo4j.cypher`，再运行 `neo4j-search`。
+
+## 完整本地工作流
+
+### 1. 配置环境
+
+在项目根目录创建 `.env`，复制 `.env.example` 的内容并填入 `DASHSCOPE_API_KEY`。PowerShell 当前会话也可以临时设置：
+
+```powershell
+$env:PYTHONPATH = "src"
+$env:DASHSCOPE_API_KEY = "your-key"
+```
+
+建议使用项目环境的 Python：
+
+```powershell
+conda activate evidencebase
+python -m pip install -e ".[dev,graph]"
+```
+
+### 2. 准备知识库
+
+`data/manifests/source_manifest.jsonl` 是文档清单，`data/raw/official_docs/all-in-rag/` 保存本地 Markdown 原文。重新切分文档：
+
+```powershell
+python -m evidencebase ingest `
+  --manifest data/manifests/source_manifest.jsonl `
+  --output data/chunks/initial.jsonl `
+  --chunk-size 800 `
+  --chunk-overlap 120
+```
+
+构建 Milvus Lite 向量索引：
+
+```powershell
+python -m evidencebase index `
+  --chunks data/chunks/initial.jsonl `
+  --uri data/evidencebase_milvus.db `
+  --recreate
+```
+
+构建 SQLite 知识图谱：
+
+```powershell
+python -m evidencebase build-graph `
+  --chunks data/chunks/initial.jsonl `
+  --graph-db data/graph/evidencebase_graph.db `
+  --recreate
+```
+
+### 3. 本地检索和问答
+
+```powershell
+python -m evidencebase search `
+  --uri data/evidencebase_milvus.db `
+  --query "什么是 RAG？" `
+  --limit 5
+
+python -m evidencebase ask `
+  --strategy hybrid `
+  --chunks data/chunks/initial.jsonl `
+  --uri data/evidencebase_milvus.db `
+  --question "如何提高 RAG 的召回效果？"
+```
+
+可选策略包括 `dense`、`hybrid`、`rerank` 和 `graph`。`rerank` 需要 Qwen 重排模型，`graph` 需要同时提供 `--chunks`、`--uri` 和 `--graph-db`。
+
+### 4. API 和页面
+
+本地直接启动 API：
+
+```powershell
+uvicorn evidencebase.api:app --app-dir src --host 127.0.0.1 --port 8001
+```
+
+另开 PowerShell 启动 Streamlit：
+
+```powershell
+streamlit run src/evidencebase/ui.py --server.port 8502
+```
+
+API 提供 `/health`、`/ask`、`/graph/search` 和 `/metrics`。页面地址是 `http://127.0.0.1:8502`。
+
+### 5. 评估和优化
+
+检索评估：
+
+```powershell
+python -m evidencebase evaluate-retrieval `
+  --questions data/eval/questions.jsonl `
+  --chunks data/chunks/initial.jsonl `
+  --uri data/evidencebase_milvus.db `
+  --output experiments/retrieval/baseline.json `
+  --with-rerank
+```
+
+答案评估：
+
+```powershell
+python -m evidencebase evaluate-answers `
+  --questions data/eval/questions.jsonl `
+  --chunks data/chunks/initial.jsonl `
+  --uri data/evidencebase_milvus.db `
+  --strategy hybrid `
+  --output experiments/answer_eval/hybrid.json
+```
+
+每次修改切分、召回、重排或提示词后，都使用同一份 `questions.jsonl` 重跑并比较报告中的 Recall@K、答案要点覆盖率、引用精确率和延迟。
+
+### 6. Docker 和 Neo4j
+
+Docker Desktop 启动失败时先确认后端状态：
+
+```powershell
+Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"
+docker info
+```
+
+`docker info` 能看到 `Operating System: Docker Desktop` 和 `Kernel Version: ... WSL2` 才表示 Linux 引擎已就绪。若提示 `dockerDesktopLinuxEngine` 管道不存在，通常是 Docker Desktop 尚未完成启动。若 `wsl --list --verbose` 中 `docker-desktop` 停止，可先启动 Docker Desktop，避免直接删除 WSL 数据。
+
+只启动 Neo4j：
+
+```powershell
+$env:NEO4J_AUTH = "neo4j/evidencebase-change-me"
+docker compose --profile graph up -d neo4j
+docker compose --profile graph ps
+```
+
+导入本地 SQLite 图谱：
+
+```powershell
+$env:NEO4J_URI = "bolt://127.0.0.1:7687"
+$env:NEO4J_USERNAME = "neo4j"
+$env:NEO4J_PASSWORD = "evidencebase-change-me"
+python -m evidencebase neo4j-import --cypher data/graph/evidencebase_neo4j.cypher
+python -m evidencebase neo4j-search --question "What is RAG?" --limit 5
+```
+
+首次启动 API/UI 的 Compose 构建还需要拉取 `python:3.11-slim`。如果出现 `auth.docker.io` 超时，可以先单独执行 `docker pull python:3.11-slim`，确认 Docker Hub 网络可用后再执行 `docker compose up --build`。Neo4j 镜像和 API/UI 镜像是独立拉取的。
+
+### 7. 三后端对照
+
+LightRAG 需要单独启动本地服务：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start_lightrag_local.ps1
+```
+
+确认 `http://127.0.0.1:9621/health` 返回 200 后，再执行 LightRAG 检索评估。Neo4j 和 LightRAG 同时可用时运行答案级对照：
+
+```powershell
+python -m evidencebase evaluate-backend-answers `
+  --questions data/eval/questions.jsonl `
+  --chunks data/chunks/initial.jsonl `
+  --graph-db data/graph/evidencebase_graph.db `
+  --output experiments/graph_rag/backend_answer_comparison.json
+```
+
+已完成的检索对照报告位于 `experiments/graph_rag/`。其中 `lightrag_comparison.json`、`neo4j_optimized_comparison.json` 和 `backend_summary.json` 用于记录真实后端的 Recall@5 与延迟。答案级评估必须在服务同时在线时重新生成，不能用旧报告替代。
+
+### 8. 增量更新
+
+修改清单或新增原文后，使用同步命令：
+
+```powershell
+python -m evidencebase sync `
+  --manifest data/manifests/source_manifest.jsonl `
+  --chunks data/chunks/initial.jsonl `
+  --state data/index/index_state.json `
+  --uri data/evidencebase_milvus.db
+```
+
+它会根据文档哈希处理新增、变更和删除的文档，避免每次都重建全部索引。

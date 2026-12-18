@@ -374,3 +374,18 @@ LightRAG 真实结果仍为 Recall@5 1.0000，平均延迟 487.71 ms。三后端
 - 增加数值引用映射测试
 
 本阶段本地测试 45 项全部通过，GitHub Actions 也已通过。Docker Desktop 与 LightRAG 当前仍未恢复，真实答案基线继续等待运行时服务可用。
+
+## 已完成的下一阶段二十七
+
+完成运行时恢复和三后端答案基线：
+
+- 修复 Docker Desktop 后端未启动问题，恢复 Docker Linux Engine
+- 启动 Neo4j 5.26，健康检查通过并重新导入 3207 条 Cypher 语句
+- 重启 LightRAG 1.5.8，`/health` 返回 200
+- 修正 LightRAG reference content 到本地 chunk ID 的映射
+- 三后端答案报告保存到 `experiments/graph_rag/backend_answer_comparison.json`
+- 当前基线中，SQLite 答案要点覆盖率为 0.3111，Neo4j 为 0.2194，LightRAG 为 0.3083
+- 当前基线中，SQLite 引用来源召回率为 0.8833，Neo4j 为 0.7167，LightRAG 为 0.9500
+- 当前基线中，LightRAG 平均延迟为 495.42 ms，SQLite 为 11018.45 ms，Neo4j 为 9415.01 ms
+
+本阶段仍需注意 Qwen 生成结果具有随机性，后续优化应固定问题集并重复运行至少两次。
