@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from evidencebase.ingestion.chunking import split_document
+from evidencebase.ingestion.readers import read_chunks
 from evidencebase.ingestion.manifest import load_manifest
 
 
@@ -18,8 +18,7 @@ def ingest_manifest(
 
     with output_path.open("w", encoding="utf-8") as output:
         for document in load_manifest(manifest_path):
-            text = document.local_path.read_text(encoding="utf-8")
-            chunks = split_document(document, text, chunk_size, chunk_overlap)
+            chunks = read_chunks(document, chunk_size, chunk_overlap)
             for chunk in chunks:
                 output.write(chunk.model_dump_json() + "\n")
                 chunks_written += 1

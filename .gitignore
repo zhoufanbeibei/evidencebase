@@ -27,3 +27,4 @@ experiments/*/logs/
 
 .idea/
 .vscode/
+data/manifests/engineering.jsonl

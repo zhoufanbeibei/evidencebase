@@ -12,3 +12,16 @@
 | 33 | 问答、资料管理、调试、图谱、实验和监控可演示，完成复现、面试及发布材料 |
 
 每阶段验证后做一次聚焦提交，推送 GitHub、核对 SHA 和 CI。明确待验项，禁止以离线测试替代在线验收。历史 12 份资料、177 块、30 题（24 单跳、5 对比、1 多跳）。旧 Recall@5 实为来源 Hit@5，29/30 到 30/30。LightRAG 缓存、生成流程和批次差异限制横向比较。
+
+## 28–29 复现记录
+
+隔离导出目录通过原文校验、sync 和真实 Hybrid 问答，使用已安装的 Conda 环境。Compose API 和 UI 镜像构建及健康探测通过。旧 Neo4j 容器沿用原端口绑定，新建容器才采用回环地址。不要向公网开放。
+
+运行以下命令生成独立的本地扩展语料。下载固定版本 All-in-RAG、FastAPI 与 Pydantic 的源码压缩包，读取筛选后的 Markdown，按文件哈希去重。本次 207 篇、2801 块。原始语料遵循各上游许可，个人资料勿放入 Git。
+
+```powershell
+python scripts/expand_data.py
+python -m evidencebase ingest --manifest data/manifests/engineering.jsonl --output data/chunks/engineering.jsonl
+```
+
+ingest 和 sync 支持有文本层的 PDF（逐页）、DOCX 段落及表格、HTML、Python 顶层定义和 UTF-8 文本。空白或扫描 PDF 页需预处理。未实现图片语义识别。扩展库向量化需单独运行 sync，使用独立的 state、chunks 和 uri，按模型计费。

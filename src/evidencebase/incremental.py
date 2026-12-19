@@ -8,7 +8,7 @@ from pathlib import Path
 
 from evidencebase.embeddings import QwenEmbeddingProvider
 from evidencebase.indexing.vector_index import MilvusVectorIndex
-from evidencebase.ingestion.chunking import split_document
+from evidencebase.ingestion.readers import read_chunks
 from evidencebase.ingestion.manifest import load_manifest
 
 
@@ -119,12 +119,10 @@ def sync_index(
     replacement_chunks = {}
     for document_id in changed_ids:
         document = documents_by_id[document_id]
-        text = document.local_path.read_text(encoding="utf-8")
         replacement_chunks[document_id] = [
             chunk.model_dump()
-            for chunk in split_document(
+            for chunk in read_chunks(
                 document,
-                text,
                 chunk_size=chunk_size,
                 chunk_overlap=chunk_overlap,
             )
