@@ -46,3 +46,14 @@ ask --strategy hybrid --rewrite auto --document-id rag-intro 限制词法和向�
 4. 面试案例：q003 通过 BM25 补回目标文档，q030 命中部分来源。auto 平均 1.4 条查询，Hybrid MRR 从 0.9833 降为 0.9500，保持 original 默认。不可将此小样本外推为整体准确率。
 
 未结项。仍需独立评估题与人工核验、语义路由、成本与缓存实验、外部图谱同步、可写资料管理和发布验收。
+
+## 扩展库回归
+
+```powershell
+python -m evidencebase sync --manifest data/manifests/engineering.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --state data/index/engineering.json
+python -m evidencebase evaluate-retrieval --with-rerank --questions data/eval/questions.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --output experiments/ranking/outputs/local.json
+```
+
+界面同时设置 data/engineering.db 和 data/chunks/engineering.jsonl，选择 Hybrid。试问 How do FastAPI background tasks work? 扩展库未构建匹配图谱，请勿混用基础图。
+
+固定原题和 800/120 切分，扩展到 207 份文档、2801 块。Hybrid Hit@5 保持 30/30，MRR 从 0.9833 降到 0.8611。候选 10 重排后 MRR 回升至 0.9000，q025 被漏掉，Hit@5 降至 29/30，重排阶段均耗时 442.92 ms（含候选构建）。原题仅标注初始教程，新增相关文档也可能被计为不相关，需补全标注再作决策。
