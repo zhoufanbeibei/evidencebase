@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import json
 import time
+import hashlib
+from statistics import median
+
+from evidencebase.evaluation.ranking import source_scores, summarize
 from pathlib import Path
 
 from evidencebase.embeddings import QwenEmbeddingProvider
@@ -42,6 +46,8 @@ def evaluate_retrieval(
 
     questions = load_questions(questions_path)
     chunks = load_chunks(chunks_path)
+    if not questions or top_k < 1:
+        raise ValueError("Provide questions and positive top_k")
     provider = QwenEmbeddingProvider.from_env()
     vector_index = MilvusVectorIndex(uri, collection_name, provider.dimensions)
     keyword_index = BM25KeywordIndex(chunks)
@@ -208,6 +214,23 @@ def evaluate_retrieval(
         }
         report["latency_ms"]["rerank_mean"] = sum(rerank_latency) / count
         report["latency_ms"]["rerank_p95"] = _p95(rerank_latency)
+    sources = {chunk["chunk_id"]: chunk["document_id"] for chunk in chunks}
+    report["config"] = {
+        "embedding": provider.model,
+        "questions_sha256": hashlib.sha256(questions_path.read_bytes()).hexdigest(),
+        "chunks_sha256": hashlib.sha256(chunks_path.read_bytes()).hexdigest(),
+    }
+    for name, times in (("dense", dense_latency), ("hybrid", hybrid_latency), ("rerank", rerank_latency)):
+        if not times:
+            continue
+        report["latency_ms"][name + "_p50"] = median(times)
+        rows = []
+        for case in cases:
+            ids = [sources[key] for key in case[name + "_chunks"]]
+            score = source_scores(ids, set(case["expected_source_ids"]), top_k)
+            case[name + "_scores"] = score
+            rows.append(score)
+        report[name]["source_metrics"] = summarize(rows)
     return report
 
 

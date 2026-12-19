@@ -25,3 +25,7 @@ python -m evidencebase ingest --manifest data/manifests/engineering.jsonl --outp
 ```
 
 ingest 和 sync 支持有文本层的 PDF（逐页）、DOCX 段落及表格、HTML、Python 顶层定义和 UTF-8 文本。空白或扫描 PDF 页需预处理。未实现图片语义识别。扩展库向量化需单独运行 sync，使用独立的 state、chunks 和 uri，按模型计费。
+
+## 30 来源级评估
+
+experiments/ranking/regression.json 使用原始 30 题、Top-5、RRF 60。读取 dense/hybrid.source_metrics。按块排名，重复来源只奖励首次，Precision 分母固定为 K，Recall 分母为标注来源数，nDCG 按二元相关性计算。空标注跳过，拒答需单独评估。旧顶层 recall_at_k 仅兼容历史。延迟为分阶段耗时，不含批量嵌入。Hybrid Hit 30/30、完整覆盖 29/30，q030 未找齐来源。独立人工题集与 Ragas 仍待验。
