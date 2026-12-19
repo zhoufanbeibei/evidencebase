@@ -491,6 +491,9 @@ def main() -> None:
             encoding="utf-8",
         )
         metrics = report["metrics"]
+        print("refusal=", metrics["refusal"])
+        if metrics["answer_point_coverage_mean"] is None:
+            return
         print(
             "question_count="
             f"{report['question_count']} "

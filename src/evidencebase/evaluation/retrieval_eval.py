@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import time
 import hashlib
+from math import ceil
 from statistics import median
 
 from evidencebase.evaluation.ranking import source_scores, summarize
@@ -21,6 +22,25 @@ from evidencebase.retrieval.reranker import QwenReranker
 def load_questions(path: Path) -> list[dict]:
     with path.open("r", encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
+
+
+def validate_labels(questions, chunks):
+    evidence = {item["chunk_id"]: item for item in chunks}
+    documents = {item["document_id"] for item in chunks}
+    seen = set()
+    for item in questions:
+        key = item["id"]
+        ids = item["expected_source_ids"]
+        if key in seen or not set(ids) <= documents:
+            raise ValueError(f"{key}: duplicate id or unknown source")
+        seen.add(key)
+        if (item["question_type"] == "unanswerable") != (not ids):
+            raise ValueError(f"{key}: missing or contradictory sources")
+        if "evidence_chunk_ids" in item:
+            for doc, chunk, point in zip(ids, item["evidence_chunk_ids"], item["answer_points"], strict=True):
+                row = evidence.get(chunk)
+                if not row or row["document_id"] != doc or not point or point not in row["text"]:
+                    raise ValueError(f"{key}: invalid evidence {chunk}")
 
 
 def _hit_expected_source(results: list[dict], expected_sources: set[str]) -> bool:
@@ -48,6 +68,11 @@ def evaluate_retrieval(
     chunks = load_chunks(chunks_path)
     if not questions or top_k < 1:
         raise ValueError("Provide questions and positive top_k")
+    validate_labels(questions, chunks)
+    total = len(questions)
+    questions = [item for item in questions if item["expected_source_ids"]]
+    if not questions:
+        raise ValueError("Retrieval requires at least one answerable question")
     provider = QwenEmbeddingProvider.from_env()
     vector_index = MilvusVectorIndex(uri, collection_name, provider.dimensions)
     keyword_index = BM25KeywordIndex(chunks)
@@ -181,6 +206,7 @@ def evaluate_retrieval(
     count = len(questions)
     report = {
         "question_count": count,
+        "excluded_unanswerable": total - count,
         "top_k": top_k,
         "rrf_k": rrf_k,
         "dense": {
@@ -231,6 +257,10 @@ def evaluate_retrieval(
             case[name + "_scores"] = score
             rows.append(score)
         report[name]["source_metrics"] = summarize(rows)
+        report[name]["by_type"] = {
+            kind: summarize([case[name + "_scores"] for case in cases if case["question_type"] == kind])
+            for kind in sorted({case["question_type"] for case in cases})
+        }
     return report
 
 
@@ -245,4 +275,4 @@ def _fuse_query_results(
 
 
 def _p95(values: list[float]) -> float:
-    return sorted(values)[max(0, int(len(values) * 0.95) - 1)]
+    return sorted(values)[max(0, ceil(len(values) * 0.95) - 1)]

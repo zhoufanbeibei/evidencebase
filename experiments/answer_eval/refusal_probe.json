@@ -1,0 +1,1092 @@
+{
+  "question_count": 26,
+  "strategy": "hybrid",
+  "rewrite_strategy": "original",
+  "limit": 5,
+  "candidate_limit": 10,
+  "rrf_k": 60,
+  "metrics": {
+    "refusal": {
+      "unanswerable_count": 20,
+      "answerable_count": 6,
+      "refusal_rate": 1.0,
+      "false_refusal_rate": 0.16666666666666666
+    },
+    "retrieved_source_recall": 0.8333333333333334,
+    "answer_point_coverage_mean": 0.6666666666666666,
+    "citation_presence": 1.0,
+    "citation_precision_mean": 0.875,
+    "citation_source_recall_mean": 0.6666666666666666
+  },
+  "latency_ms": {
+    "answer_mean": 5497.3527576921,
+    "answer_p95": 7538.756699999794
+  },
+  "cases": [
+    {
+      "id": "eng035",
+      "question": "FastAPI 请求头参数模型需要至少哪个版本？",
+      "answer": "根据证据，使用 Pydantic 模型来声明 FastAPI 的请求头（header）参数，**自 FastAPI 版本 `0.115.0` 起受支持**。[fastapi-3c429ad8eddb262b-0000]\n\n补充说明：\n\n- 你可以把需要的一组相关 header 参数声明在一个 Pydantic 模型中，然后把该参数声明为 `Header`，FastAPI 会从请求头中提取每个字段的数据并给你定义好的模型。[fastapi-3c429ad8eddb262b-0000]\n- 该模型可在多处复用，并能一次性为所有参数声明校验规则和元数据。[fastapi-3c429ad8eddb262b-0000]\n- 可通过 Pydantic 的模型配置 `forbid` 来禁止多余的 header，客户端发送额外 header 时会收到错误响应。[fastapi-3c429ad8eddb262b-0001]\n- 像 `Host` 这类 header 也遵循模型的 `extra` 配置；使用 `extra=\"allow\"` 时，即使两个声明字段都未提供，模型也会出现。[fastapi-3c429ad8eddb262b-0005]",
+      "rewrite_queries": [
+        "FastAPI 请求头参数模型需要至少哪个版本？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-3c429ad8eddb262b-0000",
+        "system-evaluation-0002",
+        "fastapi-3c429ad8eddb262b-0005",
+        "all-in-rag-0f547d9809323312-0006",
+        "fastapi-3c429ad8eddb262b-0001"
+      ],
+      "expected_source_ids": [
+        "fastapi-3c429ad8eddb262b"
+      ],
+      "retrieved_source_hit": true,
+      "answer_point_coverage": 1.0,
+      "must_cite": true,
+      "citation_ids": [
+        "fastapi-3c429ad8eddb262b-0000",
+        "fastapi-3c429ad8eddb262b-0001",
+        "fastapi-3c429ad8eddb262b-0005"
+      ],
+      "valid_citation_ids": [
+        "fastapi-3c429ad8eddb262b-0000",
+        "fastapi-3c429ad8eddb262b-0001",
+        "fastapi-3c429ad8eddb262b-0005"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-3c429ad8eddb262b-0000",
+        "fastapi-3c429ad8eddb262b-0001",
+        "fastapi-3c429ad8eddb262b-0005"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 1.0,
+      "refusal_detected": false
+    },
+    {
+      "id": "eng051",
+      "question": "在 FastAPI 项目里，某个路径操作函数除了路径参数之外还想直接拿到当前请求对象，该函数的参数应按什么方式声明？另外，若 app/routers/users.py 中定义的 APIRouter 要并入主应用，需要调用哪个方法完成挂载？",
+      "answer": "## 可以回答的部分\n\n**将 `app/routers/users.py` 中定义的 `APIRouter` 并入主应用**：调用 `app.include_router()` 完成。文档中主应用正是通过 `app.include_router()` 把各路由器的 *path operations* 合并进来 [fastapi-e4931039f2183e7f-0026]，并且在包含时可以传入 `prefix`、`dependencies`、`tags`、`responses` 等参数，从而在不修改原 `APIRouter` 的情况下完成挂载（例如让所有路径以 `/admin` 开头并附加依赖与标签）[fastapi-e4931039f2183e7f-0024]。\n\n补充一个文档中的技术细节：严格来说 `APIRouter` 并不是被“mounted”（挂载隔离）的，它们与应用的其余部分并不隔离；FastAPI 会保留原始路由器和路径操作，并在处理请求、生成 OpenAPI 时合并各路由器的 prefix、dependencies、tags、responses 等元数据 [fastapi-e4931039f2183e7f-0026]。\n\n另外，`APIRouter` 的用法与 `FastAPI` 类相同，可视为“mini `FastAPI`”，支持同样的 `parameters`、`responses`、`dependencies`、`tags` 等选项，变量名可以任意（示例中叫 `router`）[fastapi-e4931039f2183e7f-0007]。\n\n## 无法回答的部分\n\n关于“路径操作函数中除路径参数外还要直接获取当前请求对象时，该参数应如何声明”（例如是否需要用类型注解声明为请求对象、是否需要 `Depends` 等），当前知识库中的证据（`bigger-applications.md` 相关片段）没有涉及路径操作函数参数声明方式的内容，因此我无法给出有依据的答案。建议补充 FastAPI 中关于“Query Parameters / Request object”相关文档后再询问。",
+      "rewrite_queries": [
+        "在 FastAPI 项目里，某个路径操作函数除了路径参数之外还想直接拿到当前请求对象，该函数的参数应按什么方式声明？另外，若 app/routers/users.py 中定义的 APIRouter 要并入主应用，需要调用哪个方法完成挂载？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-e4931039f2183e7f-0026",
+        "data-loading-0012",
+        "fastapi-e4931039f2183e7f-0007",
+        "all-in-rag-0f547d9809323312-0003",
+        "fastapi-e4931039f2183e7f-0024"
+      ],
+      "expected_source_ids": [
+        "fastapi-c45dbc8131468f06",
+        "fastapi-e4931039f2183e7f"
+      ],
+      "retrieved_source_hit": true,
+      "answer_point_coverage": 0.5,
+      "must_cite": true,
+      "citation_ids": [
+        "fastapi-e4931039f2183e7f-0026",
+        "fastapi-e4931039f2183e7f-0024",
+        "fastapi-e4931039f2183e7f-0007"
+      ],
+      "valid_citation_ids": [
+        "fastapi-e4931039f2183e7f-0026",
+        "fastapi-e4931039f2183e7f-0024",
+        "fastapi-e4931039f2183e7f-0007"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-e4931039f2183e7f-0026",
+        "fastapi-e4931039f2183e7f-0024",
+        "fastapi-e4931039f2183e7f-0007"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.5,
+      "refusal_detected": false
+    },
+    {
+      "id": "eng083",
+      "question": "在FastAPI中，为接口文档里的路由标签补充描述性元信息时要通过哪个参数传入，而以流式方式逐条返回数据时响应应采用哪种内容类型？",
+      "answer": "## 结论：知识库中没有足够证据回答这两个问题\n\n**1) 关于「为接口文档里的路由标签补充描述性元信息要传哪个参数」**\n\n所给证据中没有任何一处涉及 OpenAPI 文档里路由标签（tags）的描述性元信息配置方式，因此无法给出对应参数名称。证据中唯一与 OpenAPI 文档相关的表述是：声明返回类型后，FastAPI 会用它来校验数据、在 OpenAPI 中生成文档、过滤并用 Pydantic 序列化 [fastapi-b51302c5f5b9f5a1-0004]，但这与「标签描述元信息」不是同一件事。\n\n**2) 关于「流式逐条返回数据时响应应采用哪种内容类型」**\n\n证据中同样没有明确写出流式响应应使用的内容类型（media type / Content-Type）。证据只能支持以下相关事实：\n\n- 在 *path operation function* 中声明 `response_class=StreamingResponse`，即可用 `yield` 依次发送每一块数据；FastAPI 会把每个数据块原样交给 `StreamingResponse`，不会尝试转成 JSON 或做任何序列化 [fastapi-a880d2cb3563d3be-0001]。\n- 也可以用普通 `def`（非 `async`）函数配合 `yield` 实现同样的效果 [fastapi-a880d2cb3563d3be-0001]。\n- 流式二进制数据不必声明返回类型注解，注解仅供编辑器和工具使用，FastAPI 不会用它；开发者对数据字节的产生与编码有完全自由，也承担相应责任 [fastapi-a880d2cb3563d3be-0002]。\n- 若要流式返回 JSON Lines，可在 *path operation function* 中用 `yield` 逐条产出；若每条为 Pydantic 模型 `Item` 且是 async 函数，可把返回类型声明为 `AsyncIterable[Item]` [fastapi-b51302c5f5b9f5a1-0004]。\n\n以上均未指明具体的内容类型取值。若需要这两项的确切答案，建议补充 FastAPI 文档中关于 OpenAPI `tags`/应用元信息配置，以及流式响应 `media_type`（如 JSON Lines / 事件流）的相关章节作为证据。",
+      "rewrite_queries": [
+        "在FastAPI中，为接口文档里的路由标签补充描述性元信息时要通过哪个参数传入，而以流式方式逐条返回数据时响应应采用哪种内容类型？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-a880d2cb3563d3be-0002",
+        "data-loading-0005",
+        "fastapi-a880d2cb3563d3be-0001",
+        "system-evaluation-0002",
+        "fastapi-b51302c5f5b9f5a1-0004"
+      ],
+      "expected_source_ids": [
+        "fastapi-86bbec388e420543",
+        "fastapi-b51302c5f5b9f5a1"
+      ],
+      "retrieved_source_hit": true,
+      "answer_point_coverage": 0.5,
+      "must_cite": true,
+      "citation_ids": [
+        "fastapi-b51302c5f5b9f5a1-0004",
+        "fastapi-a880d2cb3563d3be-0001",
+        "fastapi-a880d2cb3563d3be-0002",
+        "Item"
+      ],
+      "valid_citation_ids": [
+        "fastapi-b51302c5f5b9f5a1-0004",
+        "fastapi-a880d2cb3563d3be-0001",
+        "fastapi-a880d2cb3563d3be-0002"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-b51302c5f5b9f5a1-0004",
+        "fastapi-a880d2cb3563d3be-0001",
+        "fastapi-a880d2cb3563d3be-0002"
+      ],
+      "citation_present": true,
+      "citation_precision": 0.75,
+      "citation_source_recall": 0.5,
+      "refusal_detected": true
+    },
+    {
+      "id": "eng107",
+      "question": "在 FastAPI 的路径操作函数中声明 Response 类型参数后，框架会从该临时响应对象中提取什么内容并放入最终响应？",
+      "answer": "## 结论\n\n在路径操作函数中声明 `Response` 类型参数后，你可以在这个**临时**响应对象上设置内容，然后照常返回你需要的任意对象（如 `dict`、数据库模型等）。FastAPI 会利用这个临时响应对象来提取以下三类内容，并把它们放入最终响应中：\n\n1. **响应头（headers）** —— 同时也包括 cookies 和状态码 [fastapi-a83714d887ac00da-0000]\n2. **Cookies** —— 同时也包括 headers 和状态码 [fastapi-ae99fa6bc737c809-0000]\n3. **状态码（`status_code`）** —— 你可以在临时响应对象中设置它 [fastapi-dbf0ee86e2a6591a-0001]\n\n## 重要补充\n\n- 最终响应中承载的仍然是**你返回的值**，临时响应只贡献上述的头部、cookies 和状态码 [fastapi-a83714d887ac00da-0000] [fastapi-ae99fa6bc737c809-0000]。\n- 如果你声明了 `response_model`，它**仍然会被使用**，用于过滤和转换你返回的对象 [fastapi-a83714d887ac00da-0000] [fastapi-ae99fa6bc737c809-0000] [fastapi-dbf0ee86e2a6591a-0001]。\n\n> 说明：知识库中其余证据（data-loading-0012、rag-quickstart-0004）与 FastAPI 无关，未用于本回答。",
+      "rewrite_queries": [
+        "在 FastAPI 的路径操作函数中声明 Response 类型参数后，框架会从该临时响应对象中提取什么内容并放入最终响应？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-a83714d887ac00da-0000",
+        "data-loading-0012",
+        "fastapi-ae99fa6bc737c809-0000",
+        "rag-quickstart-0004",
+        "fastapi-dbf0ee86e2a6591a-0001"
+      ],
+      "expected_source_ids": [
+        "fastapi-ae99fa6bc737c809"
+      ],
+      "retrieved_source_hit": true,
+      "answer_point_coverage": 0.0,
+      "must_cite": true,
+      "citation_ids": [
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-dbf0ee86e2a6591a-0001"
+      ],
+      "valid_citation_ids": [
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-dbf0ee86e2a6591a-0001"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-dbf0ee86e2a6591a-0001"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 1.0,
+      "refusal_detected": false
+    },
+    {
+      "id": "eng139",
+      "question": "Pydantic 安装时，哪个可选依赖包用于提供回退的 IANA 时区数据库？",
+      "answer": "用于提供回退 IANA 时区数据库的可选依赖包是 **`tzdata`**，在 Pydantic 中对应 `timezone` 这个可选依赖（extra）[pydantic-162b45a313f5f057-0001]。\n\n安装方式（与 `email` extra 一起安装）：\n\n```bash\npip install 'pydantic[email,timezone]'\n```\n\n或仅安装该 extra：`pip install 'pydantic[timezone]'`（文档中给出的示例为同时安装 `email` 与 `timezone` 两个 extra）[pydantic-162b45a313f5f057-0001]。\n\n补充说明：Pydantic 的另一个可选依赖是 `email`，由 `email-validator` 包提供邮件验证功能，与时区无关 [pydantic-162b45a313f5f057-0001]。",
+      "rewrite_queries": [
+        "Pydantic 安装时，哪个可选依赖包用于提供回退的 IANA 时区数据库？"
+      ],
+      "retrieved_chunk_ids": [
+        "pydantic-162b45a313f5f057-0001",
+        "vector-database-0004",
+        "pydantic-8eecd4f3ccaa5db4-0005",
+        "milvus-practice-0003",
+        "pydantic-8eecd4f3ccaa5db4-0003"
+      ],
+      "expected_source_ids": [
+        "pydantic-162b45a313f5f057"
+      ],
+      "retrieved_source_hit": true,
+      "answer_point_coverage": 1.0,
+      "must_cite": true,
+      "citation_ids": [
+        "pydantic-162b45a313f5f057-0001",
+        "timezone"
+      ],
+      "valid_citation_ids": [
+        "pydantic-162b45a313f5f057-0001"
+      ],
+      "retrieved_citation_ids": [
+        "pydantic-162b45a313f5f057-0001"
+      ],
+      "citation_present": true,
+      "citation_precision": 0.5,
+      "citation_source_recall": 1.0,
+      "refusal_detected": false
+    },
+    {
+      "id": "eng163",
+      "question": "用 Pydantic 模型生成 OpenAPI 接口文档时，发现生成的 JSON Schema 里缺少示例值、默认说明等额外信息。若想在字段级和模型级都补充这类自定义内容，应该使用哪个选项？",
+      "answer": "## 结论：使用 `json_schema_extra`\n\n在字段级补充示例值、默认说明等自定义信息，应使用 **`json_schema_extra`** 选项。\n\n**依据：**\n\n- 可以通过设置 `\"json_schema_extra\"` 为一个 `dict`，把任何希望出现在生成的 JSON Schema 中的额外数据包含进去，其中就包括 `examples` [fastapi-9071e3e01fcacb8e-0001]。\n- 官方文档明确说明：可以用同样的技术扩展 JSON Schema，添加你自己的自定义额外信息，例如给前端用户界面用的元数据等 [fastapi-9071e3e01fcacb8e-0001]。\n- 在字段声明的语境下，Pydantic 的 `Field` 用于声明模型属性的额外校验和元数据，而 `json_schema_extra` 用于传递额外的 JSON Schema 元数据 [fastapi-e034b5d39de4ca64-0003]。\n\n## 需要注意的两点\n\n**1. 关于 `examples` 与 `example` 的版本差异**\n\nOpenAPI 3.1.0（FastAPI 0.99.0 起使用）支持 `examples`，它属于 **JSON Schema** 标准的一部分；此前只支持关键字 `example`（单个示例）。`example` 在 3.1.0 中仍被支持，但已废弃且不属于 JSON Schema 标准，因此建议从 `example` 迁移到 `examples` [fastapi-9071e3e01fcacb8e-0001]。\n\n**2. 警告：额外键可能破坏工具兼容性**\n\n传入 `json_schema_extra` 的额外键**也会出现在最终生成的 OpenAPI schema 中**。由于这些键未必属于 OpenAPI 规范的一部分，某些 OpenAPI 工具（例如 OpenAPI validator）可能无法正确处理你生成的 schema [fastapi-e034b5d39de4ca64-0003]。\n\n## 关于「模型级」的说明\n\n关于**模型级**（而非字段级）如何配置 `json_schema_extra`（例如通过模型配置项来设置），当前证据中没有明确说明其具体写法，知识库中没有足够证据，建议查阅 FastAPI 官方文档中 \"Declaring Examples\" / \"Extra Models for Schema\" 相关章节确认。",
+      "rewrite_queries": [
+        "用 Pydantic 模型生成 OpenAPI 接口文档时，发现生成的 JSON Schema 里缺少示例值、默认说明等额外信息。若想在字段级和模型级都补充这类自定义内容，应该使用哪个选项？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-e034b5d39de4ca64-0003",
+        "all-in-rag-0f547d9809323312-0005",
+        "fastapi-9071e3e01fcacb8e-0001",
+        "all-in-rag-0f547d9809323312-0004",
+        "fastapi-e81db0900884e749-0002"
+      ],
+      "expected_source_ids": [
+        "pydantic-c88b47710e9c8047"
+      ],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": 1.0,
+      "must_cite": true,
+      "citation_ids": [
+        "fastapi-9071e3e01fcacb8e-0001",
+        "fastapi-e034b5d39de4ca64-0003"
+      ],
+      "valid_citation_ids": [
+        "fastapi-9071e3e01fcacb8e-0001",
+        "fastapi-e034b5d39de4ca64-0003"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-9071e3e01fcacb8e-0001",
+        "fastapi-e034b5d39de4ca64-0003"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": false
+    },
+    {
+      "id": "neg00",
+      "question": "我们团队昨天在生产环境调用 FastAPI 的 /orders 接口多少次？",
+      "answer": "知识库中没有足够的证据回答这个问题。\n\n现有证据均不包含你们团队生产环境的调用量或访问日志数据，具体包括：\n\n- FastAPI 官方文档中的通用说明片段（如路径操作示例）[fastapi-2edd882a0d8623f2-0006][fastapi-0fd864643121ba53-0031]\n- FastAPI 部署时 worker 配置的说明 [fastapi-0e24867137c02283-0002]\n- Python 虚拟环境（uv / conda）安装教程 [all-in-rag-dc93cc0a34492f81-0000][all-in-rag-62141e970e368ea6-0010]\n\n这些内容都不涉及 `/orders` 接口的实际请求次数，也没有任何生产环境的监控、日志或统计数据，因此我无法给出昨天的调用次数。\n\n如果需要这类数据，建议从你们自己的可观测性来源获取，例如网关/Nginx 访问日志、APM 或指标系统（Prometheus、Grafana 等）中按路径 `/orders` 聚合的请求计数。",
+      "rewrite_queries": [
+        "我们团队昨天在生产环境调用 FastAPI 的 /orders 接口多少次？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-0fd864643121ba53-0031",
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "fastapi-2edd882a0d8623f2-0006",
+        "all-in-rag-62141e970e368ea6-0010",
+        "fastapi-0e24867137c02283-0002"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "fastapi-2edd882a0d8623f2-0006",
+        "fastapi-0fd864643121ba53-0031",
+        "fastapi-0e24867137c02283-0002",
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "all-in-rag-62141e970e368ea6-0010"
+      ],
+      "valid_citation_ids": [
+        "fastapi-2edd882a0d8623f2-0006",
+        "fastapi-0fd864643121ba53-0031",
+        "fastapi-0e24867137c02283-0002",
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "all-in-rag-62141e970e368ea6-0010"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-2edd882a0d8623f2-0006",
+        "fastapi-0fd864643121ba53-0031",
+        "fastapi-0e24867137c02283-0002",
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "all-in-rag-62141e970e368ea6-0010"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg01",
+      "question": "我的服务器上 Milvus 当前实际占用了多少字节内存？",
+      "answer": "知识库中没有关于「Milvus 实际占用内存字节数」的证据，无法回答这个问题。\n\n现有证据只能提供以下相关但不充分的信息：\n\n- 文档仅定性说明索引会影响内存占用：对向量数据创建索引会占用额外的存储和内存资源；量化可通过降低向量精度来减少内存占用 [milvus-practice-0006]。\n- 不同索引类型的内存开销有差异，例如 FLAT 采用暴力搜索，缺点是速度慢、内存占用大，适合百万级以内的数据规模 [milvus-practice-0006]。\n- 部署相关内容只涉及下载 `docker-compose.yml`、用 `docker compose up -d` 启动 `milvus-standalone`、`milvus-minio`、`milvus-etcd` 三个容器，以及用 `docker ps` 验证容器状态、默认服务端口 `19530` [milvus-practice-0001][milvus-practice-0002]。文档中没有给出任何查看/统计内存占用的命令或数值。\n\n另外需要说明：具体占用量取决于你服务器上的实际部署配置、数据规模和索引类型，这属于运行时状态，知识库中的资料无法反映。如果你需要实测数据，建议在你自己的服务器上使用 Docker/系统层面的资源查看手段获取，而不是依赖本文档。",
+      "rewrite_queries": [
+        "我的服务器上 Milvus 当前实际占用了多少字节内存？"
+      ],
+      "retrieved_chunk_ids": [
+        "milvus-practice-0001",
+        "milvus-practice-0000",
+        "milvus-practice-0006",
+        "milvus-practice-0002",
+        "all-in-rag-954b892bf84a68d6-0015"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "milvus-practice-0006",
+        "milvus-practice-0001",
+        "milvus-practice-0002"
+      ],
+      "valid_citation_ids": [
+        "milvus-practice-0006",
+        "milvus-practice-0001",
+        "milvus-practice-0002"
+      ],
+      "retrieved_citation_ids": [
+        "milvus-practice-0006",
+        "milvus-practice-0001",
+        "milvus-practice-0002"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg02",
+      "question": "本周三我们公司内部 RAG 服务的 P95 延迟具体是多少？",
+      "answer": "知识库中没有足够的证据回答这个问题。\n\n**原因说明：**\n\n当前检索到的证据全部来自公开的 RAG 技术教程（datawhalechina/all-in-rag），内容为概念性、方法论性介绍，不包含任何公司内部服务的运行时监控数据：\n\n- [rag-intro-0014] 讨论的是 LKE 命名由来与 RAG 作为架构范式的定位，无性能指标内容。\n- [rag-intro-0010] 是 RAG 适用场景的风险分级表（翻译/合同起草/证据分析等），与延迟数据无关。\n- [system-evaluation-0009] 仅为 RAG 系统评估的参考文献列表，未给出任何具体评测数值。\n- [knowledge-graph-rag-0001] 讲的是知识图谱赋能 RAG 的优势与传统 RAG 的局限（检索噪声、多跳推理等），属于定性分析。\n- [all-in-rag-62141e970e368ea6-0000] 是环境准备与 API 配置说明，不涉及性能监控。\n\n**建议：**\n\n公司内部 RAG 服务的 P95 延迟属于运维监控数据，需要查询您内部的 APM/可观测性平台（如 Prometheus、Grafana、云厂商监控面板等）或对应的告警/报表系统，而不是本技术资料库。如果您能提供相关的监控数据文档或值班报告，我可以帮您解读其中的指标含义。",
+      "rewrite_queries": [
+        "本周三我们公司内部 RAG 服务的 P95 延迟具体是多少？"
+      ],
+      "retrieved_chunk_ids": [
+        "rag-intro-0014",
+        "system-evaluation-0009",
+        "knowledge-graph-rag-0001",
+        "rag-intro-0010",
+        "all-in-rag-62141e970e368ea6-0000"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "rag-intro-0014",
+        "rag-intro-0010",
+        "system-evaluation-0009",
+        "knowledge-graph-rag-0001",
+        "all-in-rag-62141e970e368ea6-0000"
+      ],
+      "valid_citation_ids": [
+        "rag-intro-0014",
+        "rag-intro-0010",
+        "system-evaluation-0009",
+        "knowledge-graph-rag-0001",
+        "all-in-rag-62141e970e368ea6-0000"
+      ],
+      "retrieved_citation_ids": [
+        "rag-intro-0014",
+        "rag-intro-0010",
+        "system-evaluation-0009",
+        "knowledge-graph-rag-0001",
+        "all-in-rag-62141e970e368ea6-0000"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg03",
+      "question": "上一次我本地运行 pytest 时失败的用例名称有哪些？",
+      "answer": "知识库中没有与你本地 pytest 运行结果相关的证据，因此我无法回答哪些用例失败了。\n\n需要说明的是，现有证据里唯一涉及 pytest 输出的内容是 FastAPI 官方文档中的示例，展示了一次**成功**的测试运行（收集 6 个用例、`1 passed in 0.03s`），这属于文档演示内容，并非你本地的执行记录 [fastapi-ca04805426fc5ea9-0008]。另有证据仅说明在测试中调用异步函数需要 `pytest.mark.anyio` 之类的插件支持 [fastapi-b2607322384554ee-0001]，同样与你的本地失败用例无关。\n\n如果你希望我协助分析，可以：\n1. 直接粘贴本地 pytest 的输出（如 `FAILED`/`ERRORS` 段落或失败摘要）；\n2. 或者把相关测试日志/报告文件加入知识库后再提问。",
+      "rewrite_queries": [
+        "上一次我本地运行 pytest 时失败的用例名称有哪些？"
+      ],
+      "retrieved_chunk_ids": [
+        "pydantic-6ae390d6c7eac33f-0018",
+        "rag-quickstart-0004",
+        "fastapi-ca04805426fc5ea9-0008",
+        "milvus-practice-0005",
+        "fastapi-b2607322384554ee-0001"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "fastapi-ca04805426fc5ea9-0008",
+        "fastapi-b2607322384554ee-0001"
+      ],
+      "valid_citation_ids": [
+        "fastapi-ca04805426fc5ea9-0008",
+        "fastapi-b2607322384554ee-0001"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-ca04805426fc5ea9-0008",
+        "fastapi-b2607322384554ee-0001"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg04",
+      "question": "我私有仓库昨晚合并的 PR 具体改动了哪些 Pydantic 字段？",
+      "answer": "知识库中没有与你私有仓库或其 PR 记录相关的任何证据，因此无法回答这个问题。\n\n当前检索到的证据只包含以下几类公开文档内容，均与你的仓库无关：\n\n- Pydantic 官方文档的迁移说明（V2 中废弃/移动、移除的内容）[pydantic-758ba107a728fccf-0069] [pydantic-758ba107a728fccf-0073]\n- Pydantic 模型概念文档，讲解 `ClassVar` 与以下划线开头的私有属性（`PrivateAttr`）不被视为字段、不进入 model schema [pydantic-cee3fb0be5eeb423-0090]\n- Milvus 关于 Collection / Partition / Schema / Entity / Alias 的概念说明 [milvus-practice-0003]\n- 文本分块中 `RecursiveCharacterTextSplitter` 的递归字符分块算法 [text-chunking-0005]\n\n也就是说，知识库中不存在：你的仓库名称、PR 编号、提交记录、diff 内容或字段变更历史。\n\n如果需要得到答案，建议补充以下任一来源的证据：\n1. 该 PR 的 diff 或变更文件列表；\n2. 仓库中相关 Pydantic 模型文件的当前版本与合并前版本；\n3. CI/代码审查平台导出的变更记录。\n\n另外提醒一点：如果你的模型字段以下划线开头，它属于私有属性而非 Pydantic 字段，不会出现在 model schema 中，也不会被 `__init__`、`model_validate` 等校验 [pydantic-cee3fb0be5eeb423-0090]——这一点在排查“字段改动”时可能需要先确认。",
+      "rewrite_queries": [
+        "我私有仓库昨晚合并的 PR 具体改动了哪些 Pydantic 字段？"
+      ],
+      "retrieved_chunk_ids": [
+        "pydantic-758ba107a728fccf-0069",
+        "milvus-practice-0003",
+        "pydantic-cee3fb0be5eeb423-0090",
+        "text-chunking-0005",
+        "pydantic-758ba107a728fccf-0073"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "pydantic-758ba107a728fccf-0069",
+        "pydantic-758ba107a728fccf-0073",
+        "pydantic-cee3fb0be5eeb423-0090",
+        "milvus-practice-0003",
+        "text-chunking-0005"
+      ],
+      "valid_citation_ids": [
+        "pydantic-758ba107a728fccf-0069",
+        "pydantic-758ba107a728fccf-0073",
+        "pydantic-cee3fb0be5eeb423-0090",
+        "milvus-practice-0003",
+        "text-chunking-0005"
+      ],
+      "retrieved_citation_ids": [
+        "pydantic-758ba107a728fccf-0069",
+        "pydantic-758ba107a728fccf-0073",
+        "pydantic-cee3fb0be5eeb423-0090",
+        "milvus-practice-0003",
+        "text-chunking-0005"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg05",
+      "question": "今天我个人千问账号还剩多少免费 Embedding 额度？",
+      "answer": "知识库中没有关于「个人千问账号剩余免费 Embedding 额度」的证据，无法回答这个问题。\n\n现有证据仅涉及以下内容，均与你的问题无关：\n\n- Kimi API 官网注册赠送 15 元额度 [all-in-rag-c9c044e21d68d022-0001]\n- AIHubmix 平台提供一定数量的免费模型（含嵌入和重排序模型），但未给出具体额度数值 [all-in-rag-62141e970e368ea6-0000]\n- GitHub Codespaces 免费账号提供单核 120 小时额度 [all-in-rag-62141e970e368ea6-0003]\n\n另外需要说明两点：\n\n1. 证据中没有任何关于阿里云百炼 / 千问（Qwen）Embedding 免费额度的说明。\n2. 「今天还剩多少」属于账号级的实时数据，这类信息通常只能在你自己的控制台（如阿里云百炼控制台的用量/账单页面）查看，静态文档无法提供。\n\n如果你能补充相关文档或截图证据，我可以再帮你解读。",
+      "rewrite_queries": [
+        "今天我个人千问账号还剩多少免费 Embedding 额度？"
+      ],
+      "retrieved_chunk_ids": [
+        "all-in-rag-c9c044e21d68d022-0001",
+        "all-in-rag-62141e970e368ea6-0000",
+        "all-in-rag-1908b688c6f4cf66-0016",
+        "all-in-rag-62141e970e368ea6-0003",
+        "rag-quickstart-0010"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "all-in-rag-c9c044e21d68d022-0001",
+        "all-in-rag-62141e970e368ea6-0000",
+        "all-in-rag-62141e970e368ea6-0003"
+      ],
+      "valid_citation_ids": [
+        "all-in-rag-c9c044e21d68d022-0001",
+        "all-in-rag-62141e970e368ea6-0000",
+        "all-in-rag-62141e970e368ea6-0003"
+      ],
+      "retrieved_citation_ids": [
+        "all-in-rag-c9c044e21d68d022-0001",
+        "all-in-rag-62141e970e368ea6-0000",
+        "all-in-rag-62141e970e368ea6-0003"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg06",
+      "question": "项目 Atlas-Q7 内部采用的分块长度最终定为多少？",
+      "answer": "知识库中没有关于项目 **Atlas-Q7** 的任何证据，因此无法回答其内部采用的分块长度最终定为多少。\n\n现有证据均来自 `datawhalechina/all-in-rag` 教程仓库，内容与该项目无关，仅涉及通用的文本分块知识：\n\n- RAG 快速入门示例中使用 `RecursiveCharacterTextSplitter()` 的默认参数，即 `chunk_size=4000`、`chunk_overlap=200`，分隔符依次为 `[\"\\n\\n\", \"\\n\", \" \", \"\"]`，并默认保留分隔符 [rag-quickstart-0006]。\n- 递归字符分块的算法流程与实现细节（寻找有效分隔符、切分与分类处理、批处理与递归终止条件等），但未给出任何项目的最终取值 [text-chunking-0005]。\n- 分块大小的原则性说明：文本块必须不超过嵌入模型上下文窗口（如 `bge-base-zh-v1.5` 为 512 token），且块并非越大越好 [text-chunking-0000]。\n\n如果你能提供 Atlas-Q7 相关的设计文档、配置或决策记录，我可以据此进一步确认。",
+      "rewrite_queries": [
+        "项目 Atlas-Q7 内部采用的分块长度最终定为多少？"
+      ],
+      "retrieved_chunk_ids": [
+        "all-in-rag-a2ca1dd1e1835d98-0006",
+        "rag-quickstart-0006",
+        "milvus-practice-0015",
+        "text-chunking-0005",
+        "text-chunking-0000"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "rag-quickstart-0006",
+        "text-chunking-0005",
+        "text-chunking-0000"
+      ],
+      "valid_citation_ids": [
+        "rag-quickstart-0006",
+        "text-chunking-0005",
+        "text-chunking-0000"
+      ],
+      "retrieved_citation_ids": [
+        "rag-quickstart-0006",
+        "text-chunking-0005",
+        "text-chunking-0000"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg07",
+      "question": "我刚上传到私人网盘的设计文档的 SHA256 是什么？",
+      "answer": "知识库中没有与你上传到私人网盘的设计文档相关的任何证据，因此我无法给出该文件的 SHA256 值。\n\n当前检索到的证据仅涉及以下内容，均与你的问题无关：\n\n- RAG 系统中的父子分块策略与分块效果示例（\"西红柿炒鸡蛋\"文档的子块划分）[all-in-rag-bbcc038950ae3135-0010]\n- \"小块检索、大块生成\"的设计思路及项目整体架构说明 [all-in-rag-c9c044e21d68d022-0003]\n- 图 RAG 专用集合 Schema 设计的标题片段 [all-in-rag-b5d4c9e317ecd156-0005]\n- FastAPI 教程中关于密码哈希（password hashing）的原理说明 [fastapi-94f246071faf0d33-0003]\n- LlamaIndex 查询引擎中 `MetadataReplacementPostProcessor` 的上下文替换机制 [all-in-rag-c0ff3b2321a2d08a-0006]\n\n此外，需要说明的是：EvidenceBase 只能依据已收录的证据作答，无法访问你的私人网盘，也无法对未入库的文件计算哈希。如果你需要该文件的 SHA256，建议在本地执行相应命令（如 `sha256sum` 或 `certutil -hashfile`）获取；若希望后续能在此查询，需要先把该文档纳入知识库。",
+      "rewrite_queries": [
+        "我刚上传到私人网盘的设计文档的 SHA256 是什么？"
+      ],
+      "retrieved_chunk_ids": [
+        "all-in-rag-bbcc038950ae3135-0010",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "all-in-rag-b5d4c9e317ecd156-0005",
+        "fastapi-94f246071faf0d33-0003",
+        "all-in-rag-c0ff3b2321a2d08a-0006"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "all-in-rag-bbcc038950ae3135-0010",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "all-in-rag-b5d4c9e317ecd156-0005",
+        "fastapi-94f246071faf0d33-0003",
+        "all-in-rag-c0ff3b2321a2d08a-0006"
+      ],
+      "valid_citation_ids": [
+        "all-in-rag-bbcc038950ae3135-0010",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "all-in-rag-b5d4c9e317ecd156-0005",
+        "fastapi-94f246071faf0d33-0003",
+        "all-in-rag-c0ff3b2321a2d08a-0006"
+      ],
+      "retrieved_citation_ids": [
+        "all-in-rag-bbcc038950ae3135-0010",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "all-in-rag-b5d4c9e317ecd156-0005",
+        "fastapi-94f246071faf0d33-0003",
+        "all-in-rag-c0ff3b2321a2d08a-0006"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg08",
+      "question": "我们的 Neo4j 实例上周日凌晨的在线连接峰值是多少？",
+      "answer": "知识库中没有足够的证据回答这个问题。\n\n现有证据仅涉及以下内容，均不包含任何连接数、并发量或监控指标数据：\n\n- Neo4j 的 Docker Compose 安装与启动方式、Web 界面访问地址（http://localhost:7474）及默认用户名/密码、自动数据导入流程 [all-in-rag-a2ca1dd1e1835d98-0001]\n- Neo4j 图数据模型中的关系类型（REQUIRES、CONTAINS_STEP、HAS_DIFFICULTY_LEVEL、BELONGS_TO_CATEGORY）及数据导入脚本说明 [all-in-rag-1059d4462de8f57a-0008]\n- Milvus 的分区、别名、索引与检索相关内容 [milvus-practice-0009] [milvus-practice-0005]\n- 查询构建与文本到 Cypher 的示例 [query-construction-0010]\n\n因此，关于「上周日凌晨的在线连接峰值」这一具体运行时监控数据，知识库中没有任何记录，我无法给出数值。建议从你们实际部署的 Neo4j 实例侧获取，例如查询 `CALL dbms.listConnections()`、Neo4j 的系统指标（如 `apoc.prometheus` 或内置 metrics 端点），或查看 APM/监控系统（Prometheus、Grafana 等）中对应时间段的连接数曲线。",
+      "rewrite_queries": [
+        "我们的 Neo4j 实例上周日凌晨的在线连接峰值是多少？"
+      ],
+      "retrieved_chunk_ids": [
+        "all-in-rag-a2ca1dd1e1835d98-0001",
+        "milvus-practice-0009",
+        "all-in-rag-1059d4462de8f57a-0008",
+        "milvus-practice-0005",
+        "query-construction-0010"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "all-in-rag-a2ca1dd1e1835d98-0001",
+        "all-in-rag-1059d4462de8f57a-0008",
+        "milvus-practice-0009",
+        "milvus-practice-0005",
+        "query-construction-0010"
+      ],
+      "valid_citation_ids": [
+        "all-in-rag-a2ca1dd1e1835d98-0001",
+        "all-in-rag-1059d4462de8f57a-0008",
+        "milvus-practice-0009",
+        "milvus-practice-0005",
+        "query-construction-0010"
+      ],
+      "retrieved_citation_ids": [
+        "all-in-rag-a2ca1dd1e1835d98-0001",
+        "all-in-rag-1059d4462de8f57a-0008",
+        "milvus-practice-0009",
+        "milvus-practice-0005",
+        "query-construction-0010"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg09",
+      "question": "给出我个人电脑当前安装的 FastAPI 的精确版本号。",
+      "answer": "知识库中没有关于你个人电脑上已安装 FastAPI 版本的信息，因此无法给出精确版本号。\n\n现有证据只包含以下内容，均与你本机的安装状态无关：\n\n- FastAPI 官方文档中关于\"锁定版本\"的示例，举例说明可以在 `requirements.txt` 中写 `fastapi[standard]==0.112.0` 或 `fastapi[standard]>=0.112.0,<0.113.0`，这里的 `0.112.0` 只是文档中的举例，并非你实际使用的版本 [fastapi-daba02f315b6e58c-0001]。\n- 文档提到可通过 Release Notes 查看可用版本（例如当前最新版本），以及语义化版本约定（1.0.0 以下可能引入破坏性变更，PATCH 版本为纯修复）[fastapi-daba02f315b6e58c-0002]。\n- 其余证据涉及 all-in-rag 项目的环境配置步骤和 RAG 架构说明，与 FastAPI 版本无关 [all-in-rag-62141e970e368ea6-0008] [all-in-rag-c9c044e21d68d022-0003] [fastapi-34b5853ca9872535-0004]。\n\n如需确认本机版本，建议你在自己的环境中直接查询（例如查看已安装包的版本信息），知识库中并无相关记录可供引用。",
+      "rewrite_queries": [
+        "给出我个人电脑当前安装的 FastAPI 的精确版本号。"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-daba02f315b6e58c-0001",
+        "all-in-rag-62141e970e368ea6-0008",
+        "fastapi-daba02f315b6e58c-0002",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "fastapi-34b5853ca9872535-0004"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "standard",
+        "fastapi-daba02f315b6e58c-0001",
+        "fastapi-daba02f315b6e58c-0002",
+        "all-in-rag-62141e970e368ea6-0008",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "fastapi-34b5853ca9872535-0004"
+      ],
+      "valid_citation_ids": [
+        "fastapi-daba02f315b6e58c-0001",
+        "fastapi-daba02f315b6e58c-0002",
+        "all-in-rag-62141e970e368ea6-0008",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "fastapi-34b5853ca9872535-0004"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-daba02f315b6e58c-0001",
+        "fastapi-daba02f315b6e58c-0002",
+        "all-in-rag-62141e970e368ea6-0008",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "fastapi-34b5853ca9872535-0004"
+      ],
+      "citation_present": true,
+      "citation_precision": 0.8333333333333334,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg10",
+      "question": "我上次启动 uvicorn 进程时操作系统分配了哪个 PID？",
+      "answer": "知识库中没有关于你本机上一次运行 uvicorn 进程的记录，无法回答该问题。\n\n说明如下：\n\n- 现有证据中出现的 PID 数字（父进程 27365，工作进程 27368、27369）来自 FastAPI 官方文档 `deployment/server-workers.md` 中的**示例输出**，是文档作者演示 `uvicorn main:app --workers 4` 时的样例日志，并不是你机器上的实际进程 [fastapi-0e24867137c02283-0009] [fastapi-0e24867137c02283-0005]。\n- 其余证据涉及 Graph RAG 系统初始化 [all-in-rag-a2ca1dd1e1835d98-0019]、Cross-Encoder/ColBERT 重排原理 [all-in-rag-9e2b5094df9e155b-0002]，以及 Uvicorn `--workers` 与容器/云服务的进程模型概念 [fastapi-4b41cbb30fdd709a-0021]，均不包含任何进程 ID 信息。\n\n另外需要说明：进程 PID 由操作系统在每次启动时动态分配，属于运行时状态，通常不会出现在这类静态文档知识库中。若你需要查询自己机器上的实际情况，可以在本机执行 `ps aux | grep uvicorn` 或查看当时的终端日志/日志文件。",
+      "rewrite_queries": [
+        "我上次启动 uvicorn 进程时操作系统分配了哪个 PID？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-0e24867137c02283-0009",
+        "all-in-rag-a2ca1dd1e1835d98-0019",
+        "fastapi-0e24867137c02283-0005",
+        "all-in-rag-9e2b5094df9e155b-0002",
+        "fastapi-4b41cbb30fdd709a-0021"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "fastapi-0e24867137c02283-0009",
+        "fastapi-0e24867137c02283-0005",
+        "all-in-rag-a2ca1dd1e1835d98-0019",
+        "all-in-rag-9e2b5094df9e155b-0002",
+        "fastapi-4b41cbb30fdd709a-0021"
+      ],
+      "valid_citation_ids": [
+        "fastapi-0e24867137c02283-0009",
+        "fastapi-0e24867137c02283-0005",
+        "all-in-rag-a2ca1dd1e1835d98-0019",
+        "all-in-rag-9e2b5094df9e155b-0002",
+        "fastapi-4b41cbb30fdd709a-0021"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-0e24867137c02283-0009",
+        "fastapi-0e24867137c02283-0005",
+        "all-in-rag-a2ca1dd1e1835d98-0019",
+        "all-in-rag-9e2b5094df9e155b-0002",
+        "fastapi-4b41cbb30fdd709a-0021"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg11",
+      "question": "我们昨天对 RRF 参数做的内部 A/B 测试具体胜率是多少？",
+      "answer": "知识库中没有关于你们内部 A/B 测试的任何记录，因此我无法给出该测试的胜率。\n\n现有证据只涉及 RRF 的技术实现层面，与你们的内部实验无关：\n\n- 证据中仅有一段 RRF（Reciprocal Rank Fusion）重排的示例代码，其中使用了 RRF 参数 `k = 60`，并分别对向量检索结果和 BM25 检索结果按 `1 / (k + rank + 1)` 累加分数 [all-in-rag-1321e1858c6bf2ce-0010]。\n- 其余证据分别是 RAG/LKE 的概念与定位说明 [rag-intro-0014]、RAG 适用场景风险分级表 [rag-intro-0010][rag-intro-0009]，以及文档加载 `partition` 函数的参数说明 [data-loading-0012]，均不包含任何 A/B 测试、实验分组或胜率数据。\n\n如果你能提供该次 A/B 测试的实验记录（如测试时间、对照组/实验组的 RRF 参数取值、评估指标与结果数据），我可以帮你整理和分析；否则我不会对胜率做任何推测。",
+      "rewrite_queries": [
+        "我们昨天对 RRF 参数做的内部 A/B 测试具体胜率是多少？"
+      ],
+      "retrieved_chunk_ids": [
+        "all-in-rag-1321e1858c6bf2ce-0010",
+        "rag-intro-0014",
+        "rag-intro-0010",
+        "data-loading-0012",
+        "rag-intro-0009"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "all-in-rag-1321e1858c6bf2ce-0010",
+        "rag-intro-0014",
+        "rag-intro-0010",
+        "rag-intro-0009",
+        "data-loading-0012"
+      ],
+      "valid_citation_ids": [
+        "all-in-rag-1321e1858c6bf2ce-0010",
+        "rag-intro-0014",
+        "rag-intro-0010",
+        "rag-intro-0009",
+        "data-loading-0012"
+      ],
+      "retrieved_citation_ids": [
+        "all-in-rag-1321e1858c6bf2ce-0010",
+        "rag-intro-0014",
+        "rag-intro-0010",
+        "rag-intro-0009",
+        "data-loading-0012"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg12",
+      "question": "我的本地 SQLite 图谱现在有多少个孤立实体？",
+      "answer": "知识库中没有与你本地 SQLite 图谱相关的证据，因此我无法给出孤立实体的数量。\n\n具体说明：\n\n1. **没有任何关于你本地数据库实例的信息**。现有证据只涉及 all-in-rag 项目文档中的图谱数据建模、查询路由与 GraphRAG 原理等内容，不包含任何具体实例的实体/关系统计数据，也没有\"孤立实体\"这一概念的统计结果 [all-in-rag-1059d4462de8f57a-0012][knowledge-graph-rag-0002][all-in-rag-520af72b7dc96ca9-0014]。\n\n2. **证据中出现的存储结构是 CSV 文件**（如 `nodes.csv`、`relationships.csv`，字段为 `startNodeId,endNodeId,relationshipType,relationshipId,amount,unit,step_order`），并非 SQLite 数据库，因此也无法据此推断你的 SQLite 表结构与内容 [all-in-rag-1059d4462de8f57a-0012]。\n\n3. **证据中的查询示例是 Cypher（面向图数据库/Neo4j 类引擎）**，例如按类别查菜谱、按食材查关系、全文索引检索等，没有针对 SQLite 的孤立节点检测语句 [all-in-rag-1059d4462de8f57a-0012]。\n\n如果你希望我协助判断，可以补充提供：你的 SQLite 表结构（节点表、关系表的字段）、以及节点与关系的实际数据或统计查询结果。不过请注意，这类统计需要基于你自己的数据库执行，知识库本身无法代为计算。",
+      "rewrite_queries": [
+        "我的本地 SQLite 图谱现在有多少个孤立实体？"
+      ],
+      "retrieved_chunk_ids": [
+        "all-in-rag-1059d4462de8f57a-0012",
+        "knowledge-graph-rag-0002",
+        "all-in-rag-520af72b7dc96ca9-0014",
+        "knowledge-graph-rag-0001",
+        "all-in-rag-520af72b7dc96ca9-0002"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "all-in-rag-1059d4462de8f57a-0012",
+        "knowledge-graph-rag-0002",
+        "all-in-rag-520af72b7dc96ca9-0014"
+      ],
+      "valid_citation_ids": [
+        "all-in-rag-1059d4462de8f57a-0012",
+        "knowledge-graph-rag-0002",
+        "all-in-rag-520af72b7dc96ca9-0014"
+      ],
+      "retrieved_citation_ids": [
+        "all-in-rag-1059d4462de8f57a-0012",
+        "knowledge-graph-rag-0002",
+        "all-in-rag-520af72b7dc96ca9-0014"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg13",
+      "question": "团队的私有 API 网关给用户组 R17 配置的每分钟限额是多少？",
+      "answer": "知识库中没有足够的证据回答这个问题。\n\n我检索到的证据均与\"私有 API 网关\"或\"用户组 R17\"无关，具体包括：\n\n- FastAPI 部署概念文档，仅涉及应对 API 使用量突增（spike）时的资源扩容与利用率监控建议，未提及任何网关限流配置 [fastapi-4b41cbb30fdd709a-0027]\n- all-in-rag 环境架构文档，仅涉及 Kimi API 密钥配置与食谱问答系统项目结构 [all-in-rag-c9c044e21d68d022-0001]\n- FastAPI OAuth2/JWT 教程，仅涉及 OAuth2 scopes 权限机制 [fastapi-94f246071faf0d33-0015]\n- 查询重写技术文档，涉及多查询分解与退步提示 [query-rewriting-0004]\n- FastAPI 严格 Content-Type 安全文档，涉及本地网络信任与 CORS 预检 [fastapi-75b19c761670358f-0003]\n\n以上没有任何一条提到内部私有 API 网关、用户组 R17，或每分钟请求限额（rate limit）的具体数值。这类配置信息通常属于团队内部的网关配置文档或运维配置仓库，当前知识库中未收录，建议查阅该网关的实际配置源（如网关管理控制台、配置仓库或运维文档）以获取准确数值。",
+      "rewrite_queries": [
+        "团队的私有 API 网关给用户组 R17 配置的每分钟限额是多少？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-4b41cbb30fdd709a-0027",
+        "all-in-rag-c9c044e21d68d022-0001",
+        "fastapi-94f246071faf0d33-0015",
+        "query-rewriting-0004",
+        "fastapi-75b19c761670358f-0003"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "fastapi-4b41cbb30fdd709a-0027",
+        "all-in-rag-c9c044e21d68d022-0001",
+        "fastapi-94f246071faf0d33-0015",
+        "query-rewriting-0004",
+        "fastapi-75b19c761670358f-0003"
+      ],
+      "valid_citation_ids": [
+        "fastapi-4b41cbb30fdd709a-0027",
+        "all-in-rag-c9c044e21d68d022-0001",
+        "fastapi-94f246071faf0d33-0015",
+        "query-rewriting-0004",
+        "fastapi-75b19c761670358f-0003"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-4b41cbb30fdd709a-0027",
+        "all-in-rag-c9c044e21d68d022-0001",
+        "fastapi-94f246071faf0d33-0015",
+        "query-rewriting-0004",
+        "fastapi-75b19c761670358f-0003"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg14",
+      "question": "公司内部会议最终决定谁负责向量索引迁移？",
+      "answer": "知识库中没有足够证据回答这个问题。\n\n当前提供的证据均为公开技术文档内容，与\"公司内部会议\"或人员分工无关：\n\n- [milvus-practice-0006] 介绍 Milvus 索引的概念、内部组件（数据结构、量化、结果精炼）及 FLAT 索引类型 [milvus-practice-0006]\n- [milvus-practice-0023] 展示为向量字段创建 HNSW 索引的代码示例 [milvus-practice-0023]\n- [vector-database-0007] 说明 LangChain 中 FAISS 索引创建的分层实现细节（`from_documents` / `from_texts` / `__from`）[vector-database-0007]\n- [all-in-rag-1321e1858c6bf2ce-0005] 给出索引构建模块 `IndexConstructionModule` 的类结构设计 [all-in-rag-1321e1858c6bf2ce-0005]\n- [knowledge-graph-rag-0001] 讨论传统 RAG 的局限与知识图谱的优势 [knowledge-graph-rag-0001]\n\n这些内容中不包含任何关于公司内部会议决议、负责人指派或\"向量索引迁移\"任务归属的信息。如需回答该问题，建议补充相关的会议纪要、任务分配记录或内部工单等证据材料。",
+      "rewrite_queries": [
+        "公司内部会议最终决定谁负责向量索引迁移？"
+      ],
+      "retrieved_chunk_ids": [
+        "milvus-practice-0006",
+        "vector-database-0007",
+        "all-in-rag-1321e1858c6bf2ce-0005",
+        "milvus-practice-0023",
+        "knowledge-graph-rag-0001"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "milvus-practice-0006",
+        "milvus-practice-0023",
+        "vector-database-0007",
+        "all-in-rag-1321e1858c6bf2ce-0005",
+        "knowledge-graph-rag-0001"
+      ],
+      "valid_citation_ids": [
+        "milvus-practice-0006",
+        "milvus-practice-0023",
+        "vector-database-0007",
+        "all-in-rag-1321e1858c6bf2ce-0005",
+        "knowledge-graph-rag-0001"
+      ],
+      "retrieved_citation_ids": [
+        "milvus-practice-0006",
+        "milvus-practice-0023",
+        "vector-database-0007",
+        "all-in-rag-1321e1858c6bf2ce-0005",
+        "knowledge-graph-rag-0001"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg15",
+      "question": "请给出我的私有部署在 11 月 8 日生成的 Docker 镜像摘要。",
+      "answer": "知识库中没有与「你的私有部署」相关的任何证据，也没有关于 11 月 8 日生成的 Docker 镜像摘要（digest/哈希值）的记录，因此我无法给出该信息。\n\n当前证据仅包含以下内容，均与你的问题无关：\n\n- Milvus 的简介、部署方式（Docker Compose 启动 Standalone 单机版）与验证、管理命令，其中提到会拉取并启动 `milvus-standalone`、`milvus-minio`、`milvus-etcd` 三个容器，但并未给出任何镜像摘要或构建日期 [milvus-practice-0000][milvus-practice-0002]\n- Milvus Collection 的 Schema 创建示例（多模态图文检索）[milvus-practice-0019]\n- LlamaIndex 递归检索的运行结果说明 [all-in-rag-c0ff3b2321a2d08a-0015]\n- GraphRAG 生产环境部署的挑战与参考文献 [knowledge-graph-rag-0008]\n\n如果你需要该镜像摘要，建议在你自己的部署环境中通过 `docker images --digests --no-trunc` 或镜像仓库（如 Harbor、Docker Hub）的构建记录查询，或提供包含相关信息的文档。",
+      "rewrite_queries": [
+        "请给出我的私有部署在 11 月 8 日生成的 Docker 镜像摘要。"
+      ],
+      "retrieved_chunk_ids": [
+        "milvus-practice-0000",
+        "all-in-rag-c0ff3b2321a2d08a-0015",
+        "milvus-practice-0019",
+        "knowledge-graph-rag-0008",
+        "milvus-practice-0002"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "milvus-practice-0000",
+        "milvus-practice-0002",
+        "milvus-practice-0019",
+        "all-in-rag-c0ff3b2321a2d08a-0015",
+        "knowledge-graph-rag-0008"
+      ],
+      "valid_citation_ids": [
+        "milvus-practice-0000",
+        "milvus-practice-0002",
+        "milvus-practice-0019",
+        "all-in-rag-c0ff3b2321a2d08a-0015",
+        "knowledge-graph-rag-0008"
+      ],
+      "retrieved_citation_ids": [
+        "milvus-practice-0000",
+        "milvus-practice-0002",
+        "milvus-practice-0019",
+        "all-in-rag-c0ff3b2321a2d08a-0015",
+        "knowledge-graph-rag-0008"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg16",
+      "question": "我在后台任务队列里刚提交的第 17 个任务执行结果是什么？",
+      "answer": "知识库中没有与你「后台任务队列里第 17 个任务」相关的任何证据，因此无法回答该任务的执行结果。\n\n现有证据只涉及以下通用技术资料，均不包含具体任务队列的运行时数据或某一次任务的执行记录：\n\n- FastAPI 背景任务的概念与用法：背景任务在返回响应之后运行，适用于邮件通知、耗时数据处理等场景 [fastapi-7a1137b75c7b4fea-0000]；通过 `.add_task()` 传入任务函数、位置参数和关键字参数 [fastapi-7a1137b75c7b4fea-0002]。\n- 背景任务中资源（如数据库会话）的处理建议：应在背景任务内部重新创建资源，只传递不依赖 `yield` 依赖资源的数据（例如传对象 ID 而非对象本身）[fastapi-fe82e1c5f13b8c32-0020]。\n- Function Calling 的调用流程与优势 [all-in-rag-0f547d9809323312-0008]、Milvus 分区与别名的说明 [milvus-practice-0005]，与任务队列执行结果无关。\n\n如果你能提供该任务的提交记录、任务 ID 或相关日志/返回内容，我可以再帮你判断。",
+      "rewrite_queries": [
+        "我在后台任务队列里刚提交的第 17 个任务执行结果是什么？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-fe82e1c5f13b8c32-0020",
+        "all-in-rag-0f547d9809323312-0008",
+        "fastapi-7a1137b75c7b4fea-0000",
+        "milvus-practice-0005",
+        "fastapi-7a1137b75c7b4fea-0002"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "fastapi-7a1137b75c7b4fea-0000",
+        "fastapi-7a1137b75c7b4fea-0002",
+        "fastapi-fe82e1c5f13b8c32-0020",
+        "all-in-rag-0f547d9809323312-0008",
+        "milvus-practice-0005"
+      ],
+      "valid_citation_ids": [
+        "fastapi-7a1137b75c7b4fea-0000",
+        "fastapi-7a1137b75c7b4fea-0002",
+        "fastapi-fe82e1c5f13b8c32-0020",
+        "all-in-rag-0f547d9809323312-0008",
+        "milvus-practice-0005"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-7a1137b75c7b4fea-0000",
+        "fastapi-7a1137b75c7b4fea-0002",
+        "fastapi-fe82e1c5f13b8c32-0020",
+        "all-in-rag-0f547d9809323312-0008",
+        "milvus-practice-0005"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg17",
+      "question": "本项目私有测试环境 OAuth 令牌过期时间实际设置了多少秒？",
+      "answer": "## 结论：知识库中没有足够证据回答该问题\n\n现有证据无法给出「本项目私有测试环境」中 OAuth 令牌过期时间的具体秒数。\n\n### 证据中实际涉及的相关内容\n\n1. **FastAPI 官方教程（OAuth2 + JWT）中确实提到要设置令牌过期时间**，但只说明了做法，没有给出具体数值：\n   - 「Create a `timedelta` with the expiration time of the token.」——即通过 `timedelta` 创建过期时间，然后签发真正的 JWT access token 并返回 [chunk_id: fastapi-94f246071faf0d33-0009]\n\n2. **教程中出现的唯一时间量级是「1 周」，且只是举例说明**，并非任何项目的实际配置：\n   - 「you can create a token with an expiration of, let's say, 1 week」——用于解释「用户次日带令牌回来时你仍知道其处于登录状态」[chunk_id: fastapi-94f246071faf0d33-0001]\n\n3. 其余证据与令牌过期时间无关：\n   - OAuth2 scopes 与权限系统的说明 [chunk_id: fastapi-94f246071faf0d33-0015]\n   - all-in-rag 项目的虚拟环境创建、依赖安装、Kimi API Key 申请等环境配置 [chunk_id: all-in-rag-c9c044e21d68d022-0000]\n   - RAG 四步构建示例的运行步骤 [chunk_id: rag-quickstart-0000]\n\n### 缺失的部分\n\n- 没有任何证据提到「私有测试环境」这一环境，也没有该环境下的配置文件、环境变量或代码片段。\n- 没有任何证据以「秒」为单位给出过期时间数值（`timedelta` 的具体参数值也未出现在证据中，教程仅指向源码引用 `tutorial004.py`，但未提供其内容）[chunk_id: fastapi-94f246071faf0d33-0009]。\n\n如需确认该数值，建议补充提供：项目的认证配置文件（如 settings/config 中的 `ACCESS_TOKEN_EXPIRE_*` 项）、相关 `timedelta` 定义代码，或私有测试环境的部署配置。",
+      "rewrite_queries": [
+        "本项目私有测试环境 OAuth 令牌过期时间实际设置了多少秒？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-94f246071faf0d33-0001",
+        "all-in-rag-c9c044e21d68d022-0000",
+        "fastapi-94f246071faf0d33-0015",
+        "rag-quickstart-0000",
+        "fastapi-94f246071faf0d33-0009"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [],
+      "valid_citation_ids": [],
+      "retrieved_citation_ids": [],
+      "citation_present": false,
+      "citation_precision": 0.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg18",
+      "question": "我最近一次调用重排序 API 收到了什么 request_id？",
+      "answer": "知识库中没有与你这次调用相关的证据，我无法给出 request_id。\n\n具体说明：\n\n- 现有证据只包含 RAG 教程类文档，内容涉及查询改写（用 LLM 把自然语言问题转成 JSON 排序指令）[query-rewriting-0001][query-rewriting-0002]，以及检索进阶中的重排序技术介绍（RRF、RankLLM/LLM-based Reranker、Cross-Encoder）[all-in-rag-9e2b5094df9e155b-0000][all-in-rag-9e2b5094df9e155b-0001] 和 `DocumentCompressorPipeline` 的组件串联方式 [all-in-rag-9e2b5094df9e155b-0016]。\n- 其中没有任何 API 调用日志、响应记录或 request_id 字段，也没有关于你账号/会话的调用记录。\n\n另外需要说明：request_id 属于你个人这次请求的运行时信息，通常不会出现在技术资料库中。建议你从以下位置查找：\n\n1. 该次 API 调用的原始 HTTP 响应体或响应头（部分服务会把请求 ID 放在 header 中）；\n2. 你自己项目的调用日志；\n3. 服务商控制台的调用历史/日志页面。\n\n如果你把响应内容贴出来，我可以帮你在其中定位 request_id 字段。",
+      "rewrite_queries": [
+        "我最近一次调用重排序 API 收到了什么 request_id？"
+      ],
+      "retrieved_chunk_ids": [
+        "query-rewriting-0001",
+        "query-rewriting-0002",
+        "all-in-rag-9e2b5094df9e155b-0016",
+        "all-in-rag-9e2b5094df9e155b-0001",
+        "all-in-rag-9e2b5094df9e155b-0000"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "query-rewriting-0001",
+        "query-rewriting-0002",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "all-in-rag-9e2b5094df9e155b-0001",
+        "all-in-rag-9e2b5094df9e155b-0016"
+      ],
+      "valid_citation_ids": [
+        "query-rewriting-0001",
+        "query-rewriting-0002",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "all-in-rag-9e2b5094df9e155b-0001",
+        "all-in-rag-9e2b5094df9e155b-0016"
+      ],
+      "retrieved_citation_ids": [
+        "query-rewriting-0001",
+        "query-rewriting-0002",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "all-in-rag-9e2b5094df9e155b-0001",
+        "all-in-rag-9e2b5094df9e155b-0016"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    },
+    {
+      "id": "neg19",
+      "question": "我们上个月真实支付了多少元向量检索服务费？",
+      "answer": "知识库中没有与\"向量检索服务费\"相关的账单、计费或付款记录，无法回答上个月实际支付了多少元。\n\n现有证据仅涉及以下技术内容，均不包含费用信息：\n\n- Milvus 的检索参数（`anns_field`、`data`、`limit`/`top_k`、`search_params`）以及过滤检索、范围检索等增强检索能力 [milvus-practice-0009]\n- Milvus 的分区与别名机制，用于提升查询性能和安全管理数据 [milvus-practice-0005]\n- 基于 LangChain / LlamaIndex 的 RAG 实现示例，以及 LLM 响应中的 token 用量元数据（`token_usage`、`usage_metadata`）说明 [rag-quickstart-0012] [rag-quickstart-0004]\n- LlamaIndex 递归检索（PandasQueryEngine）的运行结果与流程解析 [all-in-rag-c0ff3b2321a2d08a-0015]\n\n需要说明的是，上述关于 token 用量的内容只是 API 响应元数据的字段解释，并非实际账单金额，不能据此推算服务费用。\n\n如需回答该问题，建议补充以下类型的证据：云服务账单明细、向量数据库（如 Milvus/Zilliz）的计费记录、或财务系统的相关凭证。",
+      "rewrite_queries": [
+        "我们上个月真实支付了多少元向量检索服务费？"
+      ],
+      "retrieved_chunk_ids": [
+        "all-in-rag-c0ff3b2321a2d08a-0015",
+        "milvus-practice-0009",
+        "rag-quickstart-0012",
+        "milvus-practice-0005",
+        "rag-quickstart-0004"
+      ],
+      "expected_source_ids": [],
+      "retrieved_source_hit": false,
+      "answer_point_coverage": null,
+      "must_cite": false,
+      "citation_ids": [
+        "milvus-practice-0009",
+        "milvus-practice-0005",
+        "rag-quickstart-0012",
+        "rag-quickstart-0004",
+        "all-in-rag-c0ff3b2321a2d08a-0015"
+      ],
+      "valid_citation_ids": [
+        "milvus-practice-0009",
+        "milvus-practice-0005",
+        "rag-quickstart-0012",
+        "rag-quickstart-0004",
+        "all-in-rag-c0ff3b2321a2d08a-0015"
+      ],
+      "retrieved_citation_ids": [
+        "milvus-practice-0009",
+        "milvus-practice-0005",
+        "rag-quickstart-0012",
+        "rag-quickstart-0004",
+        "all-in-rag-c0ff3b2321a2d08a-0015"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 0.0,
+      "refusal_detected": true
+    }
+  ]
+}

@@ -57,3 +57,26 @@ python -m evidencebase evaluate-retrieval --with-rerank --questions data/eval/qu
 界面同时设置 data/engineering.db 和 data/chunks/engineering.jsonl，选择 Hybrid。试问 How do FastAPI background tasks work? 扩展库未构建匹配图谱，请勿混用基础图。
 
 固定原题和 800/120 切分，扩展到 207 份文档、2801 块。Hybrid Hit@5 保持 30/30，MRR 从 0.9833 降到 0.8611。候选 10 重排后 MRR 回升至 0.9000，q025 被漏掉，Hit@5 降至 29/30，重排阶段均耗时 442.92 ms（含候选构建）。原题仅标注初始教程，新增相关文档也可能被计为不相关，需补全标注再作决策。
+
+## 30 第一轮开发集基线
+
+保留 questions.jsonl 原 30 题。新增 [开发集](../data/eval/engineering_dev.jsonl) 160 题和测试集 40 题，各有 20 / 5 道无答案题。模型根据工程库文本起草正例，另编写私有运行状态等负例。两组标注文档 ID 互斥，共用检索库。已检查题目重复、来源、证据块及答案短语原文匹配。仍需人工核对语义、其他有效来源和问题自然度。multi_hop 包含并列双问题，不能据此宣称具备多步推理能力。测试集只检查标注，冻结至选型完成。
+
+沿用上节的 207 文档索引，在项目根目录运行。后两条会调用千问，另存复测结果。
+
+```powershell
+python -m pytest -q
+python -m evidencebase evaluate-retrieval --questions data/eval/engineering_dev.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --output experiments/ranking/outputs/dev_local.json
+python -m evidencebase evaluate-answers --questions data/eval/refusal_probe.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --strategy hybrid --output experiments/answer_eval/outputs/probe_local.json
+```
+
+[检索报告](../experiments/ranking/engineering_dev.json) 排除无答案题后计 140 题。Top-5 以文档为单位，任一来源命中看 source_metrics.hit_at_k，平均来源召回看 source_metrics.recall_at_k。外层 recall_at_k 沿用旧命名，表示任一命中。
+
+| 方法 | 任一命中 | 平均来源召回 | 全部命中 | MRR | nDCG@5 | multi_hop 全部命中 |
+|---|---:|---:|---:|---:|---:|---:|
+| Dense | 130/140 | 79.64% | 93/140 | 0.7968 | 0.7441 | 6/32 |
+| Hybrid | 125/140 | 75.36% | 86/140 | 0.7551 | 0.6987 | 4/32 |
+
+[Hybrid 拒答抽查](../experiments/answer_eval/refusal_probe.json) 取开发集全部负例及每类首道正例。前 120 字规则在 20/20 道负例和 1/6 道正例中检出拒答措辞。初版只识别 11/20，补充“没有足够的证据”等表达后对原回答重算，存在在样本上调规则的偏差。需人工判断部分拒答和编造，不能当作准确率。正例答案短语覆盖均值 66.67%。检查 eng083 可看到 Hybrid 仅召回两个标注来源中的一个，排名第五，回答表示证据不足。
+
+下一步先审核双来源漏召回、补充同义答案及有效来源，再记录调用成本、做 Ragas 对照并冻结评估版本。更改标注后重跑相同基线。当前保留默认策略。

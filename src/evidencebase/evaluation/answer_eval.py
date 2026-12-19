@@ -5,6 +5,7 @@ import re
 import time
 from pathlib import Path
 
+from evidencebase.evaluation.retrieval_eval import load_questions, validate_labels
 from evidencebase.generation import QwenChatProvider
 from evidencebase.ingestion.pipeline import load_chunks
 from evidencebase.query import answer_question_with_trace
@@ -95,8 +96,9 @@ def evaluate_answers(
     rrf_k: int = 60,
     with_judge: bool = False,
 ) -> dict:
-    questions = _load_questions(questions_path)
+    questions = load_questions(questions_path)
     chunks = load_chunks(chunks_path)
+    validate_labels(questions, chunks)
     chunk_documents = {
         chunk["chunk_id"]: chunk["document_id"]
         for chunk in chunks
@@ -169,7 +171,7 @@ def evaluate_answers(
                 len(expected_documents),
             ),
         }
-        if judge is not None:
+        if judge is not None and expected_documents:
             case["judge"] = judge.score(
                 question=question["question"],
                 answer=answer,
@@ -193,7 +195,7 @@ def evaluate_answers(
         "cases": cases,
     }
     if with_judge:
-        report["judge"] = _aggregate_judge_metrics(cases)
+        report["judge"] = _aggregate_judge_metrics([case for case in cases if "judge" in case])
     return report
 
 
@@ -206,8 +208,9 @@ def evaluate_backend_answers(
     limit: int = 5,
 ) -> dict:
     """Compare answer quality for graph backends using the same labeled questions."""
-    questions = _load_questions(questions_path)
+    questions = load_questions(questions_path)
     chunks = load_chunks(chunks_path)
+    validate_labels(questions, chunks)
     chunk_documents = {chunk["chunk_id"]: chunk["document_id"] for chunk in chunks}
     reports = {}
     for name, backend in backends.items():
@@ -230,6 +233,8 @@ def evaluate_backend_answers(
                 {
                     "id": question["id"],
                     "answer": answer,
+                    "expected_source_ids": sorted(expected),
+                    "must_cite": bool(question.get("must_cite")),
                     "retrieved_chunk_ids": retrieved_ids,
                     "retrieved_source_hit": bool(
                         {item["entity"]["document_id"] for item in hits} & expected
@@ -247,7 +252,7 @@ def evaluate_backend_answers(
         reports[name] = {
             "question_count": len(questions),
             "limit": limit,
-            "metrics": _aggregate_backend_answer_metrics(cases),
+            "metrics": _aggregate_rule_metrics(cases),
             "latency_ms": {
                 "answer_mean": sum(latencies) / len(latencies) if latencies else 0.0,
                 "answer_p95": _p95(latencies),
@@ -265,6 +270,8 @@ def summarize_answer_reports(report_paths: dict[str, Path]) -> dict:
         report = json.loads(path.read_text(encoding="utf-8"))
         counts.add(report["question_count"])
         metrics = report["backends"][name]
+        if metrics["metrics"]["answer_point_coverage_mean"] is None:
+            raise ValueError("Backend comparison requires answerable questions")
         reports[name] = {
             "question_count": report["question_count"],
             "answer_point_coverage_mean": metrics["metrics"]["answer_point_coverage_mean"],
@@ -290,11 +297,6 @@ def summarize_answer_reports(report_paths: dict[str, Path]) -> dict:
             default=None,
         ),
     }
-
-
-def _load_questions(path: Path) -> list[dict]:
-    with path.open("r", encoding="utf-8") as handle:
-        return [json.loads(line) for line in handle if line.strip()]
 
 
 def _normalize(value: str) -> str:
@@ -328,45 +330,48 @@ def _parse_json_object(response: str) -> dict:
     return parsed
 
 
+def refusal_metrics(cases):
+    negatives = [case for case in cases if not case["expected_source_ids"]]
+    positives = [case for case in cases if case["expected_source_ids"]]
+    for case in cases:
+        case["refusal_detected"] = bool(re.search(
+            r"知识库中没有(?:关于|与)|没有足够的?证据|证据不足|无法(?:确定|确认|回答|得知|判断|提供)|没有提供|未提供|未包含|未提及",
+            case["answer"][:120],
+        ))
+        if not case["expected_source_ids"]:
+            case["answer_point_coverage"] = None
+    return {
+        "unanswerable_count": len(negatives),
+        "answerable_count": len(positives),
+        "refusal_rate": sum(c["refusal_detected"] for c in negatives) / len(negatives) if negatives else None,
+        "false_refusal_rate": sum(c["refusal_detected"] for c in positives) / len(positives) if positives else None,
+    }
+
+
 def _aggregate_rule_metrics(cases: list[dict]) -> dict:
+    refusal = refusal_metrics(cases)
+    cases = [case for case in cases if case["expected_source_ids"]]
     count = len(cases)
     required_citation_cases = [case for case in cases if case["must_cite"]]
     return {
+        "refusal": refusal,
         "retrieved_source_recall": _ratio(
             sum(case["retrieved_source_hit"] for case in cases),
             count,
         ),
         "answer_point_coverage_mean": sum(
             case["answer_point_coverage"] for case in cases
-        ) / count,
+        ) / count if count else None,
         "citation_presence": _ratio(
             sum(case["citation_present"] for case in required_citation_cases),
             len(required_citation_cases),
         ),
         "citation_precision_mean": sum(
             case["citation_precision"] for case in cases
-        ) / count,
+        ) / count if count else None,
         "citation_source_recall_mean": sum(
             case["citation_source_recall"] for case in cases
-        ) / count,
-    }
-
-
-def _aggregate_backend_answer_metrics(cases: list[dict]) -> dict:
-    count = len(cases)
-    return {
-        "retrieved_source_recall": _ratio(
-            sum(case["retrieved_source_hit"] for case in cases), count
-        ),
-        "answer_point_coverage_mean": sum(
-            case["answer_point_coverage"] for case in cases
-        ) / count if count else 0.0,
-        "citation_precision_mean": sum(
-            case["citation_precision"] for case in cases
-        ) / count if count else 0.0,
-        "citation_source_recall_mean": sum(
-            case["citation_source_recall"] for case in cases
-        ) / count if count else 0.0,
+        ) / count if count else None,
     }
 
 
