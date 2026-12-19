@@ -13,7 +13,9 @@ def load_manifest(path: Path) -> list[DocumentRecord]:
             if not line.strip():
                 continue
             try:
-                records.append(DocumentRecord.model_validate(json.loads(line)))
+                record = json.loads(line)
+                record["local_path"] = record["local_path"].replace("\\", "/")
+                records.append(DocumentRecord.model_validate(record))
             except Exception as error:
                 raise ValueError(f"Invalid manifest line {line_number}") from error
     return records

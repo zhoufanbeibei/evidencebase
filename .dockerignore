@@ -4,5 +4,6 @@
 __pycache__
 *.pyc
 tests
-data/observability
+data
+experiments
 experiments/*/*.log

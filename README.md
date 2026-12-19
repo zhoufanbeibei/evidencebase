@@ -4,6 +4,25 @@ EvidenceBase 是一个面向 AI 工程资料的深度 RAG 学习与实践项目�
 
 当前项目已经完成文本导入、Dense RAG、BM25、RRF、Qwen Reranker、统一问答入口、查询改写、答案级评估、增量更新和本地 Graph RAG 基线。
 
+## 首次运行（Windows PowerShell）
+
+在仓库根目录操作。已有环境可直接激活。保留现有 .env，在系统变量或 .env 设置 DASHSCOPE_API_KEY 并确认模型访问权限。sync 和问答会调用付费 API。以下初始化仅针对全新演示库。
+
+```powershell
+conda create -n evidencebase python=3.11 -y
+conda activate evidencebase
+python -m pip install -e ".[dev,graph]"
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+python scripts/bootstrap_data.py
+python -m evidencebase sync --manifest data/manifests/source_manifest.jsonl --chunks data/chunks/initial.jsonl --uri data/evidencebase_milvus.db --state data/index/index_state.json
+python scripts/preflight.py
+python -m evidencebase ask --strategy hybrid --chunks data/chunks/initial.jsonl --uri data/evidencebase_milvus.db --question "What is RAG?"
+```
+
+校验 12 个 SHA-256，首次写入 177 块。若校验失败，先检查本地修改，脚本不会替换已有文件。基础问答无需 Docker。运行 `./scripts/start.ps1 ui` 打开 8502 页面，或 `./scripts/start.ps1 api` 启动 8001 接口，Ctrl+C 停止。同一 Milvus Lite 库请避免多个进程同时打开。启动 Neo4j 前先设置本地 NEO4J_PASSWORD，已有数据库沿用原凭据。LightRAG 另需安装 .[lightrag]，激活相应环境并将密钥设在进程环境中。
+
+[交付标准与进度](docs/DELIVERY.md)
+
 ## 目标
 
 - 管理来自官方文档、论文、开源项目和个人笔记的可追溯知识
@@ -324,7 +343,7 @@ API 地址为 `http://127.0.0.1:8001`，页面地址为 `http://127.0.0.1:8502`�
 启用 Neo4j profile：
 
 ```powershell
-$env:NEO4J_AUTH="neo4j/change-me-now"
+$env:NEO4J_AUTH="neo4j/$env:NEO4J_PASSWORD"
 docker compose --profile graph up --build
 ```
 
@@ -451,7 +470,7 @@ docker info
 只启动 Neo4j：
 
 ```powershell
-$env:NEO4J_AUTH = "neo4j/evidencebase-change-me"
+$env:NEO4J_AUTH = "neo4j/$env:NEO4J_PASSWORD"
 docker compose --profile graph up -d neo4j
 docker compose --profile graph ps
 ```
@@ -461,7 +480,7 @@ docker compose --profile graph ps
 ```powershell
 $env:NEO4J_URI = "bolt://127.0.0.1:7687"
 $env:NEO4J_USERNAME = "neo4j"
-$env:NEO4J_PASSWORD = "evidencebase-change-me"
+if (!$env:NEO4J_PASSWORD) { throw "Set NEO4J_PASSWORD first" }
 python -m evidencebase neo4j-import --cypher data/graph/evidencebase_neo4j.cypher
 python -m evidencebase neo4j-search --question "What is RAG?" --limit 5
 ```
