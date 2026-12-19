@@ -74,6 +74,8 @@ def plan_incremental_sync(
         document_id
         for document_id in set(current) & set(previous_documents)
         if parameters_changed
+        or any(current[document_id][key] != previous_documents[document_id].get(key, current[document_id][key])
+               for key in ("title", "source_url"))
         or current[document_id]["content_hash"]
         != previous_documents[document_id].get("content_hash")
     )
@@ -159,7 +161,6 @@ def sync_index(
         for chunk in replacement_chunks[document_id]
     }
     stale_chunk_ids = [chunk_id for chunk_id in old_chunk_ids if chunk_id not in new_chunk_ids]
-    index.delete_chunk_ids(stale_chunk_ids)
 
     chunks_to_upsert = [
         chunk
@@ -171,6 +172,7 @@ def sync_index(
             [chunk["text"] for chunk in chunks_to_upsert]
         )
         index.upsert(chunks_to_upsert, embeddings)
+    index.delete_chunk_ids(stale_chunk_ids)
 
     updated_documents = {}
     for document_id in sorted(chunks_by_document):

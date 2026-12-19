@@ -33,3 +33,7 @@ experiments/ranking/regression.json 使用原始 30 题、Top-5、RRF 60。读�
 ## 31 复合问题与来源范围
 
 ask --strategy hybrid --rewrite auto --document-id rag-intro 限制词法和向量候选，API 同名字段 document_id。auto 依据问号、分号、换行保留原问题并追加至多两个子问题，单问题原样保留。仅实现规则拆分，未自动切换检索后端。真实回归见 experiments/ranking/auto.json。
+
+## 32 同步安全
+
+全量导入成功才替换 JSONL。sync 先嵌入、写入，再删失效 ID。build-graph 按完整 chunks 快照刷新 SQLite 并清理移除文档与抽取缓存，空快照会清空图，请勿传部分文件。sync 后需手动刷新图，外部 Neo4j 和 LightRAG 暂未联动。跨库写入仍非原子操作。

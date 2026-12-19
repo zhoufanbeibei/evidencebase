@@ -16,13 +16,18 @@ def ingest_manifest(
     chunks_written = 0
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with output_path.open("w", encoding="utf-8") as output:
-        for document in load_manifest(manifest_path):
-            chunks = read_chunks(document, chunk_size, chunk_overlap)
-            for chunk in chunks:
-                output.write(chunk.model_dump_json() + "\n")
-                chunks_written += 1
+    temporary = output_path.with_suffix(output_path.suffix + ".tmp")
+    try:
+        with temporary.open("w", encoding="utf-8") as output:
+            for document in load_manifest(manifest_path):
+                chunks = read_chunks(document, chunk_size, chunk_overlap)
+                for chunk in chunks:
+                    output.write(chunk.model_dump_json() + "\n")
+                    chunks_written += 1
 
+        temporary.replace(output_path)
+    finally:
+        temporary.unlink(missing_ok=True)
     return chunks_written
 
 

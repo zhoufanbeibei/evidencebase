@@ -561,7 +561,10 @@ def build_graph(
             }
             extracted_documents += 1
         index.replace_document(document_id, document_chunks, extraction)
-    _save_extraction_cache(cache_path, extraction_cache)
+    previous = {row[0] for row in index.connection.execute("SELECT DISTINCT document_id FROM chunks")}
+    for removed in previous - grouped.keys():
+        index.replace_document(removed, [], {})
+    _save_extraction_cache(cache_path, {key: extraction_cache[key] for key in grouped})
     counts = index.counts()
     index.close()
     return {
