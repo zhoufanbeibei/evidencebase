@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import time
 import json
+import sqlite3
+
+from evidencebase.explorer import explore
 from pathlib import Path
 
 import streamlit as st
@@ -58,7 +61,7 @@ def _render_dashboard() -> None:
         rows.append(
             {
                 "strategy": label,
-                "recall_at_k": metric.get("recall_at_k"),
+                "source_hit_at_k": metric.get("recall_at_k"),
                 "report": str(path),
             }
         )
@@ -99,6 +102,16 @@ def main() -> None:
         collection = st.text_input("Collection", "evidencebase_chunks")
         show_dashboard = st.checkbox("显示请求和实验概览", value=True)
 
+    page = st.sidebar.radio("工作区", ["知识问答", "资料浏览", "关键词调试", "图谱探索", "实验对照", "请求监控"])
+    if page == "请求监控":
+        _render_dashboard()
+        return
+    if page != "知识问答":
+        try:
+            explore(page, Path(chunks), Path(graph_db), limit)
+        except (OSError, ValueError, sqlite3.Error) as error:
+            st.error(str(error))
+        return
     if show_dashboard:
         _render_dashboard()
 
