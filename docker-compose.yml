@@ -23,6 +23,7 @@ services:
       - .env
     environment:
       DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY}
+      EVIDENCEBASE_API_URL: http://api:8001
     command: streamlit run src/evidencebase/ui.py --server.address 0.0.0.0 --server.port 8502
     ports:
       - "127.0.0.1:8502:8502"

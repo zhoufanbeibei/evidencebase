@@ -3,6 +3,8 @@ from __future__ import annotations
 import time
 import json
 import sqlite3
+import os
+import requests
 
 from evidencebase.explorer import explore
 from pathlib import Path
@@ -126,30 +128,52 @@ def main() -> None:
         return
 
     started = time.perf_counter()
-    try:
-        answer, hits, queries = answer_question_with_trace(
-            question=question.strip(),
-            uri=Path(uri),
-            collection_name=collection,
-            limit=limit,
-            strategy=strategy,
-            chunks_path=Path(chunks),
-            graph_db=Path(graph_db),
-            candidate_limit=candidate_limit,
-            rewrite_strategy=rewrite,
-        )
-    except (OSError, ValueError, RuntimeError) as error:
+    api_url = os.getenv("EVIDENCEBASE_API_URL")
+    if api_url:
+        try:
+            response = requests.post(
+                api_url.rstrip("/") + "/ask",
+                json={
+                    "question": question.strip(), "strategy": strategy, "rewrite": rewrite,
+                    "uri": uri, "chunks": chunks, "graph_db": graph_db,
+                    "collection": collection, "limit": limit, "candidate_limit": candidate_limit,
+                },
+                timeout=(5, 180),
+            )
+            if response.status_code == 400:
+                st.error(response.json()["detail"])
+                return
+            response.raise_for_status()
+            result = response.json()
+        except requests.RequestException as error:
+            st.error(f"问答服务请求失败，请检查 API 容器和日志。{error}")
+            return
+        answer, hits, queries = result["answer"], result["hits"], result["retrieval_queries"]
+    else:
+        try:
+            answer, hits, queries = answer_question_with_trace(
+                question=question.strip(),
+                uri=Path(uri),
+                collection_name=collection,
+                limit=limit,
+                strategy=strategy,
+                chunks_path=Path(chunks),
+                graph_db=Path(graph_db),
+                candidate_limit=candidate_limit,
+                rewrite_strategy=rewrite,
+            )
+        except (OSError, ValueError, RuntimeError) as error:
+            request_logger.record(
+                question.strip(), strategy, rewrite,
+                (time.perf_counter() - started) * 1000, 0, str(error),
+            )
+            st.error(str(error))
+            return
         request_logger.record(
-            question.strip(), strategy, rewrite,
-            (time.perf_counter() - started) * 1000, 0, str(error),
+            question.strip(), strategy, rewrite, (time.perf_counter() - started) * 1000, len(hits),
         )
-        st.error(str(error))
-        return
 
     elapsed_ms = (time.perf_counter() - started) * 1000
-    request_logger.record(
-        question.strip(), strategy, rewrite, elapsed_ms, len(hits),
-    )
     metric_columns = st.columns(3)
     metric_columns[0].metric("策略", strategy)
     metric_columns[1].metric("证据数量", len(hits))
