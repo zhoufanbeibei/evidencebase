@@ -21,8 +21,9 @@ request_logger = RequestLogger.from_env()
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=1)
+    document_id: str | None = None
     strategy: Literal["dense", "hybrid", "rerank", "graph"] = "hybrid"
-    rewrite: Literal["original", "multi-query", "step-back"] = "original"
+    rewrite: Literal["original", "multi-query", "step-back", "auto"] = "original"
     uri: Path = Path("data/evidencebase_milvus.db")
     chunks: Path = Path("data/chunks/initial.jsonl")
     graph_db: Path = Path("data/graph/evidencebase_graph.db")
@@ -54,6 +55,7 @@ def ask(request: AskRequest) -> dict:
     try:
         answer, hits, queries = answer_question_with_trace(
             question=request.question,
+            document_id=request.document_id,
             uri=request.uri,
             collection_name=request.collection,
             limit=request.limit,

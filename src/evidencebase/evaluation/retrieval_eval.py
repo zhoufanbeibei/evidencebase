@@ -41,7 +41,7 @@ def evaluate_retrieval(
     candidate_limit: int = 10,
     rewrite_strategy: RewriteStrategy = "original",
 ) -> dict:
-    if rewrite_strategy not in {"original", "multi-query", "step-back"}:
+    if rewrite_strategy not in {"original", "multi-query", "step-back", "auto"}:
         raise ValueError(f"unsupported rewrite strategy: {rewrite_strategy}")
 
     questions = load_questions(questions_path)

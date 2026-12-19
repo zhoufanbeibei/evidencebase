@@ -29,3 +29,7 @@ ingest 和 sync 支持有文本层的 PDF（逐页）、DOCX 段落及表格、H
 ## 30 来源级评估
 
 experiments/ranking/regression.json 使用原始 30 题、Top-5、RRF 60。读取 dense/hybrid.source_metrics。按块排名，重复来源只奖励首次，Precision 分母固定为 K，Recall 分母为标注来源数，nDCG 按二元相关性计算。空标注跳过，拒答需单独评估。旧顶层 recall_at_k 仅兼容历史。延迟为分阶段耗时，不含批量嵌入。Hybrid Hit 30/30、完整覆盖 29/30，q030 未找齐来源。独立人工题集与 Ragas 仍待验。
+
+## 31 复合问题与来源范围
+
+ask --strategy hybrid --rewrite auto --document-id rag-intro 限制词法和向量候选，API 同名字段 document_id。auto 依据问号、分号、换行保留原问题并追加至多两个子问题，单问题原样保留。仅实现规则拆分，未自动切换检索后端。真实回归见 experiments/ranking/auto.json。

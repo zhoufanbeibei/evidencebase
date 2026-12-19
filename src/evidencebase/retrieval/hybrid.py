@@ -18,10 +18,20 @@ class HybridRetriever:
         self.vector_index = vector_index
         self.keyword_index = keyword_index
 
+        self.document_id = None
+
+    def restrict_document(self, document_id: str) -> None:
+        chunks = [item for item in self.keyword_index.chunks if item["document_id"] == document_id]
+        if not chunks:
+            raise ValueError("Unknown document_id")
+        self.keyword_index = BM25KeywordIndex(chunks)
+        self.document_id = document_id
+
     def search(self, query: str, limit: int = 5, rrf_k: int = 60) -> list[dict]:
         dense_hits = self.vector_index.search(
             self.embedding_provider.embed_query(query),
             limit=limit,
+            **({"document_id": self.document_id} if self.document_id else {}),
         )
         sparse_hits = self.keyword_index.search(query, limit=limit)
         return rrf_fuse([dense_hits, sparse_hits], limit=limit, rrf_k=rrf_k)

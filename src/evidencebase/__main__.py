@@ -110,10 +110,11 @@ def main() -> None:
     )
     ask_parser.add_argument(
         "--rewrite",
-        choices=["original", "multi-query", "step-back"],
+        choices=["original", "multi-query", "step-back", "auto"],
         default="original",
         help="Query rewriting strategy used before retrieval",
     )
+    ask_parser.add_argument("--document-id")
     ask_parser.add_argument("--uri", type=Path)
     ask_parser.add_argument(
         "--graph-db",
@@ -176,7 +177,7 @@ def main() -> None:
     eval_parser.add_argument("--with-rerank", action="store_true")
     eval_parser.add_argument(
         "--rewrite",
-        choices=["original", "multi-query", "step-back"],
+        choices=["original", "multi-query", "step-back", "auto"],
         default="original",
         help="Query rewriting strategy used during evaluation",
     )
@@ -198,7 +199,7 @@ def main() -> None:
     )
     answer_eval_parser.add_argument(
         "--rewrite",
-        choices=["original", "multi-query", "step-back"],
+        choices=["original", "multi-query", "step-back", "auto"],
         default="original",
     )
     answer_eval_parser.add_argument("--limit", type=int, default=5)
@@ -349,6 +350,7 @@ def main() -> None:
         )
         answer, hits, retrieval_queries = answer_question_with_trace(
             question=question,
+            document_id=args.document_id,
             uri=args.uri,
             collection_name=args.collection,
             limit=args.limit,

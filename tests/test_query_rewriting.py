@@ -35,3 +35,9 @@ def test_step_back_keeps_original_with_general_query() -> None:
         "How does RRF combine rankings?",
         "General principles of retrieval augmented generation",
     ]
+
+
+def test_auto_keeps_single_and_decomposes_compound():
+    rewriter = QwenQueryRewriter(None)
+    assert rewriter.rewrite("single?", "auto") == ["single?"]
+    assert rewriter.rewrite("A？B？", "auto") == ["A？B？", "A", "B"]

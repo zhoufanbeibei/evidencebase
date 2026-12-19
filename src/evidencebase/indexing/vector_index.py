@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 
 from pymilvus import CollectionSchema, DataType, FieldSchema, MilvusClient
 
@@ -110,10 +111,11 @@ class MilvusVectorIndex:
             )
         return rows
 
-    def search(self, query_embedding: list[float], limit: int = 5) -> list[dict]:
+    def search(self, query_embedding: list[float], limit: int = 5, document_id: str | None = None) -> list[dict]:
         result = self.client.search(
             collection_name=self.collection_name,
             data=[query_embedding],
+            filter=f"document_id == {json.dumps(document_id)}" if document_id else "",
             anns_field="embedding",
             limit=limit,
             output_fields=[

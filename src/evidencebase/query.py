@@ -75,10 +75,13 @@ def answer_question_with_trace(
     rrf_k: int = 60,
     candidate_limit: int = 10,
     rewrite_strategy: RewriteStrategy = "original",
+    document_id: str | None = None,
 ) -> tuple[str, list[dict], list[str]]:
+    if document_id and strategy != "hybrid":
+        raise ValueError("document_id requires hybrid retrieval")
     if strategy not in {"dense", "hybrid", "rerank", "graph"}:
         raise ValueError(f"unsupported retrieval strategy: {strategy}")
-    if rewrite_strategy not in {"original", "multi-query", "step-back"}:
+    if rewrite_strategy not in {"original", "multi-query", "step-back", "auto"}:
         raise ValueError(f"unsupported rewrite strategy: {rewrite_strategy}")
     if strategy in {"hybrid", "rerank"} and chunks_path is None:
         raise ValueError(
@@ -145,6 +148,8 @@ def answer_question_with_trace(
                 vector_index=index,
                 keyword_index=BM25KeywordIndex(load_chunks(chunks_path)),
             )
+            if document_id:
+                retriever.restrict_document(document_id)
             candidate_limit_for_query = limit if strategy == "hybrid" else candidate_limit
             query_results = [
                 retriever.search(
