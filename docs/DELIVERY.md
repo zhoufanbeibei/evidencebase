@@ -320,3 +320,23 @@ python -m evidencebase.external --graph-db <SQLite文件> --chunks <完整JSONL�
 [实测记录](../experiments/lifecycle/external.json) 使用单文档，涵盖初建、原样重跑、更新中断、重跑恢复、清空。Neo4j 回滚后旧正文可读。LightRAG 中断后为 0 份，恢复后用新旧关键词检索均得到新版正文，未见旧证据。该实验不衡量问答准确率或全库吞吐。
 
 复测使用两个仅监听回环的空白临时服务，Neo4j 5.26 无认证 Bolt 17688，LightRAG 1.5.8 无认证 HTTP 19621，关闭回答缓存并配置可用的生成和向量模型。运行 `python scripts/check_external.py`，会调用真实模型并删除测试资料。常规离线回归使用 `python -m pytest -q`。
+
+### Phase 32.3 多后端审计与差异修复
+
+前置条件沿用 32.1 和 32.2。使用已经成功同步且绑定图谱的可信状态文件，停止同库查询与其他写入者，外部目标必须是这套资料独占的托管副本。以下路径仅为示例。首次检查可以先省略外部后端参数，仅审计本地。
+
+```powershell
+python -m evidencebase.audit --state data/index/engineering.json --neo4j --lightrag
+python -m evidencebase.audit --state data/index/engineering.json --neo4j --lightrag --repair
+```
+
+- 默认只读检查索引，复用本地 sync 的 SQLite 锁。按 state 中的绝对路径检查块归属和顺序，再核对 SQLite 与 JSONL。若存在 .pending，先重跑原来的 sync。基准冲突时停止，避免误删。只有确认要传播空快照时才加 --allow-empty。
+- Milvus 检查缺失、多余、同 ID 内容或元数据变化，修复时仅重新向量化缺失与变化块，沿用原库模型与维度。检查不比较浮点向量本身。达到 16384 条查询上限就停止，不能用截断结果修复。缺库或缺集合须先恢复本地库。
+- Neo4j 检查托管节点属性及 MENTIONS、RELATED_TO 边，报告按类型统计需要的操作数。LightRAG 检查托管文件名中的版本摘要和文档处理状态，无法从清单判定底层向量、图边或回答质量。
+- --repair 先检查全部选中目标，再按 Milvus、Neo4j、LightRAG 顺序处理差异，存在写入时重新读取全部选中目标。任一服务报错后排障并重跑。没有跨库事务。检查和修复之间不能更换目标。旧的 external 命令仍保留原语义。
+- 可供管理界面调用的入口是 evidencebase.audit.audit。报告中 before 和 after 是各后端差异，writes 是实际执行的修复，未写入时 after 沿用本次检查。ok 仅覆盖选中目标。CLI 退出 0 表示通过，返回差异报告且退出 2 表示仍有差异，运行异常时按错误信息处理。embedding_tokens 只统计本地修复向量用量。
+- 隔离复测沿用 32.2 两个空服务，另需本地 Milvus Lite、千问向量和图谱抽取配置。执行 `python scripts/check_audit.py data/index/audit-run.json`。脚本会调用模型，最终清空测试副本。结果见[多文档实验](../experiments/lifecycle/audit.json)。
+
+本轮隔离实测从 3 份单块文档开始，新增、修改、删除、保留各 1 份，再移除 Milvus 的 d-0000、改写 b-0000、插入 orphan 并篡改 Neo4j 的保留块。首次检查耗时 73.03 ms，写入为零。修复含复检耗时 46905.41 ms，Milvus 补写 2 块并删除 1 块，Neo4j 修正 4 个块节点，LightRAG 删除 2 个版本并写入 2 个版本。再运行耗时 67.26 ms，各端零写入。最后清空并从新进程复核通过。计时包含本机临时 Bolt 转发开销，不外推全库性能。
+
+本次成功实验本地向量用量为初建 17、变更 13、修复 13 Token。图谱抽取 5 次，用量见 JSON。LightRAG 删除时观察到对保留块重新抽取，服务未返回完整用量，记为 null。未计其他复测和中断请求。复测曾因 Milvus Lite 空闲心跳过密收到 too_many_pings，关闭空闲心跳后通过 70 秒空闲读和整轮实验。重开数据库后审计会先加载现有集合。

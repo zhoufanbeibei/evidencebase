@@ -50,7 +50,7 @@ def light_api(index, session):
     return call
 
 
-def sync_light(api, chunks):
+def sync_light(api, chunks, *, check=False):
     if api("GET", "/health")["configuration"]["enable_llm_cache"] is not False:
         raise ValueError("disable LightRAG answer cache before syncing")
     wanted = managed_documents(chunks)
@@ -81,6 +81,15 @@ def sync_light(api, chunks):
                 raise TimeoutError("LightRAG pending, rerun after checking pipeline")
             time.sleep(1)
 
+    if check:
+        docs = inventory()
+        issues = {"missing": sorted(wanted.keys() - docs.keys()),
+                  "extra": sorted(docs.keys() - wanted.keys())}
+        for name, doc in docs.items():
+            if doc["status"] != "processed":
+                issues.setdefault(doc["status"], []).append(name)
+        return issues
+
     docs = wait_ready(None)
     obsolete = {k for k, d in docs.items() if k not in wanted or d["status"] == "failed"}
     live = docs.keys() - obsolete
@@ -100,7 +109,7 @@ def sync_light(api, chunks):
     return {"deleted": len(obsolete), "inserted": len(wanted) - len(docs) + len(obsolete)}
 
 
-def sync_neo(tx, data):
+def sync_neo(tx, data, *, check=False):
     # Only touch a dedicated database. Plain DELETE also protects unexpected edges.
     if tx.run("MATCH (n) WHERE coalesce(n.eb_owner,'') <> 'eb32' RETURN n LIMIT 1").single():
         raise ValueError("unmanaged Neo4j node")
@@ -123,10 +132,10 @@ def sync_neo(tx, data):
             if (props.get(keys[0]) != source or props.get(keys[1]) != target
                     or pending.pop(tuple(sorted(props.items())), None) is None):
                 stale.append(rid)
-        if stale:
+        if stale and not check:
             tx.run("MATCH ()-[r]->() WHERE elementId(r) IN $ids DELETE r", ids=stale).consume()
         counts[table] = len(stale) + len(pending)
-        if pending:
+        if pending and not check:
             # Apply edges after their endpoints exist.
             additions.append((match, kind, list(pending.values())))
 
@@ -143,9 +152,9 @@ def sync_neo(tx, data):
                 stale.append(nid)
             elif props == wanted[value]:
                 del wanted[value]
-        if stale:
+        if stale and not check:
             tx.run("MATCH (n) WHERE elementId(n) IN $ids DELETE n", ids=stale).consume()
-        if wanted:
+        if wanted and not check:
             tx.run(f"UNWIND $rows AS x MERGE (n:{label} {{{key}:x.{key}}}) SET n=x",
                    rows=list(wanted.values())).consume()
         counts[table] = len(stale) + len(wanted)

@@ -1,0 +1,349 @@
+{
+  "initial": {
+    "upserted_chunks": 3,
+    "deleted_chunks": 0,
+    "embedding_tokens": 17,
+    "elapsed_ms": 8370.71,
+    "extraction_usage": [
+      {
+        "model": "qwen4-max",
+        "input_tokens": 105,
+        "output_tokens": 54,
+        "estimated_cny": 0.00267
+      },
+      {
+        "model": "qwen4-max",
+        "input_tokens": 104,
+        "output_tokens": 54,
+        "estimated_cny": 0.00266
+      },
+      {
+        "model": "qwen4-max",
+        "input_tokens": 105,
+        "output_tokens": 73,
+        "estimated_cny": 0.00324
+      }
+    ],
+    "embedding_model": "text-embedding-v4"
+  },
+  "seed": {
+    "index_version": 1,
+    "before": {
+      "milvus": {
+        "missing": [],
+        "extra": [],
+        "changed": []
+      },
+      "neo4j": {
+        "mentions": 6,
+        "relations": 3,
+        "entities": 6,
+        "chunks": 3
+      },
+      "lightrag": {
+        "missing": [
+          "eb32-3a87b87a0c268422fa59a80fdb50d7be08b7e876a4f137543616331add75a0ab.md",
+          "eb32-bb56ef3b136c106402b432195f450be37cb5c43fe0c23e651f279bad7ee99d41.md",
+          "eb32-ce817c2fab0478d227b93dee9333ad300804748e2c0efbee4175aa057bc54311.md"
+        ],
+        "extra": []
+      }
+    },
+    "writes": {
+      "neo4j": {
+        "mentions": 6,
+        "relations": 3,
+        "entities": 6,
+        "chunks": 3
+      },
+      "lightrag": {
+        "deleted": 0,
+        "inserted": 3
+      }
+    },
+    "after": {
+      "milvus": {
+        "missing": [],
+        "extra": [],
+        "changed": []
+      },
+      "neo4j": {
+        "mentions": 0,
+        "relations": 0,
+        "entities": 0,
+        "chunks": 0
+      },
+      "lightrag": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "ok": true,
+    "embedding_tokens": 0,
+    "elapsed_ms": 33351.62,
+    "lightrag_tokens": null
+  },
+  "change": {
+    "upserted_chunks": 2,
+    "deleted_chunks": 1,
+    "embedding_tokens": 13,
+    "elapsed_ms": 4308.81,
+    "extraction_usage": [
+      {
+        "model": "qwen4-max",
+        "input_tokens": 105,
+        "output_tokens": 78,
+        "estimated_cny": 0.00339
+      },
+      {
+        "model": "qwen4-max",
+        "input_tokens": 105,
+        "output_tokens": 102,
+        "estimated_cny": 0.00411
+      }
+    ],
+    "embedding_model": "text-embedding-v4"
+  },
+  "detect": {
+    "index_version": 2,
+    "before": {
+      "milvus": {
+        "missing": [
+          "d-0000"
+        ],
+        "extra": [
+          "orphan"
+        ],
+        "changed": [
+          "b-0000"
+        ]
+      },
+      "neo4j": {
+        "mentions": 8,
+        "relations": 4,
+        "entities": 8,
+        "chunks": 4
+      },
+      "lightrag": {
+        "missing": [
+          "eb32-6b214ee9fd0290a6ceef79648311753f89621ce50d11a1845d0f13a1e9ea5280.md",
+          "eb32-d6974e9846f98018b784300a9ae02110f7fbb9cc1a7498f0512b110eef8c2293.md"
+        ],
+        "extra": [
+          "eb32-bb56ef3b136c106402b432195f450be37cb5c43fe0c23e651f279bad7ee99d41.md",
+          "eb32-ce817c2fab0478d227b93dee9333ad300804748e2c0efbee4175aa057bc54311.md"
+        ]
+      }
+    },
+    "writes": {},
+    "after": {
+      "milvus": {
+        "missing": [
+          "d-0000"
+        ],
+        "extra": [
+          "orphan"
+        ],
+        "changed": [
+          "b-0000"
+        ]
+      },
+      "neo4j": {
+        "mentions": 8,
+        "relations": 4,
+        "entities": 8,
+        "chunks": 4
+      },
+      "lightrag": {
+        "missing": [
+          "eb32-6b214ee9fd0290a6ceef79648311753f89621ce50d11a1845d0f13a1e9ea5280.md",
+          "eb32-d6974e9846f98018b784300a9ae02110f7fbb9cc1a7498f0512b110eef8c2293.md"
+        ],
+        "extra": [
+          "eb32-bb56ef3b136c106402b432195f450be37cb5c43fe0c23e651f279bad7ee99d41.md",
+          "eb32-ce817c2fab0478d227b93dee9333ad300804748e2c0efbee4175aa057bc54311.md"
+        ]
+      }
+    },
+    "ok": false,
+    "embedding_tokens": 0,
+    "elapsed_ms": 73.03,
+    "lightrag_tokens": 0
+  },
+  "repair": {
+    "index_version": 2,
+    "before": {
+      "milvus": {
+        "missing": [
+          "d-0000"
+        ],
+        "extra": [
+          "orphan"
+        ],
+        "changed": [
+          "b-0000"
+        ]
+      },
+      "neo4j": {
+        "mentions": 8,
+        "relations": 4,
+        "entities": 8,
+        "chunks": 4
+      },
+      "lightrag": {
+        "missing": [
+          "eb32-6b214ee9fd0290a6ceef79648311753f89621ce50d11a1845d0f13a1e9ea5280.md",
+          "eb32-d6974e9846f98018b784300a9ae02110f7fbb9cc1a7498f0512b110eef8c2293.md"
+        ],
+        "extra": [
+          "eb32-bb56ef3b136c106402b432195f450be37cb5c43fe0c23e651f279bad7ee99d41.md",
+          "eb32-ce817c2fab0478d227b93dee9333ad300804748e2c0efbee4175aa057bc54311.md"
+        ]
+      }
+    },
+    "writes": {
+      "milvus": {
+        "upsert": 2,
+        "delete": 1
+      },
+      "neo4j": {
+        "mentions": 8,
+        "relations": 4,
+        "entities": 8,
+        "chunks": 4
+      },
+      "lightrag": {
+        "deleted": 2,
+        "inserted": 2
+      }
+    },
+    "after": {
+      "milvus": {
+        "missing": [],
+        "extra": [],
+        "changed": []
+      },
+      "neo4j": {
+        "mentions": 0,
+        "relations": 0,
+        "entities": 0,
+        "chunks": 0
+      },
+      "lightrag": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "ok": true,
+    "embedding_tokens": 13,
+    "elapsed_ms": 46905.41,
+    "lightrag_tokens": null
+  },
+  "repeat": {
+    "index_version": 2,
+    "before": {
+      "milvus": {
+        "missing": [],
+        "extra": [],
+        "changed": []
+      },
+      "neo4j": {
+        "mentions": 0,
+        "relations": 0,
+        "entities": 0,
+        "chunks": 0
+      },
+      "lightrag": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "writes": {},
+    "after": {
+      "milvus": {
+        "missing": [],
+        "extra": [],
+        "changed": []
+      },
+      "neo4j": {
+        "mentions": 0,
+        "relations": 0,
+        "entities": 0,
+        "chunks": 0
+      },
+      "lightrag": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "ok": true,
+    "embedding_tokens": 0,
+    "elapsed_ms": 67.26,
+    "lightrag_tokens": 0
+  },
+  "remove_all": {
+    "upserted_chunks": 0,
+    "deleted_chunks": 3,
+    "embedding_tokens": 0,
+    "elapsed_ms": 97.6,
+    "extraction_usage": [],
+    "embedding_model": "text-embedding-v4"
+  },
+  "cleanup": {
+    "index_version": 3,
+    "before": {
+      "milvus": {
+        "missing": [],
+        "extra": [],
+        "changed": []
+      },
+      "neo4j": {
+        "mentions": 6,
+        "relations": 3,
+        "entities": 6,
+        "chunks": 3
+      },
+      "lightrag": {
+        "missing": [],
+        "extra": [
+          "eb32-3a87b87a0c268422fa59a80fdb50d7be08b7e876a4f137543616331add75a0ab.md",
+          "eb32-6b214ee9fd0290a6ceef79648311753f89621ce50d11a1845d0f13a1e9ea5280.md",
+          "eb32-d6974e9846f98018b784300a9ae02110f7fbb9cc1a7498f0512b110eef8c2293.md"
+        ]
+      }
+    },
+    "writes": {
+      "neo4j": {
+        "mentions": 6,
+        "relations": 3,
+        "entities": 6,
+        "chunks": 3
+      },
+      "lightrag": {
+        "deleted": 3,
+        "inserted": 0
+      }
+    },
+    "after": {
+      "milvus": {
+        "missing": [],
+        "extra": [],
+        "changed": []
+      },
+      "neo4j": {
+        "mentions": 0,
+        "relations": 0,
+        "entities": 0,
+        "chunks": 0
+      },
+      "lightrag": {
+        "missing": [],
+        "extra": []
+      }
+    },
+    "ok": true,
+    "embedding_tokens": 0,
+    "elapsed_ms": 20291.02,
+    "lightrag_tokens": null
+  }
+}

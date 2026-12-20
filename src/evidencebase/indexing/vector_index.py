@@ -6,6 +6,11 @@ import json
 from pymilvus import CollectionSchema, DataType, FieldSchema, MilvusClient
 
 
+def open_milvus(uri: Path):
+    # Long external syncs leave Lite idle. Unsolicited pings can trigger GOAWAY.
+    return MilvusClient(str(uri), grpc_options={"grpc.keepalive_permit_without_calls": False})
+
+
 class MilvusVectorIndex:
     def __init__(
         self,
@@ -14,7 +19,7 @@ class MilvusVectorIndex:
         dimension: int,
         recreate: bool = False,
     ) -> None:
-        self.client = MilvusClient(str(uri))
+        self.client = open_milvus(uri)
         self.collection_name = collection_name
         self.dimension = dimension
         if recreate and self.client.has_collection(self.collection_name):
