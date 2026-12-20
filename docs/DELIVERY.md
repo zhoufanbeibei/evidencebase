@@ -243,3 +243,32 @@ python -m pytest -q
 (Get-Content experiments/ranking/phase31_adaptive.json -Raw -Encoding utf8 | ConvertFrom-Json).scores | ConvertTo-Json
 python scripts/evaluate_adaptive.py data/index/route31.db experiments/ranking/outputs/adaptive_local.json
 ```
+
+## 31 第三轮：证据预算、引用检查与生成用量
+
+知识问答页可勾选“压缩证据上下文”。默认关闭。API /ask 的 context_bytes 和 CLI --context-bytes 仅限制传给生成模型的证据字符串，含 ID 和分隔符。UTF-8 字节便于本地精确限长，实际输入 Token 还包含提示词和问题，按服务商 usage 统计。没有设置硬性模型 Token 上限。
+
+按排名保留块 ID 和原文，标题与 URL 留在界面。去除重复正文和同文档 32–256 字符的首尾重叠，余量不足时按行或句保留能放下的单元。若检索有结果却没有单元能放下，返回错误提示增加预算。截取可能遗漏前提或切断代码，完整模式适合核对原文。
+
+原 hits 和 citations 仍表示召回候选。generation.context_ids 记录送入模型的块，cited_ids 为回答中解析到的引用，outside_context 标出越界 ID。在线仅作 ID 检查，跳过行内代码和 Markdown 链接。内容支持度由离线千问评审对照实际上下文逐条检查并给出整体分数，不能代替人工审核。generation_ms 含拼接与生成，total_ms 包含检索，不含 HTTP 传输。estimated_cny 只对 qwen4-max 按[北京标准价](https://help.aliyun.com/zh/model-studio/model-pricing)每百万输入 10 元、输出 30 元估算，不含检索，未折算免费额度和缓存优惠。其他模型仍记录用量。
+
+### 同一批证据重放
+
+[对照报告](../experiments/answer_eval/phase31_context.json) 使用开发集 7 道正例，固定上轮 adaptive 各题前五块。共 21 次生成和 21 次评审，均为 qwen4-max。先跑完整和 3000 两组，发现 eng083 退步后补跑 4096。报告对旧回答统一重新提取引用、按实际用量计算估价。
+
+| 证据模式 | 输入 / 输出 Token | 要点命中 | 完整性 / 5 | 引用准确性 / 5 | 7 次生成估价 |
+|---|---:|---:|---:|---:|---:|
+| 完整 | 10388 / 4527 | 11/12 | 5.00 | 4.86 | 0.23969 元 |
+| 3000 字节 | 6523 / 4054 | 10/12 | 4.43 | 4.86 | 0.18685 元 |
+| 4096 字节 | 7977 / 4671 | 11/12 | 5.00 | 4.57 | 0.21990 元 |
+
+4096 组输入下降 23.21%，生成估价下降 8.26%，另计三组评审估价共 0.72727 元。21 个回答均无越界 ID，但有引用只支持部分断言。eng051 三组都有一项英文短语未命中。eng083 的 application/jsonl 所在块在 3000 组被排除，4096 组恢复。7 道题在 4096 组都容纳了精简后的五块，主要检验去重及精简元数据。140 题中仍有 5 题的精简证据超过 4096 字节。开发样本小、每组仅一次生成、同模型评审，不能推断全量效果。测试集未使用。
+
+### 复验
+
+Docker UI 选择 adaptive、data/engineering.db、data/chunks/engineering.jsonl，开启压缩并设为 4096，提问上一轮的 eng083。查看“生成用量与实际证据 ID”，检查 openapi_tags、application/jsonl、越界引用和证据原文。Docker API 抽测送入 3844 字节、输入 1176 Token、输出 578 Token、服务内总耗时 10.46 秒，两个要点均命中。下列第一条离线，第二条调用模型重放，不访问 Milvus。
+
+```powershell
+python -m pytest -q
+python scripts/evaluate_context.py experiments/answer_eval/outputs/context_local.json
+```

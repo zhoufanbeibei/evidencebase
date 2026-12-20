@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 from pathlib import Path
+from time import perf_counter
 from typing import Literal
 
+from evidencebase.context import compact_context, extract_citation_ids
 from evidencebase.embeddings import QwenEmbeddingProvider
 from evidencebase.generation import QwenChatProvider
 from evidencebase.graph import QwenGraphQueryPlanner
@@ -77,7 +79,12 @@ def answer_question_with_trace(
     candidate_limit: int = 10,
     rewrite_strategy: RewriteStrategy = "original",
     document_id: str | None = None,
+    context_bytes: int | None = None,
+    trace: dict | None = None,
 ) -> tuple[str, list[dict], list[str]]:
+    started = perf_counter()
+    if context_bytes is not None and context_bytes <= 0:
+        raise ValueError("context_bytes must be positive")
     adaptive = strategy == "adaptive"
     if adaptive:
         if rewrite_strategy not in {"original", "decompose"}:
@@ -181,5 +188,26 @@ def answer_question_with_trace(
     if adaptive:
         for hit in hits:
             hit["route"] = strategy
-    answer = QwenChatProvider.from_env().answer(question, build_context(hits))
+    answer = generate_answer(question, hits, context_bytes, trace)
+    if trace is not None:
+        trace["total_ms"] = (perf_counter() - started) * 1000
     return answer, hits, queries
+
+
+def generate_answer(question, hits, context_bytes=None, trace=None):
+    started = perf_counter()
+    if context_bytes is None:
+        context = build_context(hits)
+        ids = [hit["entity"]["chunk_id"] for hit in hits]
+    else:
+        context, ids = compact_context(hits, context_bytes)
+    chat = QwenChatProvider.from_env()
+    answer = chat.answer(question, context)
+    if trace is not None:
+        cited = extract_citation_ids(answer)
+        trace.update(
+            chat.last_usage, context_ids=ids, context_bytes=len(context.encode()),
+            cited_ids=cited, outside_context=sorted(set(cited) - set(ids)),
+            generation_ms=(perf_counter() - started) * 1000,
+        )
+    return answer

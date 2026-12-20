@@ -6,6 +6,7 @@ import time
 from math import ceil
 from pathlib import Path
 
+from evidencebase.context import extract_citation_ids
 from evidencebase.evaluation.ranking import canonical_sources
 from evidencebase.evaluation.retrieval_eval import load_questions, validate_labels
 from evidencebase.generation import QwenChatProvider
@@ -15,13 +16,7 @@ from evidencebase.query import build_context
 from evidencebase.query_rewriting import RewriteStrategy
 
 
-_CITATION_PATTERN = re.compile(r"\[(?:chunk_id:\s*)?([A-Za-z0-9][A-Za-z0-9_-]*)\]")
 _POINT_SPLIT_PATTERN = re.compile(r"\s*(?:/|、|或|或者|\bor\b)\s*", re.IGNORECASE)
-
-
-def extract_citation_ids(answer: str) -> list[str]:
-    answer = re.sub(r"`[^`\n]*`", "", answer)
-    return list(dict.fromkeys(_CITATION_PATTERN.findall(answer)))
 
 
 def resolve_citation_ids(answer: str, hits: list[dict]) -> list[str]:
@@ -71,7 +66,8 @@ class QwenAnswerJudge:
                 "你是 RAG 答案评估器。只能根据给定证据评估答案。"
                 "请只输出 JSON，不要 Markdown。JSON 必须包含四个 1 到 5 的整数："
                 "relevance、faithfulness、completeness、citation_accuracy，"
-                "以及一个简短的 reason 字段。"
+                "以及一个简短的 reason 字段。逐条核对每个引用前的断言是否由该 ID 对应的原文支持，"
+                "其他块支持但引用块不支持时也要扣分。在 reason 中指出不支持的 ID 和原因。"
             ),
             user_prompt=(
                 f"问题：{question}\n\n"

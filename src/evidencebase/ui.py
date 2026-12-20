@@ -101,6 +101,9 @@ def main() -> None:
             max_value=30,
             value=max(10, limit),
         )
+        context_bytes = None
+        if st.checkbox("压缩证据上下文"):
+            context_bytes = st.number_input("证据预算（UTF-8 字节）", min_value=256, value=4096)
         uri = st.text_input("Milvus Lite 路径", "data/evidencebase_milvus.db")
         chunks = st.text_input("文本块路径", "data/chunks/initial.jsonl")
         graph_db = st.text_input("图谱路径", "data/graph/evidencebase_graph.db")
@@ -131,12 +134,14 @@ def main() -> None:
         return
 
     started = time.perf_counter()
+    trace = {}
     api_url = os.getenv("EVIDENCEBASE_API_URL")
     if api_url:
         try:
             response = requests.post(
                 api_url.rstrip("/") + "/ask",
                 json={
+                    "context_bytes": context_bytes,
                     "question": question.strip(), "strategy": strategy, "rewrite": rewrite,
                     "uri": uri, "chunks": chunks, "graph_db": graph_db, "document_id": document_id,
                     "collection": collection, "limit": limit, "candidate_limit": candidate_limit,
@@ -151,10 +156,12 @@ def main() -> None:
         except requests.RequestException as error:
             st.error(f"问答服务请求失败，请检查 API 容器和日志。{error}")
             return
+        trace = result.get("generation", {})
         answer, hits, queries = result["answer"], result["hits"], result["retrieval_queries"]
     else:
         try:
             answer, hits, queries = answer_question_with_trace(
+                context_bytes=context_bytes, trace=trace,
                 question=question.strip(),
                 document_id=document_id,
                 uri=Path(uri),
@@ -183,6 +190,15 @@ def main() -> None:
     metric_columns[1].metric("证据数量", len(hits))
     metric_columns[2].metric("耗时", f"{elapsed_ms:.0f} ms")
 
+    if trace:
+        st.caption(
+            f"{trace['model']} · 输入 {trace['input_tokens']} / 输出 {trace['output_tokens']} Token"
+            f" · 送入模型 {len(trace['context_ids'])}/{len(hits)} 块，共 {trace['context_bytes']} 字节"
+        )
+        if trace.get("outside_context"):
+            st.warning("以下引用未出现在送入模型的证据中：" + "、".join(trace["outside_context"]))
+        with st.expander("生成用量与实际证据 ID"):
+            st.json(trace)
     st.subheader("回答")
     st.markdown(answer)
     st.subheader("检索查询")

@@ -115,6 +115,7 @@ def main() -> None:
         help="Query rewriting strategy used before retrieval",
     )
     ask_parser.add_argument("--document-id")
+    ask_parser.add_argument("--context-bytes", type=int, help="Compact evidence to this UTF-8 byte budget")
     ask_parser.add_argument("--uri", type=Path)
     ask_parser.add_argument(
         "--graph-db",
@@ -348,7 +349,9 @@ def main() -> None:
             if args.question is not None
             else args.question_file.read_text(encoding="utf-8").strip()
         )
+        trace = {}
         answer, hits, retrieval_queries = answer_question_with_trace(
+            context_bytes=args.context_bytes, trace=trace,
             question=question,
             document_id=args.document_id,
             uri=args.uri,
@@ -364,6 +367,7 @@ def main() -> None:
         result = {
             "question": question,
             "answer": answer,
+            "generation": trace,
             "retrieval_strategy": args.strategy,
             "route": hits[0].get("route", args.strategy) if hits else None,
             "rewrite_strategy": args.rewrite,

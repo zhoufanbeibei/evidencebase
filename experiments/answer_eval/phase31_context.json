@@ -1,0 +1,907 @@
+{
+  "config": {
+    "embedding": "text-embedding-v4",
+    "questions_sha256": "7ff49766c9d88995039f6b5a11bb4a9b11d3ad0dadd210d9eca12fa211d1aab2",
+    "chunks_sha256": "9a5bcb4b548ca9aa8702977cb5b42b9ab351fe433244b1868ac8e0b537fac98e"
+  },
+  "cases": [
+    {
+      "id": "eng035",
+      "budget": null,
+      "answer": "FastAPI 的请求头参数模型（Header Parameter Models，即用 Pydantic 模型声明一组相关的请求头参数）自 **FastAPI 0.115.0** 版本起支持 [fastapi-3c429ad8eddb262b-0000]。\n\n补充说明：该特性的用法是在 Pydantic 模型中声明所需的请求头字段，然后将参数声明为 `Header`，FastAPI 会从请求头中为每个字段提取数据并构造出你定义的 Pydantic 模型 [fastapi-3c429ad8eddb262b-0000]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1376,
+        "output_tokens": 180,
+        "context_ids": [
+          "fastapi-3c429ad8eddb262b-0000",
+          "fastapi-3c429ad8eddb262b-0005",
+          "fastapi-3c429ad8eddb262b-0001",
+          "fastapi-f85d4bf6437d3448-0001",
+          "fastapi-3c429ad8eddb262b-0004"
+        ],
+        "context_bytes": 4472,
+        "generation_ms": 2942.327299999306,
+        "cited_ids": [
+          "fastapi-3c429ad8eddb262b-0000"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.01916
+      },
+      "matched": [
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "答案直接给出版本 0.115.0，与要点一致。两处断言均引用 fastapi-3c429ad8eddb262b-0000：该块明确写有 'This is supported since FastAPI version 0.115.0'，并说明在 Pydantic 模型中声明请求头字段、参数声明为 Header、FastAPI 从请求头为每个字段提取数据并返回模型，故引用块本身即可支持全部断言，无错引或臆造内容。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1584,
+        "output_tokens": 236,
+        "estimated_cny": 0.02292
+      }
+    },
+    {
+      "id": "eng035",
+      "budget": 3000,
+      "answer": "FastAPI 的请求头参数模型（Header Parameter Models，即用 Pydantic 模型声明一组相关的请求头参数）**至少需要 FastAPI `0.115.0` 版本**，文档中明确说明该特性自 `0.115.0` 起受支持 [fastapi-3c429ad8eddb262b-0000]。\n\n补充说明（同样来自证据）：\n- 使用方式是把需要的请求头字段声明在一个 Pydantic 模型中，然后将该参数声明为 `Header`，FastAPI 会从请求头中为每个字段提取数据并构造出你定义的模型 [fastapi-3c429ad8eddb262b-0000]。\n- 这样做的好处是模型可在多处复用，并能一次性为所有参数声明校验与元数据 [fastapi-3c429ad8eddb262b-0000]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 914,
+        "output_tokens": 237,
+        "context_ids": [
+          "fastapi-3c429ad8eddb262b-0000",
+          "fastapi-3c429ad8eddb262b-0005",
+          "fastapi-3c429ad8eddb262b-0001",
+          "fastapi-f85d4bf6437d3448-0001",
+          "fastapi-3c429ad8eddb262b-0004"
+        ],
+        "context_bytes": 2998,
+        "generation_ms": 3371.268799994141,
+        "cited_ids": [
+          "fastapi-3c429ad8eddb262b-0000"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.01625
+      },
+      "matched": [
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "核心断言『至少需要 0.115.0』与答案要点一致，且 chunk fastapi-3c429ad8eddb262b-0000 原文明确写有 'This is supported since FastAPI version 0.115.0'，引用匹配。补充的两条断言（在 Pydantic 模型中声明请求头字段并将参数声明为 Header、FastAPI 从请求头逐字段提取数据；模型可复用并一次性声明校验与元数据）同样均出自 0000 原文，无跨块错配或臆造内容。未发现不支持的引用 ID。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1192,
+        "output_tokens": 243,
+        "estimated_cny": 0.01921
+      }
+    },
+    {
+      "id": "eng035",
+      "budget": 4096,
+      "answer": "FastAPI 的**请求头参数模型（Header Parameter Models）**功能自 **FastAPI `0.115.0`** 版本起开始支持，因此至少需要 `0.115.0` 版本 [fastapi-3c429ad8eddb262b-0000]。\n\n补充说明：该功能允许你把一组相关的请求头参数声明为一个 Pydantic 模型，从而在多处复用该模型，并一次性为所有参数声明校验规则和元数据；使用时在 Pydantic 模型中声明所需的请求头字段，然后将参数标注为 `Header`，FastAPI 会从请求头中逐字段提取数据并返回你定义的模型实例 [fastapi-3c429ad8eddb262b-0000]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1043,
+        "output_tokens": 222,
+        "context_ids": [
+          "fastapi-3c429ad8eddb262b-0000",
+          "fastapi-3c429ad8eddb262b-0005",
+          "fastapi-3c429ad8eddb262b-0001",
+          "fastapi-f85d4bf6437d3448-0001",
+          "fastapi-3c429ad8eddb262b-0004"
+        ],
+        "context_bytes": 3549,
+        "cited_ids": [
+          "fastapi-3c429ad8eddb262b-0000"
+        ],
+        "outside_context": [],
+        "generation_ms": 4126.652299979469,
+        "estimated_cny": 0.01709
+      },
+      "matched": [
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "核心断言\"自 0.115.0 起支持\"与所引 fastapi-3c429ad8eddb262b-0000 中 'This is supported since FastAPI version 0.115.0' 完全一致，覆盖答案要点。补充说明中的模型复用、统一校验与元数据、以 Header 标注参数、逐字段从请求头提取数据等表述均出自同一引用块原文，无跨块误引或臆造内容；未发现不支持的引用 ID。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1286,
+        "output_tokens": 254,
+        "estimated_cny": 0.02048
+      }
+    },
+    {
+      "id": "eng051",
+      "budget": null,
+      "answer": "## 1. 路径操作函数中直接获取 `Request`\n\n把该参数的**类型声明为 `Request`** 即可：FastAPI 看到这个类型注解后，就会把当前的 `Request` 对象传入这个参数 [fastapi-c45dbc8131468f06-0002]。\n\n要点：\n\n- 可以与路径参数**并列声明**。路径参数照常会被提取、校验、转换为你指定的类型，并在 OpenAPI 中生成注解；其他常规参数（例如用 Pydantic 模型声明的请求体）也照常校验、转换和文档化 [fastapi-c45dbc8131468f06-0002]。\n- 典型用途是需要直接访问请求本身的场景，例如在路径操作函数中获取客户端的 IP 地址/主机名 [fastapi-c45dbc8131468f06-0001]。\n- 注意代价：如果你直接从 `Request` 对象里取数据（比如自行读取 body），这部分数据**不会**被 FastAPI 校验、转换或写入 OpenAPI 文档 [fastapi-c45dbc8131468f06-0001]。\n- `Request` 对象的更多细节可参考 Starlette 官方文档 [fastapi-c45dbc8131468f06-0002]。\n\n## 2. 把 `app/routers/users.py` 中的 `APIRouter` 并入主应用\n\n调用主应用的 **`app.include_router()`**，传入该文件里的 router 对象，即 `app.include_router(users.router)`——`users.router` 就是 `app/routers/users.py` 中定义的那个 `APIRouter` [fastapi-e4931039f2183e7f-0022]。它会把该 router 的所有路由纳入主应用 [fastapi-e4931039f2183e7f-0022]。\n\n补充两点（术语上的纠正）：\n\n- 严格来说 `APIRouter` 并不是被“挂载（mounted）”的，它们并不与应用其余部分隔离；这样设计是为了让其路径操作能进入 OpenAPI schema 和自动文档界面。FastAPI 会保留原始 router 与路径操作，并在处理请求、生成 OpenAPI 时合并 router 的前缀、依赖、tags、responses 等元数据 [fastapi-e4931039f2183e7f-0026]。\n- 包含 router 后，原始 `APIRouter` 及其 `APIRoute` 仍然保持有效，因此自定义的 `APIRouter`/`APIRoute` 子类在包含之后依然能发挥作用；这一机制是轻量设计，不会给每个请求增加额外开销 [fastapi-e4931039f2183e7f-0022]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1523,
+        "output_tokens": 807,
+        "context_ids": [
+          "fastapi-c45dbc8131468f06-0002",
+          "fastapi-fe82e1c5f13b8c32-0001",
+          "fastapi-c45dbc8131468f06-0001",
+          "fastapi-e4931039f2183e7f-0022",
+          "fastapi-e4931039f2183e7f-0026"
+        ],
+        "context_bytes": 4999,
+        "generation_ms": 9602.612799993949,
+        "cited_ids": [
+          "fastapi-c45dbc8131468f06-0002",
+          "fastapi-c45dbc8131468f06-0001",
+          "fastapi-e4931039f2183e7f-0022",
+          "fastapi-e4931039f2183e7f-0026"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.03944
+      },
+      "matched": [
+        false,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 4,
+        "reason": "两个核心要点均命中：参数类型声明为 Request（0002 明确支持），以及 app.include_router() 挂载 users.router（0022 明确支持）。逐条核对：路径参数并列声明及校验/转换/OpenAPI 注解、Starlette 文档链接均由 0002 支持；获取客户端 IP 的用例与直接读取 Request 数据不被校验的告警由 0001 支持；'并非 mounted、不隔离、合并 prefix/dependencies/tags/responses' 由 0026 支持；'原始 APIRouter/APIRoute 保持有效、子类仍生效、轻量无额外开销' 由 0022 支持。唯一瑕疵：第一条要点中'例如用 Pydantic 模型声明的请求体'这一具体例子出自 0001，却标注为 0002（0002 仅泛称 any other parameter as normally），属轻微引用错配，故 citation_accuracy 扣 1 分。未发现无据断言或臆造内容。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 2240,
+        "output_tokens": 628,
+        "estimated_cny": 0.04124
+      }
+    },
+    {
+      "id": "eng051",
+      "budget": 3000,
+      "answer": "## 1. 直接获取 `Request` 对象的参数声明方式\n\n在路径操作函数中，把某个参数的**类型声明为 `Request`**，FastAPI 就会知道要把当前的 `Request` 对象传入该参数 [fastapi-c45dbc8131468f06-0002]。\n\n要点：\n\n- **可以与路径参数并存**：在 request 参数旁边照常声明路径参数，该路径参数仍会被提取、校验、转换为你指定的类型，并在 OpenAPI 中生成注解；其他参数也可以照常声明，同时额外拿到 `Request` [fastapi-c45dbc8131468f06-0002]。\n- **典型用途**：例如想在路径操作函数里获取客户端的 IP 地址/主机名，就需要直接访问请求对象 [fastapi-c45dbc8131468f06-0001]。\n- **注意代价**：直接从 `Request` 对象取数据（比如读取 body）时，这部分数据不会被 FastAPI 校验、转换或写入 OpenAPI 文档；但其他正常声明的参数（如用 Pydantic 模型声明的 body）仍会被校验、转换和注解 [fastapi-c45dbc8131468f06-0001]。\n- `Request` 对象的更多细节可参考 Starlette 官方文档 [fastapi-c45dbc8131468f06-0002]。\n\n## 2. 把 `app/routers/users.py` 中的 `APIRouter` 并入主应用\n\n调用 **`app.include_router()`**，即可把每个 `APIRouter` 添加到主 `FastAPI` 应用中，它会把该 router 的所有路由都纳入主应用 [fastapi-e4931039f2183e7f-0022]。\n\n其中 `users.router` 就是文件 `app/routers/users.py` 里的那个 `APIRouter`（同理 `items.router` 对应 `app/routers/items.py`）[fastapi-e4931039f2183e7f-0022]。\n\n补充技术细节：router 被包含进主应用后，FastAPI 仍保留原始的 `APIRouter` 及其 `APIRoute` 处于活跃状态，因此自定义的 `APIRouter` / `APIRoute` 子类在被包含之后依然可以参与工作 [fastapi-e4931039f2183e7f-0022]。\n\n> 说明：给定证据中未包含具体的导入语句与完整示例代码（原文以代码引用占位符形式给出），因此这里不对导入写法等细节作进一步断言。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 925,
+        "output_tokens": 817,
+        "context_ids": [
+          "fastapi-c45dbc8131468f06-0002",
+          "fastapi-fe82e1c5f13b8c32-0001",
+          "fastapi-c45dbc8131468f06-0001",
+          "fastapi-e4931039f2183e7f-0022"
+        ],
+        "context_bytes": 2998,
+        "generation_ms": 9228.878299996722,
+        "cited_ids": [
+          "fastapi-c45dbc8131468f06-0002",
+          "fastapi-c45dbc8131468f06-0001",
+          "fastapi-e4931039f2183e7f-0022"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.03376
+      },
+      "matched": [
+        false,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "两个答案要点（参数类型声明为 Request、使用 app.include_router()）均被覆盖且直接相关。逐条核对：类型声明为 Request、与路径参数并存及校验/OpenAPI 注解、Starlette 文档链接均由 fastapi-c45dbc8131468f06-0002 原文支持；获取客户端 IP 的用例与直接读取 Request 数据不被校验/转换/文档化（其他正常声明参数仍被处理）由 -0001 支持；app.include_router() 纳入全部路由、users.router 位于 app/routers/users.py、包含后保留原始 APIRouter/APIRoute 活跃均由 fastapi-e4931039f2183e7f-0022 支持。未发现引用块与断言不匹配或臆造内容，且答案明确声明不对未给出的导入/示例代码作断言；无关块 fe82e1c5f13b8c32-0001 未被误引。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1605,
+        "output_tokens": 478,
+        "estimated_cny": 0.03039
+      }
+    },
+    {
+      "id": "eng051",
+      "budget": 4096,
+      "answer": "## 一、在路径操作函数中直接获取 `Request`\n\n把该参数的**类型声明为 `Request`** 即可——只要某个路径操作函数的参数被标注为 `Request` 类型，FastAPI 就知道要把当前的 `Request` 对象传入这个参数 [fastapi-c45dbc8131468f06-0002]。\n\n几点补充说明：\n\n- **可以与路径参数并存**：在声明 request 参数的同时声明路径参数，路径参数依然会被正常提取、校验、转换为指定类型，并在 OpenAPI 中标注；其他常规参数（如用 Pydantic 模型声明的请求体）也照常处理 [fastapi-c45dbc8131468f06-0002]。\n- **直接从 `Request` 取到的数据不会被自动处理**：例如直接读取 body，这部分数据不会经过 FastAPI 的校验、转换或 OpenAPI 文档化；但这不影响其他正常声明的参数 [fastapi-c45dbc8131468f06-0001]。\n- **典型使用场景**：需要在路径操作函数内部拿到客户端 IP 地址/主机名等，就必须直接访问请求对象 [fastapi-c45dbc8131468f06-0001]。`Request` 对象的更多细节可参考 Starlette 官方文档 [fastapi-c45dbc8131468f06-0002]。\n\n## 二、把 `app/routers/users.py` 中的 `APIRouter` 并入主应用\n\n调用主应用的 **`app.include_router()`** 方法，传入该文件里的 router 对象（即 `users.router`，它就是 `app/routers/users.py` 中的 `APIRouter`）：\n\n```python\napp.include_router(users.router)\n```\n\n`app.include_router()` 会把该 router 的所有路由都纳入主 `FastAPI` 应用 [fastapi-e4931039f2183e7f-0022]。\n\n需要注意术语上的一个细节：`APIRouter` 严格来说并不是被“挂载（mounted）”的，它们与应用其余部分并不隔离——这样其路径操作才能进入 OpenAPI schema 和自动文档界面；FastAPI 会保留原始 router 及其路径操作，并在处理请求、生成 OpenAPI 时合并 prefix、依赖、tags、responses 等元数据 [fastapi-e4931039f2183e7f-0026]。此外，包含 router 的设计是轻量级的，不会给每个请求增加额外开销 [fastapi-e4931039f2183e7f-0022]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1157,
+        "output_tokens": 814,
+        "context_ids": [
+          "fastapi-c45dbc8131468f06-0002",
+          "fastapi-fe82e1c5f13b8c32-0001",
+          "fastapi-c45dbc8131468f06-0001",
+          "fastapi-e4931039f2183e7f-0022",
+          "fastapi-e4931039f2183e7f-0026"
+        ],
+        "context_bytes": 3978,
+        "cited_ids": [
+          "fastapi-c45dbc8131468f06-0002",
+          "fastapi-c45dbc8131468f06-0001",
+          "fastapi-e4931039f2183e7f-0022",
+          "fastapi-e4931039f2183e7f-0026"
+        ],
+        "outside_context": [],
+        "generation_ms": 9950.569400010863,
+        "estimated_cny": 0.03599
+      },
+      "matched": [
+        false,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 4,
+        "reason": "两个核心要点均命中且引用正确：参数类型声明为 `Request` 由 c45dbc8131468f06-0002 明确支持（含路径参数并存、正常提取/校验/转换/OpenAPI 标注、Starlette 文档链接）；直接读取 Request 数据不被校验/转换/文档化及客户端 IP 场景由 -0001 支持；`app.include_router()` 与 `users.router` 对应 app/routers/users.py 的 APIRouter、纳入全部路由、轻量无额外开销由 e4931039f2183e7f-0022 支持；'并非 mounted、不隔离、合并 prefix/依赖/tags/responses' 由 -0026 支持。唯一瑕疵：'其他常规参数（如用 Pydantic 模型声明的请求体）也照常处理' 标注为 -0002，但该块只泛称 'any other parameter as normally'，Pydantic 请求体的具体表述实际出自 -0001，属轻微引用错配，故 citation_accuracy 扣 1 分。未发现无据断言，fe82e1c5f13b8c32-0001（无关依赖类块）未被误引。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1833,
+        "output_tokens": 737,
+        "estimated_cny": 0.04044
+      }
+    },
+    {
+      "id": "eng083",
+      "budget": null,
+      "answer": "## 结论\n\n**1. 标签（tags）的描述性元信息 → 通过 `openapi_tags` 参数传入**\n\n为标签创建元信息后，把它传给 `openapi_tags` 参数即可 [fastapi-86bbec388e420543-0007]。该参数接收一个列表，列表中每个标签对应一个字典 [fastapi-86bbec388e420543-0006]。\n\n每个字典可包含的字段：\n\n| 字段 | 说明 |\n|---|---|\n| `name`（**必填**） | `str`，需与你在*路径操作*和 `APIRouter` 的 `tags` 参数中使用的标签名一致 [fastapi-86bbec388e420543-0006] |\n| `description` | `str`，标签的简短描述，可使用 Markdown，会显示在文档 UI 中 [fastapi-86bbec388e420543-0006] |\n| `externalDocs` | `dict`，描述外部文档，含 `description`（简短描述）与 `url`（**必填**，外部文档 URL）[fastapi-86bbec388e420543-0006] |\n\n补充说明：\n- 描述中可以使用 Markdown，例如 \"login\" 会显示为粗体、\"fancy\" 会显示为斜体 [fastapi-86bbec388e420543-0007]。\n- 不必为你使用的**所有**标签都添加元信息 [fastapi-86bbec388e420543-0007]。\n- 具体把路径操作归入某个标签，仍是用路径操作（及 `APIRouter`）上的 `tags` 参数 [fastapi-86bbec388e420543-0007]。\n\n**2. 流式逐行返回 JSON Lines → 内容类型为 `application/jsonl`**\n\nJSON Lines 是「每行一个 JSON 对象」的格式，这类响应的 content type 应为 `application/jsonl`（而不是 `application/json`）[fastapi-b51302c5f5b9f5a1-0001]。\n\n相关技术细节与提示：\n- 由于每个 JSON 对象以换行分隔，其内容中不能包含字面换行符，但可以包含转义换行 `\\n`（这是 JSON 标准的一部分）；通常框架会自动处理，无需手动操心 [fastapi-b51302c5f5b9f5a1-0003]。\n- 典型用例：流式输出来自 **AI LLM** 服务的数据、**日志**或**遥测**数据等可结构化为 JSON 条目的数据 [fastapi-b51302c5f5b9f5a1-0003]。\n- 若要流式传输二进制数据（如视频、音频），应参考 Stream Data 高级指南，而非 JSON Lines [fastapi-b51302c5f5b9f5a1-0003]。\n- 相比直接返回 `StreamingResponse`，官方更推荐采用 Stream Data 的写法（更方便，且在幕后处理取消逻辑）；若是流式 JSON Lines，则遵循 Stream JSON Lines 教程 [fastapi-9cba0eef06c231b7-0011]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1514,
+        "output_tokens": 900,
+        "context_ids": [
+          "fastapi-9cba0eef06c231b7-0011",
+          "fastapi-86bbec388e420543-0006",
+          "fastapi-86bbec388e420543-0007",
+          "fastapi-b51302c5f5b9f5a1-0003",
+          "fastapi-b51302c5f5b9f5a1-0001"
+        ],
+        "context_bytes": 4795,
+        "generation_ms": 9352.351699984865,
+        "cited_ids": [
+          "fastapi-86bbec388e420543-0007",
+          "fastapi-86bbec388e420543-0006",
+          "fastapi-b51302c5f5b9f5a1-0001",
+          "fastapi-b51302c5f5b9f5a1-0003",
+          "fastapi-9cba0eef06c231b7-0011"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.04214
+      },
+      "matched": [
+        true,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "两个答案要点均命中：openapi_tags（0006/0007）与 application/jsonl（b51302c5f5b9f5a1-0001）。逐条核对：'传给 openapi_tags'、Markdown 示例、'不必为所有标签加元信息'、路径操作用 tags 参数均由 0007 原文支持；'列表+每标签一个字典'及 name/description/externalDocs（含 url 必填）由 0006 支持；'每行一个 JSON 对象、content type 为 application/jsonl 而非 application/json'由 0001 支持；字面换行/转义 \\n、AI LLM/日志/遥测用例、二进制数据转 Stream Data 均由 0003 支持；推荐 Stream Data 写法并处理取消、JSON Lines 遵循对应教程由 9cba0eef06c231b7-0011 支持。未发现引用块与断言不匹配或无据推断，仅篇幅略显冗余，不影响准确性。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 2387,
+        "output_tokens": 608,
+        "estimated_cny": 0.04211
+      }
+    },
+    {
+      "id": "eng083",
+      "budget": 3000,
+      "answer": "## 结论\n\n**1）标签元信息的传入参数：`openapi_tags`**\n\n为接口文档中的路由标签补充描述性元信息时，需要先构造一个列表，列表中每个标签对应一个字典，然后把它传给 `openapi_tags` 参数 [fastapi-86bbec388e420543-0006]。\n\n每个标签字典可包含的字段：\n- `name`（**必填**）：字符串，需与你在*路径操作*和 `APIRouter` 的 `tags` 参数中使用的标签名一致 [fastapi-86bbec388e420543-0006]。\n- `description`：标签的简短描述，支持 Markdown，会显示在文档 UI 中 [fastapi-86bbec388e420543-0006]。\n- `externalDocs`：描述外部文档的字典，含 `description`（简短说明）和 `url`（**必填**，外部文档链接）[fastapi-86bbec388e420543-0006]。\n\n补充说明：不必为所有使用到的标签都添加元信息；描述中可使用 Markdown（如加粗、斜体）；标签本身则通过路径操作/`APIRouter` 的 `tags` 参数来分配，配置后文档中会展示这些额外元信息 [fastapi-86bbec388e420543-0007]。\n\n**2）流式返回 JSON Lines 时的响应内容类型：证据不足**\n\n给定证据中只提到：流式传输 JSON Lines 应参考 “Stream JSON Lines” 教程，且相比直接返回 `StreamingResponse`，更推荐采用 Stream Data 中的写法（它会替你处理取消等情况）[fastapi-9cba0eef06c231b7-0011]；以及 JSON Lines 的技术细节——每个 JSON 对象以换行分隔，因此内容中不能含字面换行符，但可以包含转义的 `\\n`，这通常会自动处理 [fastapi-b51302c5f5b9f5a1-0003]。\n\n但这些片段**均未给出该场景下应使用的具体 media type / Content-Type 取值**，因此知识库中没有足够证据来回答这一部分，我不做推测。建议补充 “Stream JSON Lines” 教程正文（`docs/en/docs/tutorial/stream-json-lines.md`）中关于响应类型的段落作为证据。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 931,
+        "output_tokens": 729,
+        "context_ids": [
+          "fastapi-9cba0eef06c231b7-0011",
+          "fastapi-86bbec388e420543-0006",
+          "fastapi-86bbec388e420543-0007",
+          "fastapi-b51302c5f5b9f5a1-0003"
+        ],
+        "context_bytes": 2997,
+        "generation_ms": 8288.636000012048,
+        "cited_ids": [
+          "fastapi-86bbec388e420543-0006",
+          "fastapi-86bbec388e420543-0007",
+          "fastapi-9cba0eef06c231b7-0011",
+          "fastapi-b51302c5f5b9f5a1-0003"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.03118
+      },
+      "matched": [
+        true,
+        false
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 2,
+        "citation_accuracy": 5,
+        "reason": "答案直接回应了两个提问点，第一部分 openapi_tags 及 name/description/externalDocs 字段说明与 fastapi-86bbec388e420543-0006 原文逐条吻合；关于无需为所有标签加元信息、Markdown 加粗斜体、tags 参数分配及文档展示的补充说明确由 -0007 支持；StreamingResponse/Stream Data 取消处理与 JSON Lines 教程指引由 fastapi-9cba0eef06c231b7-0011 支持；换行分隔、不能含字面换行、可用转义 \\n 且自动处理由 fastapi-b51302c5f5b9f5a1-0003 支持。未发现引用块不支持的断言，无错配 ID。扣分主要在完整性：第二个答案要点 application/jsonl 未给出，答案以证据不足声明拒答（给定证据确实未出现该 media type，故不判为不忠实，但覆盖度仅一半）。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1559,
+        "output_tokens": 546,
+        "estimated_cny": 0.03197
+      }
+    },
+    {
+      "id": "eng083",
+      "budget": 4096,
+      "answer": "## 一、为路由标签补充描述性元信息：`openapi_tags` 参数\n\n把标签的元信息组织成一个列表（每个标签对应一个字典），然后传给 `openapi_tags` 参数 [fastapi-86bbec388e420543-0006]。\n\n每个字典可包含的字段：\n\n- `name`（**必填**）：字符串，需与你在 *path operation* 和 `APIRouter` 的 `tags` 参数中使用的标签名一致 [fastapi-86bbec388e420543-0006]。\n- `description`：该标签的简短描述，支持 Markdown，会显示在文档 UI 中 [fastapi-86bbec388e420543-0006]。\n- `externalDocs`：描述外部文档的字典，含 `description`（简短说明）和 `url`（**必填**，外部文档链接）[fastapi-86bbec388e420543-0006]。\n\n补充说明：\n\n- 描述里可以使用 Markdown，例如加粗、斜体等会正常渲染 [fastapi-86bbec388e420543-0007]。\n- 不必为你使用的**所有**标签都添加元信息 [fastapi-86bbec388e420543-0007]。\n- 元信息定义好后，仍通过 *path operation*（及 `APIRouter`）的 `tags` 参数把路由归入相应标签，文档中即会展示这些附加元信息 [fastapi-86bbec388e420543-0007]。\n\n## 二、流式逐行返回 JSON Lines：内容类型 `application/jsonl`\n\nJSON Lines 是「每行一个 JSON 对象」的格式，此类响应的 content type 应为 `application/jsonl`（而不是 `application/json`）[fastapi-b51302c5f5b9f5a1-0001]。\n\n相关技术细节与适用场景：\n\n- 由于每个 JSON 对象以换行分隔，对象内容中不能包含字面换行符，但可以包含转义的换行（`\\n`，属于 JSON 标准的一部分）；通常这会被自动处理，无需手动操心 [fastapi-b51302c5f5b9f5a1-0003]。\n- 典型用途：流式输出 AI LLM 服务的数据、日志、遥测，或其他可结构化为 JSON 条目的数据；这类流甚至可以是无限流，边生产边发送、客户端边接收边处理 [fastapi-b51302c5f5b9f5a1-0003] [fastapi-b51302c5f5b9f5a1-0001]。\n- 若要流式传输二进制数据（如视频、音频），应参考 Stream Data 高级指南；直接返回 `StreamingResponse` 不如遵循 Stream Data 的写法方便，后者还会在幕后处理取消（cancellation）；流式 JSON Lines 则有专门的 Stream JSON Lines 教程 [fastapi-9cba0eef06c231b7-0011] [fastapi-b51302c5f5b9f5a1-0003]。\n\n> 说明：给定证据只写明「传给 `openapi_tags` 参数」，未展示其所属对象（如 `FastAPI()` 实例化处）的完整代码，这部分知识库中没有足够证据，故不作补充。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1176,
+        "output_tokens": 983,
+        "context_ids": [
+          "fastapi-9cba0eef06c231b7-0011",
+          "fastapi-86bbec388e420543-0006",
+          "fastapi-86bbec388e420543-0007",
+          "fastapi-b51302c5f5b9f5a1-0003",
+          "fastapi-b51302c5f5b9f5a1-0001"
+        ],
+        "context_bytes": 3844,
+        "cited_ids": [
+          "fastapi-86bbec388e420543-0006",
+          "fastapi-86bbec388e420543-0007",
+          "fastapi-b51302c5f5b9f5a1-0001",
+          "fastapi-b51302c5f5b9f5a1-0003",
+          "fastapi-9cba0eef06c231b7-0011"
+        ],
+        "outside_context": [],
+        "generation_ms": 11658.437200007029,
+        "estimated_cny": 0.04125
+      },
+      "matched": [
+        true,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "两个核心要点均命中：openapi_tags 参数（0006 明确写明列表字典结构及 name/description/externalDocs 字段与必填项）与 application/jsonl 内容类型（0001 明确对比 application/json）。Markdown 渲染、无需为所有标签添加元信息、tags 参数归类与文档展示均由 0007 支持；换行转义技术细节与 AI LLM/日志/遥测用例由 0003 支持，无限流与边产边消由 0001 的时序图及正文支持；二进制流指向 Stream Data、StreamingResponse 取消处理与 Stream JSON Lines 教程由 0011 支持，双引用组合无越界。未发现引用块不支持的断言，且对证据未覆盖的 FastAPI() 实例化位置作了诚实声明，未臆造。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 2072,
+        "output_tokens": 604,
+        "estimated_cny": 0.03884
+      }
+    },
+    {
+      "id": "eng093",
+      "budget": null,
+      "answer": "## 1. 在 `pyproject.toml` 中显式指定应用入口\n\n在 `pyproject.toml` 中使用 `[tool.fastapi]` 表下的 `entrypoint` 配置项：\n\n```toml\n[tool.fastapi]\nentrypoint = \"main:app\"\n```\n\n这会告诉 `fastapi` 命令按如下方式导入应用：[chunk_id: fastapi-dad5c56e144ea799-0006] [chunk_id: fastapi-9648b44b90cf5c40-0010]\n\n```python\nfrom main import app\n```\n\n若应用对象位于 `app/main.py`（例如大型项目的目录结构），则写成：[chunk_id: fastapi-e4931039f2183e7f-0027]\n\n```toml\n[tool.fastapi]\nentrypoint = \"app.main:app\"\n```\n\n等价于 `from app.main import app`。这样 `fastapi` 命令就知道去哪里找你的应用，而不必每次调用命令时都手动传入路径（如 `fastapi dev app/main.py`）。[chunk_id: fastapi-e4931039f2183e7f-0027]\n\n补充：FastAPI CLI 默认会自动探测应用，假定它是 `main.py`（或少数其他变体）中名为 `app` 的对象；显式配置 `entrypoint` 即可覆盖这种自动探测。[chunk_id: fastapi-dad5c56e144ea799-0006]\n\n## 2. 自定义响应状态码的参数\n\n应向路径操作装饰器（`@app.get()`、`@app.post()`、`@app.put()`、`@app.delete()` 等）传入 **`status_code`** 参数。[chunk_id: fastapi-b52626fc409fea44-0000]\n\n要点：\n\n- `status_code` 是**装饰器方法**（`get`、`post` 等）的参数，而不是路径操作函数的参数。[chunk_id: fastapi-b52626fc409fea44-0000] [chunk_id: fastapi-17a181a357600706-0000]\n- 它接收一个表示 HTTP 状态码的数字（如 `404`）；也可以接收 `IntEnum`，例如 Python 的 `http.HTTPStatus`，或使用 `status` 中的快捷常量。[chunk_id: fastapi-b52626fc409fea44-0000] [chunk_id: fastapi-17a181a357600706-0000]\n- 该状态码会用于实际响应，并被写入 OpenAPI schema。[chunk_id: fastapi-17a181a357600706-0000]",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1579,
+        "output_tokens": 685,
+        "context_ids": [
+          "fastapi-b52626fc409fea44-0000",
+          "fastapi-9648b44b90cf5c40-0010",
+          "fastapi-dad5c56e144ea799-0006",
+          "fastapi-e4931039f2183e7f-0027",
+          "fastapi-17a181a357600706-0000"
+        ],
+        "context_bytes": 4978,
+        "generation_ms": 6984.810499998275,
+        "cited_ids": [
+          "fastapi-dad5c56e144ea799-0006",
+          "fastapi-9648b44b90cf5c40-0010",
+          "fastapi-e4931039f2183e7f-0027",
+          "fastapi-b52626fc409fea44-0000",
+          "fastapi-17a181a357600706-0000"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.03634
+      },
+      "matched": [
+        true,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "答案直接覆盖两个要点：[tool.fastapi] 下 entrypoint=\"main:app\"（dad5c56e-0006、9648b44b-0010 原文均含该 TOML 片段及 from main import app 说明），以及装饰器参数 status_code（b52626fc-0000 明确列出 @app.get/post/put/delete 并强调是装饰器而非路径操作函数的参数）。app.main:app 变体、等价导入、无需每次手动传路径（fastapi dev app/main.py）均由 e4931039-0027 支持；CLI 自动探测 main.py 中 app 对象及可显式配置由 dad5c56e-0006 支持；状态码写入响应与 OpenAPI schema 由 17a181a3-0000 支持。未发现不支持的引用 ID。唯一细微之处：关于 '404' 与 status 快捷常量的表述仅由 17a181a3-0000 支持，而 IntEnum/http.HTTPStatus 仅由 b52626fc-0000 支持，但该句同时引用了这两块，合并后仍被完整覆盖，故不扣分。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 2327,
+        "output_tokens": 849,
+        "estimated_cny": 0.04874
+      }
+    },
+    {
+      "id": "eng093",
+      "budget": 3000,
+      "answer": "## 一、在 `pyproject.toml` 中显式指定应用入口\n\n在 `pyproject.toml` 中使用 `[tool.fastapi]` 表下的 `entrypoint` 配置项来声明应用所在位置 [chunk_id: fastapi-dad5c56e144ea799-0006]：\n\n```toml\n[tool.fastapi]\nentrypoint = \"main:app\"\n```\n\n该 `entrypoint` 会告诉 `fastapi` 命令按如下方式导入应用 [chunk_id: fastapi-9648b44b90cf5c40-0010]：\n\n```python\nfrom main import app\n```\n\n若应用对象位于 `app/main.py`，则写法相应改为 [chunk_id: fastapi-e4931039f2183e7f-0027]：\n\n```toml\n[tool.fastapi]\nentrypoint = \"app.main:app\"\n```\n\n等价于 `from app.main import app` [chunk_id: fastapi-e4931039f2183e7f-0027]。\n\n补充背景：`fastapi` CLI 默认会自动探测应用，假定它是 `main.py`（或少数其他变体）中名为 `app` 的对象；显式配置 `entrypoint` 即可覆盖这种自动探测 [chunk_id: fastapi-dad5c56e144ea799-0006]。\n\n## 二、自定义路径操作的响应状态码\n\n向路径操作**装饰器**（`@app.get()`、`@app.post()`、`@app.put()`、`@app.delete()` 等）传入 `status_code` 参数 [chunk_id: fastapi-b52626fc409fea44-0000]。\n\n要点：\n- `status_code` 是装饰器方法（`get`、`post` 等）的参数，**不是**路径操作函数的参数（后者用于声明查询参数、请求体等）[chunk_id: fastapi-b52626fc409fea44-0000]。\n- 它接收一个表示 HTTP 状态码的数字，也可以接收 `IntEnum`，例如 Python 标准库的 `http.HTTPStatus` [chunk_id: fastapi-b52626fc409fea44-0000]。\n\n（关于该参数生效后返回行为的具体细节，所给证据在“It will:”处截断，知识库中没有足够证据进一步说明。）",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 980,
+        "output_tokens": 581,
+        "context_ids": [
+          "fastapi-b52626fc409fea44-0000",
+          "fastapi-9648b44b90cf5c40-0010",
+          "fastapi-dad5c56e144ea799-0006",
+          "fastapi-e4931039f2183e7f-0027"
+        ],
+        "context_bytes": 2998,
+        "generation_ms": 6108.428100007586,
+        "cited_ids": [
+          "fastapi-dad5c56e144ea799-0006",
+          "fastapi-9648b44b90cf5c40-0010",
+          "fastapi-e4931039f2183e7f-0027",
+          "fastapi-b52626fc409fea44-0000"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.02723
+      },
+      "matched": [
+        true,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "答案覆盖两个要点：[tool.fastapi] 下 entrypoint=\"main:app\"（dad5c56e-0006、9648b44b-0010 原文均含该 toml 片段与 from main import app 说明），以及装饰器参数 status_code（b52626fc-0000 明确说明其为 get/post 等装饰器方法参数、接收数字或 IntEnum 如 http.HTTPStatus）。app/main.py 对应 entrypoint=\"app.main:app\" 及等价导入由 e4931039-0027 直接支持；CLI 自动探测 main.py 中 app 对象的背景由 dad5c56e-0006 支持。逐条核对未发现引用块与断言错配。仅“后者用于声明查询参数、请求体等”对原文“like all the parameters and body”作了轻微具体化，属可接受推断；答案还诚实说明证据在“It will:”处截断，未编造后续行为。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1624,
+        "output_tokens": 641,
+        "estimated_cny": 0.03547
+      }
+    },
+    {
+      "id": "eng093",
+      "budget": 4096,
+      "answer": "## 一、在 `pyproject.toml` 中显式指定应用入口\n\n在 `pyproject.toml` 中使用 `[tool.fastapi]` 表下的 `entrypoint` 配置项来声明应用所在位置 [chunk_id: fastapi-dad5c56e144ea799-0006]：\n\n```toml\n[tool.fastapi]\nentrypoint = \"main:app\"\n```\n\n该 `entrypoint` 会告诉 `fastapi` 命令按如下方式导入应用 [chunk_id: fastapi-9648b44b90cf5c40-0010]：\n\n```python\nfrom main import app\n```\n\n如果应用对象位于 `app/main.py`，则写成 [chunk_id: fastapi-e4931039f2183e7f-0027]：\n\n```toml\n[tool.fastapi]\nentrypoint = \"app.main:app\"\n```\n\n等价于 `from app.main import app`，这样 `fastapi` 命令就知道去哪里找到你的应用 [chunk_id: fastapi-e4931039f2183e7f-0027]。\n\n补充说明：\n- 默认情况下，`fastapi` CLI 会尝试自动探测应用，假定它是 `main.py`（或少数几种变体）中名为 `app` 的对象；但你可以显式配置要使用的应用 [chunk_id: fastapi-dad5c56e144ea799-0006]。\n- 也可以每次在命令行传入路径，例如 `uv run fastapi dev app/main.py`，但这样每次调用 `fastapi` 命令都得记住传正确的路径 [chunk_id: fastapi-e4931039f2183e7f-0027]。\n\n## 二、自定义响应状态码的参数\n\n应向路径操作装饰器传入 **`status_code`** 参数 [chunk_id: fastapi-b52626fc409fea44-0000]。\n\n- 它可用于任意路径操作装饰器：`@app.get()`、`@app.post()`、`@app.put()`、`@app.delete()` 等 [chunk_id: fastapi-b52626fc409fea44-0000]。\n- 注意：`status_code` 是**装饰器方法**（`get`、`post` 等）的参数，而不是路径操作函数的参数 [chunk_id: fastapi-b52626fc409fea44-0000] [chunk_id: fastapi-17a181a357600706-0000]。\n- 取值可以是表示 HTTP 状态码的数字（如 `404`），也可以传入 `IntEnum`，例如 Python 的 `http.HTTPStatus`；此外还可使用 `status` 中的快捷常量 [chunk_id: fastapi-b52626fc409fea44-0000] [chunk_id: fastapi-17a181a357600706-0000]。\n- 该状态码会用于响应，并被添加到 OpenAPI schema 中 [chunk_id: fastapi-17a181a357600706-0000]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1250,
+        "output_tokens": 773,
+        "context_ids": [
+          "fastapi-b52626fc409fea44-0000",
+          "fastapi-9648b44b90cf5c40-0010",
+          "fastapi-dad5c56e144ea799-0006",
+          "fastapi-e4931039f2183e7f-0027",
+          "fastapi-17a181a357600706-0000"
+        ],
+        "context_bytes": 4073,
+        "cited_ids": [
+          "fastapi-dad5c56e144ea799-0006",
+          "fastapi-9648b44b90cf5c40-0010",
+          "fastapi-e4931039f2183e7f-0027",
+          "fastapi-b52626fc409fea44-0000",
+          "fastapi-17a181a357600706-0000"
+        ],
+        "outside_context": [],
+        "generation_ms": 8097.337699990021,
+        "estimated_cny": 0.03569
+      },
+      "matched": [
+        true,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "两个答案要点均覆盖：[tool.fastapi] 下 entrypoint = \"main:app\"（并补充 app.main:app 变体）与装饰器参数 status_code。逐条核对：dad5c56e144ea799-0006 支持 toml 配置块与 CLI 自动探测 main.py 中 app 的说明；9648b44b90cf5c40-0010 支持 entrypoint 等价于 from main import app；e4931039f2183e7f-0027 支持 app.main:app、等价导入及 uv run fastapi dev app/main.py 的替代做法；b52626fc409fea44-0000 支持 status_code 用于各路径操作装饰器、属于装饰器而非路径函数、可接收数字或 IntEnum(http.HTTPStatus)；17a181a357600706-0000 支持直接传 int（如 404）、status 快捷常量、参数传给装饰器以及状态码写入 OpenAPI schema。混合引用处（404/status 常量与 IntEnum）两个 ID 合并可完全覆盖断言，未发现引用块不支持的陈述，无臆造内容。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 2086,
+        "output_tokens": 841,
+        "estimated_cny": 0.04609
+      }
+    },
+    {
+      "id": "eng107",
+      "budget": null,
+      "answer": "## 结论\n\n在路径操作函数中声明一个 `Response` 类型的参数后，你可以在这个**临时（temporary）响应对象**上设置 headers、cookies 和 `status_code`；FastAPI 会从该临时响应中**提取 headers、cookies 和状态码（status code）**，并把它们放入最终响应中 [fastapi-a83714d887ac00da-0000] [fastapi-ae99fa6bc737c809-0000] [fastapi-dbf0ee86e2a6591a-0002]。\n\n## 具体说明\n\n- **提取 headers**：文档明确写道，FastAPI 会用这个临时响应来提取 headers（同时也包括 cookies 和状态码），并放入最终响应 [fastapi-a83714d887ac00da-0000]。\n- **提取 cookies**：在 Response Cookies 文档中同样说明，FastAPI 从临时响应提取 cookies（同时也包括 headers 和状态码）[fastapi-ae99fa6bc737c809-0000]。\n- **提取 status code**：在修改状态码的文档中说明，FastAPI 从临时响应提取状态码（同时也包括 cookies 和 headers）[fastapi-dbf0ee86e2a6591a-0002]。\n\n## 与返回值的关系\n\n最终响应的**内容主体**仍然来自你在函数中正常返回的对象（如 `dict`、数据库模型等）；如果声明了 `response_model`，它仍会被用于过滤和转换你返回的对象，最终响应包含的就是经过 `response_model` 过滤后的返回值，再叠加上述从临时响应提取的 headers / cookies / 状态码 [fastapi-a83714d887ac00da-0000] [fastapi-ae99fa6bc737c809-0000] [fastapi-dbf0ee86e2a6591a-0002]。\n\n## 补充\n\n`Response` 参数也可以在依赖项（dependencies）中声明并设置状态码，但要注意**最后设置的那个会生效（the last one to be set will win）**[fastapi-dbf0ee86e2a6591a-0002]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1354,
+        "output_tokens": 548,
+        "context_ids": [
+          "fastapi-a83714d887ac00da-0000",
+          "fastapi-ae99fa6bc737c809-0000",
+          "fastapi-dbf0ee86e2a6591a-0001",
+          "fastapi-dbf0ee86e2a6591a-0002",
+          "fastapi-9cba0eef06c231b7-0001"
+        ],
+        "context_bytes": 4485,
+        "generation_ms": 5988.8160999980755,
+        "cited_ids": [
+          "fastapi-a83714d887ac00da-0000",
+          "fastapi-ae99fa6bc737c809-0000",
+          "fastapi-dbf0ee86e2a6591a-0002"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.02998
+      },
+      "matched": [
+        true,
+        true,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "答案直接回应问题，完整覆盖 cookie、headers、status code 三个要点。逐条核对：结论与三项分述分别引用 a83714d887ac00da-0000（extract the headers, also cookies and status code）、ae99fa6bc737c809-0000（extract the cookies, also headers and status code）、dbf0ee86e2a6591a-0002（extract the status code, also cookies and headers），均与所引原文一致；关于返回值仍由 response_model 过滤并放入最终响应的说明在三个被引块中均有对应句子；依赖项中声明 Response 且『最后设置者生效』的补充由 dbf0ee86e2a6591a-0002 明确支持。未发现引用块不支持的断言，也无对未引用材料（如 custom-response 块）的错误归因。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1956,
+        "output_tokens": 457,
+        "estimated_cny": 0.03327
+      }
+    },
+    {
+      "id": "eng107",
+      "budget": 3000,
+      "answer": "## 结论\n\n在路径操作函数中声明 `Response` 类型参数后，你可以在这个**临时（temporary）响应对象**上设置 headers、cookies 和 `status_code`；FastAPI 会从这个临时响应中**提取 headers、cookies 和状态码（status code）**，并把它们放入最终响应中。[fastapi-a83714d887ac00da-0000][fastapi-ae99fa6bc737c809-0000][fastapi-dbf0ee86e2a6591a-0002]\n\n## 具体说明\n\n- **提取的三类内容**（三份文档从不同角度互相印证）：\n  - Response Headers 文档：提取 headers（也包括 cookies 和 status code）[fastapi-a83714d887ac00da-0000]\n  - Response Cookies 文档：提取 cookies（也包括 headers 和 status code）[fastapi-ae99fa6bc737c809-0000]\n  - 修改状态码文档：提取 status code（也包括 cookies 和 headers）[fastapi-dbf0ee86e2a6591a-0002]\n\n- **最终响应的内容来源**：最终响应包含你从路径操作函数中正常返回的对象（如 `dict`、数据库模型等）；如果声明了 `response_model`，它仍会被用于过滤和转换你返回的对象，然后与上述提取出的 headers/cookies/状态码组合成最终响应。[fastapi-a83714d887ac00da-0000][fastapi-ae99fa6bc737c809-0000][fastapi-dbf0ee86e2a6591a-0001]\n\n- **补充注意点**：`Response` 参数也可以在依赖项（dependencies）中声明并设置状态码，但要注意**最后设置的那个会生效（last one to be set will win）**。[fastapi-dbf0ee86e2a6591a-0002]",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 886,
+        "output_tokens": 498,
+        "context_ids": [
+          "fastapi-a83714d887ac00da-0000",
+          "fastapi-ae99fa6bc737c809-0000",
+          "fastapi-dbf0ee86e2a6591a-0001",
+          "fastapi-dbf0ee86e2a6591a-0002",
+          "fastapi-9cba0eef06c231b7-0001"
+        ],
+        "context_bytes": 2938,
+        "generation_ms": 5327.695299987681,
+        "cited_ids": [
+          "fastapi-a83714d887ac00da-0000",
+          "fastapi-ae99fa6bc737c809-0000",
+          "fastapi-dbf0ee86e2a6591a-0002",
+          "fastapi-dbf0ee86e2a6591a-0001"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.0238
+      },
+      "matched": [
+        true,
+        true,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 4,
+        "reason": "答案准确覆盖 headers、cookies、status code 三个要点，结论与分条引用（a83714d887ac00da-0000、ae99fa6bc737c809-0000、dbf0ee86e2a6591a-0002）均与对应原文一致；依赖项中设置状态码且『最后设置者生效』由 dbf0ee86e2a6591a-0002 支持。唯一瑕疵：『最终响应内容来源』一句中关于返回值与 response_model 过滤的部分可由 dbf0ee86e2a6591a-0001 支持，但该块并未包含『提取 headers/cookies/状态码并组合进最终响应』的表述（该内容在 -0002 中），此处对 -0001 的引用略有超出其原文范围，故引用准确性扣 1 分。其余无 unsupported 断言。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1438,
+        "output_tokens": 783,
+        "estimated_cny": 0.03787
+      }
+    },
+    {
+      "id": "eng107",
+      "budget": 4096,
+      "answer": "## 结论\n\n在路径操作函数中声明 `Response` 类型的参数后，你可以在这个**临时（temporary）响应对象**上设置 headers、cookies 和 status code；FastAPI 会从这个临时响应中**提取 headers、cookies 和状态码（status code）**，并把它们放入最终响应中。[fastapi-a83714d887ac00da-0000][fastapi-ae99fa6bc737c809-0000][fastapi-dbf0ee86e2a6591a-0002]\n\n三份文档从不同角度描述了同一机制：\n\n| 场景 | 从临时响应中提取的内容 | 证据 |\n|---|---|---|\n| 设置响应头 | headers（也包括 cookies 和 status code） | [fastapi-a83714d887ac00da-0000] |\n| 设置 Cookie | cookies（也包括 headers 和 status code） | [fastapi-ae99fa6bc737c809-0000] |\n| 修改状态码 | status code（也包括 cookies 和 headers） | [fastapi-dbf0ee86e2a6591a-0002] |\n\n## 补充要点\n\n- **响应体仍来自你的返回值**：最终响应包含你正常返回的对象（如 `dict`、数据库模型等），而不是临时响应对象本身。[fastapi-a83714d887ac00da-0000][fastapi-ae99fa6bc737c809-0000]\n- **`response_model` 依然生效**：如果声明了 `response_model`，它仍会用于过滤和转换你返回的对象，最终响应中的内容即为经过 `response_model` 过滤后的值。[fastapi-a83714d887ac00da-0000][fastapi-dbf0ee86e2a6591a-0002]\n- **也可在依赖项中声明 `Response` 参数**并设置状态码，但要注意**最后被设置的那个会生效（last one to be set will win）**。[fastapi-dbf0ee86e2a6591a-0002]",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 998,
+        "output_tokens": 595,
+        "context_ids": [
+          "fastapi-a83714d887ac00da-0000",
+          "fastapi-ae99fa6bc737c809-0000",
+          "fastapi-dbf0ee86e2a6591a-0001",
+          "fastapi-dbf0ee86e2a6591a-0002",
+          "fastapi-9cba0eef06c231b7-0001"
+        ],
+        "context_bytes": 3428,
+        "cited_ids": [
+          "fastapi-a83714d887ac00da-0000",
+          "fastapi-ae99fa6bc737c809-0000",
+          "fastapi-dbf0ee86e2a6591a-0002"
+        ],
+        "outside_context": [],
+        "generation_ms": 6555.119500000728,
+        "estimated_cny": 0.02783
+      },
+      "matched": [
+        true,
+        true,
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 4,
+        "reason": "答案直接命中问题核心：临时响应中的 headers、cookies、status code 会被提取并放入最终响应，三个要点齐全，且主结论与表格三行分别由 a83714d887ac00da-0000、ae99fa6bc737c809-0000、dbf0ee86e2a6591a-0002 原文逐字支持。返回值构成响应体、依赖项中设置状态码且『最后设置者生效』也分别有对应块支持。唯一瑕疵：『response_model 仍会用于过滤和转换』一句引用了 dbf0ee86e2a6591a-0002，该块只提到 'filtered by any response_model'，并未提及『转换(convert)』；转换的表述实际出自 dbf0ee86e2a6591a-0001（未引用），故该处引用略超出所引块内容，扣 1 分。其余无幻觉、无错引。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1592,
+        "output_tokens": 768,
+        "estimated_cny": 0.03896
+      }
+    },
+    {
+      "id": "eng139",
+      "budget": null,
+      "answer": "**答案：`tzdata` 包。**\n\n在 Pydantic 的可选依赖（optional dependencies）中，`timezone` 这一项说明：回退的 IANA 时区数据库（Fallback IANA time zone database）由 [tzdata](https://pypi.org/project/tzdata/) 包提供 [pydantic-162b45a313f5f057-0001]。\n\n安装方式：\n\n- 通过 extra 安装（`timezone` extra）：\n  - pip：`pip install 'pydantic[email,timezone]'` [pydantic-162b45a313f5f057-0001]\n  - uv：`uv add 'pydantic[email,timezone]'` [pydantic-162b45a313f5f057-0002]\n- 也可以手动安装依赖：`pip install email-validator tzdata` [pydantic-162b45a313f5f057-0002]\n- 从仓库安装时同样可带上该 extra：`pip install 'pydantic[email,timezone] @ git+https://github.com/pydantic/pydantic@main'` [pydantic-162b45a313f5f057-0002]\n\n补充说明：另一个可选依赖 `email` 对应的是 email-validator 包，用于邮箱校验，与时区数据库无关 [pydantic-162b45a313f5f057-0001]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1572,
+        "output_tokens": 378,
+        "context_ids": [
+          "pydantic-162b45a313f5f057-0001",
+          "pydantic-8eecd4f3ccaa5db4-0005",
+          "pydantic-8eecd4f3ccaa5db4-0003",
+          "pydantic-162b45a313f5f057-0002",
+          "pydantic-17ca5016c3b22994-0041"
+        ],
+        "context_bytes": 4587,
+        "generation_ms": 4160.770599992247,
+        "cited_ids": [
+          "pydantic-162b45a313f5f057-0001",
+          "pydantic-162b45a313f5f057-0002"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.02706
+      },
+      "matched": [
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "答案直接给出 tzdata，与问题及要点一致。逐条核对：tzdata 提供回退 IANA 时区数据库、pip install 'pydantic[email,timezone]'、email extra 对应 email-validator 均由 0001 原文支持；uv add 'pydantic[email,timezone]'、pip install email-validator tzdata、git+ 仓库安装带 timezone extra 均由 0002 原文支持。未发现引用块不支持的断言，也无无关或臆造内容；补充的安装方式与 email 说明属合理相关扩展。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 2002,
+        "output_tokens": 311,
+        "estimated_cny": 0.02935
+      }
+    },
+    {
+      "id": "eng139",
+      "budget": 3000,
+      "answer": "**答案：`tzdata` 包。**\n\nPydantic 的可选依赖中，`timezone` 这一 extra 提供回退（fallback）的 IANA 时区数据库，由 [tzdata](https://pypi.org/project/tzdata/) 包实现 [pydantic-162b45a313f5f057-0001]。\n\n安装方式：\n\n- pip：`pip install 'pydantic[email,timezone]'`（同时安装 `email` 与 `timezone` extras）[pydantic-162b45a313f5f057-0001]\n- uv：`uv add 'pydantic[email,timezone]'` [pydantic-162b45a313f5f057-0002]\n- 也可以手动安装依赖：`pip install email-validator tzdata` [pydantic-162b45a313f5f057-0002]\n\n补充：另一个可选依赖 `email` 由 `email-validator` 包提供邮箱校验功能，与时区无关 [pydantic-162b45a313f5f057-0001]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1016,
+        "output_tokens": 297,
+        "context_ids": [
+          "pydantic-162b45a313f5f057-0001",
+          "pydantic-8eecd4f3ccaa5db4-0005",
+          "pydantic-8eecd4f3ccaa5db4-0003",
+          "pydantic-162b45a313f5f057-0002"
+        ],
+        "context_bytes": 2968,
+        "generation_ms": 3561.6472999972757,
+        "cited_ids": [
+          "pydantic-162b45a313f5f057-0001",
+          "pydantic-162b45a313f5f057-0002"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.01907
+      },
+      "matched": [
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "核心答案 tzdata 与要点一致，且明确说明 timezone extra 提供回退 IANA 时区数据库，由 chunk 0001 原文直接支持。pip install 'pydantic[email,timezone]' 及 email/email-validator 说明同样见于 0001；uv add 'pydantic[email,timezone]' 与 pip install email-validator tzdata 确实出现在 0002 中，引用块与断言逐条匹配，无错配或臆造内容。附加的安装说明略超出提问范围但准确且不影响相关性。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1365,
+        "output_tokens": 245,
+        "estimated_cny": 0.021
+      }
+    },
+    {
+      "id": "eng139",
+      "budget": 4096,
+      "answer": "**答案：`tzdata` 包。**\n\n在 Pydantic 的可选依赖（Optional dependencies）列表中，`timezone` 这一项明确说明：回退的 IANA 时区数据库（Fallback IANA time zone database）由 [tzdata](https://pypi.org/project/tzdata/) 包提供 [pydantic-162b45a313f5f057-0001]。\n\n安装方式：\n\n- 通过 extra 安装（`timezone` extra）：\n  - pip：`pip install 'pydantic[email,timezone]'` [pydantic-162b45a313f5f057-0001]\n  - uv：`uv add 'pydantic[email,timezone]'` [pydantic-162b45a313f5f057-0002]\n- 也可以手动安装依赖：`pip install email-validator tzdata` [pydantic-162b45a313f5f057-0002]\n\n补充说明：另一个可选依赖 `email` 对应的是 email-validator 包，用于邮箱校验，与时区数据库无关 [pydantic-162b45a313f5f057-0001]。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1222,
+        "output_tokens": 330,
+        "context_ids": [
+          "pydantic-162b45a313f5f057-0001",
+          "pydantic-8eecd4f3ccaa5db4-0005",
+          "pydantic-8eecd4f3ccaa5db4-0003",
+          "pydantic-162b45a313f5f057-0002",
+          "pydantic-17ca5016c3b22994-0041"
+        ],
+        "context_bytes": 3773,
+        "cited_ids": [
+          "pydantic-162b45a313f5f057-0001",
+          "pydantic-162b45a313f5f057-0002"
+        ],
+        "outside_context": [],
+        "generation_ms": 4008.3911000110675,
+        "estimated_cny": 0.02212
+      },
+      "matched": [
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "答案直接给出 tzdata，与问题及要点一致。逐条核对：'timezone 可选依赖提供回退 IANA 时区数据库由 tzdata 提供' 与 pip install 'pydantic[email,timezone]'、email 对应 email-validator 均由 0001 原文支持；uv add 'pydantic[email,timezone]' 与手动 pip install email-validator tzdata 均由 0002 原文支持。无引用错配或无据断言，补充的安装说明也与证据相符。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1585,
+        "output_tokens": 263,
+        "estimated_cny": 0.02374
+      }
+    },
+    {
+      "id": "eng163",
+      "budget": null,
+      "answer": "## 结论：使用 `json_schema_extra`\n\n`json_schema_extra` 就是用于向生成的 JSON Schema 追加额外信息的选项，并且**明确支持字段级（Field level）和模型级（Model level）两种自定义方式**；它可以接收一个 `dict` 或一个 `Callable` [pydantic-c88b47710e9c8047-0019]。\n\n### 1. 字段级\n\n在 Pydantic 的 `Field` 中，除了声明额外的校验与元数据外，还可以用 `json_schema_extra` 传递额外的 JSON Schema 元数据 [fastapi-e034b5d39de4ca64-0003]。\n\n### 2. 模型级\n\n模型级通过配置项 `ConfigDict.json_schema_extra` 提供，它与 `title`、`json_schema_mode_override`、`field_title_generator`、`model_title_generator` 等一同属于影响 JSON Schema 的配置选项 [pydantic-c88b47710e9c8047-0019]。\n\n### 3. 补充示例值等自定义内容\n\n- 给 `json_schema_extra` 传入一个 `dict`，其中可以放任何你希望出现在生成的 JSON Schema 中的数据，**包括 `examples`** [fastapi-9071e3e01fcacb8e-0001]。\n- 同样的技巧也可用于扩展 JSON Schema、加入你自己的自定义信息，例如为前端界面添加元数据 [fastapi-9071e3e01fcacb8e-0001]。\n\n### 4. 两点注意事项\n\n1. **示例关键字的版本差异**：OpenAPI 3.1.0（FastAPI 0.99.0 起使用）支持属于 JSON Schema 标准的 `examples`；此前只支持单个示例的 `example`，该关键字虽仍被 3.1.0 支持但已废弃且不属于 JSON Schema 标准，建议迁移到 `examples` [fastapi-9071e3e01fcacb8e-0001]。\n2. **可能影响 OpenAPI 工具兼容性**：通过 `json_schema_extra` 传入的额外键会原样出现在应用生成的 OpenAPI schema 中；由于这些键未必属于 OpenAPI 规范，某些工具（如 OpenAPI validator）可能无法正确处理你生成的 schema [fastapi-e034b5d39de4ca64-0003]。\n\n### 5. 不要与 `openapi_extra` 混淆\n\n`openapi_extra` 作用于**路径操作（path operation）层面**，其字典会与自动生成的该操作 OpenAPI schema 深度合并，适用于不使用 Pydantic 自动功能、但仍想在 OpenAPI 中描述请求的场景 [fastapi-f9ac467d6c940eb3-0007]；它不是字段级/模型级的 JSON Schema 扩展选项。\n\n> 补充说明：证据仅指出 `json_schema_extra` 可接受 `dict` 或 `Callable`，关于 `Callable` 形式的具体写法与模型级配置的完整代码示例，知识库中没有足够证据，此处不作展开。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1470,
+        "output_tokens": 1029,
+        "context_ids": [
+          "fastapi-e034b5d39de4ca64-0003",
+          "fastapi-9071e3e01fcacb8e-0001",
+          "fastapi-e81db0900884e749-0002",
+          "fastapi-f9ac467d6c940eb3-0007",
+          "pydantic-c88b47710e9c8047-0019"
+        ],
+        "context_bytes": 4797,
+        "generation_ms": 11027.052599994931,
+        "cited_ids": [
+          "pydantic-c88b47710e9c8047-0019",
+          "fastapi-e034b5d39de4ca64-0003",
+          "fastapi-9071e3e01fcacb8e-0001",
+          "fastapi-f9ac467d6c940eb3-0007"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.04557
+      },
+      "matched": [
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 5,
+        "reason": "答案直接命中要点 json_schema_extra，并区分字段级与模型级。逐条核对：pydantic-c88b47710e9c8047-0019 明确支持『字段级/模型级』及『dict 或 Callable』，模型级配置项列表（title、json_schema_mode_override 等）亦在该块中；fastapi-e034b5d39de4ca64-0003 支持 Field 声明校验/元数据、json_schema_extra 传递额外 JSON Schema 元数据，以及额外键可能不被 OpenAPI validator 等工具支持的警告；fastapi-9071e3e01fcacb8e-0001 支持 dict 中包含 examples、前端元数据等自定义扩展，以及 OpenAPI 3.1.0 的 examples 与已废弃 example 的版本说明；fastapi-f9ac467d6c940eb3-0007 支持 openapi_extra 在路径操作层面深度合并的对比说明。未发现引用块不支持的断言，且对 Callable 具体写法等证据不足之处作了明确声明，未编造内容。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 2245,
+        "output_tokens": 614,
+        "estimated_cny": 0.04087
+      }
+    },
+    {
+      "id": "eng163",
+      "budget": 3000,
+      "answer": "## 答案：使用 `json_schema_extra`\n\n**核心选项**：`json_schema_extra`。你可以给它传入一个 `dict`，里面放任何希望出现在生成的 JSON Schema 中的额外数据，包括 `examples` [fastapi-9071e3e01fcacb8e-0001]。同样的技巧也可以用来扩展 JSON Schema、加入你自己的自定义信息（例如给前端 UI 用的元数据）[fastapi-9071e3e01fcacb8e-0001]。\n\n### 字段级\n用 Pydantic 的 `Field` 声明额外的校验与元数据，并通过 `json_schema_extra` 传入附加的 JSON Schema 元数据 [fastapi-e034b5d39de4ca64-0003]。\n\n### 模型级\n给定证据只说明了 `json_schema_extra` 可用于传递额外的 JSON Schema 元数据 [fastapi-e034b5d39de4ca64-0003][fastapi-9071e3e01fcacb8e-0001]，**没有包含模型级（如 `model_config` / `ConfigDict`）的具体写法示例**，这部分知识库证据不足，无法给出确切代码形式。\n\n### 两点注意\n\n1. **示例关键字的迁移**：OpenAPI 3.1.0（FastAPI 0.99.0 起使用）支持属于 JSON Schema 标准的 `examples`；此前只支持单个示例的 `example`，它虽仍被 3.1.0 支持但已废弃且不属于 JSON Schema 标准，建议从 `example` 迁移到 `examples` [fastapi-9071e3e01fcacb8e-0001]。\n2. **兼容性警告**：通过 `json_schema_extra` 传入的额外键会原样出现在应用最终的 OpenAPI schema 中；由于这些键不一定属于 OpenAPI 规范，某些 OpenAPI 工具（例如 OpenAPI validator）可能无法处理你生成的 schema [fastapi-e034b5d39de4ca64-0003]。\n\n### 不要混淆的选项\n`openapi_extra` 是**路径操作（path operation）级别**的：它的字典会与自动生成的该路径操作 OpenAPI schema 深度合并，用于补充路径操作层面的数据（例如自己解析校验请求体但仍想在 schema 中描述请求）[fastapi-f9ac467d6c940eb3-0007]，而不是字段/模型的 JSON Schema 扩展。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 871,
+        "output_tokens": 895,
+        "context_ids": [
+          "fastapi-e034b5d39de4ca64-0003",
+          "fastapi-9071e3e01fcacb8e-0001",
+          "fastapi-e81db0900884e749-0002",
+          "fastapi-f9ac467d6c940eb3-0007"
+        ],
+        "context_bytes": 2924,
+        "generation_ms": 10322.06090001273,
+        "cited_ids": [
+          "fastapi-9071e3e01fcacb8e-0001",
+          "fastapi-e034b5d39de4ca64-0003",
+          "fastapi-f9ac467d6c940eb3-0007"
+        ],
+        "outside_context": [],
+        "estimated_cny": 0.03556
+      },
+      "matched": [
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 4,
+        "citation_accuracy": 5,
+        "reason": "核心答案 json_schema_extra 与要点一致，直接回应字段级/模型级补充自定义 schema 信息的问题。逐条核对：dict 传入额外数据含 examples、自定义扩展 tip、example→examples 迁移说明均由 fastapi-9071e3e01fcacb8e-0001 原文支持；Field 声明校验与元数据、json_schema_extra 传递附加 JSON Schema 元数据、额外键会进入 OpenAPI 并可能导致 validator 等工具失效的警告均由 fastapi-e034b5d39de4ca64-0003 支持；openapi_extra 与路径操作 schema 深度合并由 fastapi-f9ac467d6c940eb3-0007 支持（'不属于字段/模型扩展'为合理推断，未超出原文）。未发现引用 ID 与断言不匹配的情况。completeness 扣 1 分：模型级具体写法（model_config/ConfigDict 中的 json_schema_extra）未给出，答案已诚实声明证据不足，但对问题的模型级部分覆盖不完整。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1508,
+        "output_tokens": 647,
+        "estimated_cny": 0.03449
+      }
+    },
+    {
+      "id": "eng163",
+      "budget": 4096,
+      "answer": "## 结论：使用 `json_schema_extra`\n\n要在生成的 JSON Schema 中补充示例值、默认说明等自定义内容，应使用 **`json_schema_extra`** 选项。它同时支持**字段级（Field level）**和**模型级（Model level）**的定制，并且可以传入一个 `dict` 或一个 `Callable` [pydantic-c88b47710e9c8047-0019]。\n\n### 1. 字段级补充\n\n在 Pydantic 的 `Field` 中设置 `json_schema_extra`，传入一个 `dict`，其中可以包含任何你希望出现在生成的 JSON Schema 里的额外数据，包括 `examples` [fastapi-9071e3e01fcacb8e-0001]。\n\n`Field` 本身用于声明模型属性的额外校验与元数据，而 `json_schema_extra` 则专门用于传递额外的 JSON Schema 元数据 [fastapi-e034b5d39de4ca64-0003]。\n\n同样的技巧也可以用来扩展 JSON Schema、加入你自己的自定义信息，例如为前端界面添加元数据等 [fastapi-9071e3e01fcacb8e-0001]。\n\n### 2. 模型级补充\n\n`json_schema_extra` 是 Pydantic `ConfigDict` 的配置项之一（与 `title`、`json_schema_mode_override`、`field_title_generator`、`model_title_generator` 等并列），因此可以在模型配置层面统一为整个模型的 schema 添加额外信息 [pydantic-c88b47710e9c8047-0019]。\n\n### 3. 关于示例值的关键字选择\n\n- OpenAPI 3.1.0（FastAPI 0.99.0 起使用）支持 `examples`，它属于 **JSON Schema** 标准。\n- 在此之前只支持单个示例的关键字 `example`；3.1.0 仍兼容它，但它已被弃用且不属于 JSON Schema 标准，建议迁移到 `examples` [fastapi-9071e3e01fcacb8e-0001]。\n\n### 4. 注意事项（重要）\n\n通过 `json_schema_extra` 传入的额外键**也会原样出现在应用最终生成的 OpenAPI schema 中**。由于这些键未必属于 OpenAPI 规范，某些 OpenAPI 工具（例如 OpenAPI validator）可能无法正常处理你生成的 schema [fastapi-e034b5d39de4ca64-0003]。\n\n### 5. 不要与 `openapi_extra` 混淆\n\n`openapi_extra` 作用于**路径操作（path operation）**层面：其字典会与自动生成的该路径操作的 OpenAPI schema 进行深度合并，用于补充路径操作级别的数据（例如自行解析校验请求体但仍想在 OpenAPI 中描述请求）[fastapi-f9ac467d6c940eb3-0007]。它不是字段级/模型级 JSON Schema 的定制入口。\n\n---\n\n**补充说明**：给定证据中说明了 `json_schema_extra` 支持字段级与模型级、可传 `dict` 或 `Callable`，但未包含具体的模型级配置代码示例（如 `model_config = ConfigDict(json_schema_extra=...)` 的完整写法）以及 `Callable` 形式的用法细节，这部分知识库中没有足够证据，故不作展开。",
+      "usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1131,
+        "output_tokens": 954,
+        "context_ids": [
+          "fastapi-e034b5d39de4ca64-0003",
+          "fastapi-9071e3e01fcacb8e-0001",
+          "fastapi-e81db0900884e749-0002",
+          "fastapi-f9ac467d6c940eb3-0007",
+          "pydantic-c88b47710e9c8047-0019"
+        ],
+        "context_bytes": 3859,
+        "cited_ids": [
+          "pydantic-c88b47710e9c8047-0019",
+          "fastapi-9071e3e01fcacb8e-0001",
+          "fastapi-e034b5d39de4ca64-0003",
+          "fastapi-f9ac467d6c940eb3-0007"
+        ],
+        "outside_context": [],
+        "generation_ms": 10503.883700002916,
+        "estimated_cny": 0.03993
+      },
+      "matched": [
+        true
+      ],
+      "judge": {
+        "relevance": 5,
+        "faithfulness": 5,
+        "completeness": 5,
+        "citation_accuracy": 4,
+        "reason": "答案准确命中要点 json_schema_extra，并覆盖字段级/模型级、dict/Callable、examples 与 example 的迁移、额外键进入 OpenAPI 的风险以及与 openapi_extra 的区别。逐条核对：pydantic-c88b47710e9c8047-0019 明确支持字段级/模型级与 dict/Callable 及 ConfigDict 选项列表；fastapi-e034b5d39de4ca64-0003 支持 Field 元数据说明与 warning；fastapi-9071e3e01fcacb8e-0001 支持 dict/examples、前端元数据扩展与 OpenAPI 3.1.0 examples 说明；fastapi-f9ac467d6c940eb3-0007 支持 openapi_extra 深度合并于路径操作。唯一瑕疵：'在 Pydantic 的 Field 中设置 json_schema_extra' 一句引用 fastapi-9071e3e01fcacb8e-0001，该块只说可设置 json_schema_extra 为 dict，并未提及 Field，Field 语境实际由 e034b5d39de4ca64-0003 支持，属轻微引用错配，故 citation_accuracy 扣 1 分。未引用的 e81db0900884e749-0002 与问题无关，不影响评分；答案对缺少模型级代码示例的声明属实。"
+      },
+      "judge_usage": {
+        "model": "qwen4-max",
+        "input_tokens": 1964,
+        "output_tokens": 1006,
+        "estimated_cny": 0.04982
+      }
+    }
+  ]
+}

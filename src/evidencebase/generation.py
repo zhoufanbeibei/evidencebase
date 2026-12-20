@@ -9,6 +9,7 @@ from openai import APIStatusError, OpenAI
 
 class QwenChatProvider:
     def __init__(self, client: OpenAI, model: str, fallback: str | None = None) -> None:
+        self.last_usage = {}
         self.client = client
         self.model = model
         self.fallback = fallback if fallback != model else None
@@ -34,6 +35,7 @@ class QwenChatProvider:
         user_prompt: str,
         temperature: float = 0.2,
     ) -> str:
+        self.last_usage = {}
         messages = [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
@@ -60,6 +62,18 @@ class QwenChatProvider:
                 "Chat model %s unavailable (%s), using %s", self.model, error.status_code, self.fallback
             )
             response = request(self.fallback)
+        usage = response.usage
+        self.last_usage = {
+            "model": response.model,
+            "input_tokens": usage.prompt_tokens if usage else None,
+            "output_tokens": usage.completion_tokens if usage else None,
+        }
+        # Beijing list price in CNY per million tokens, before credits and cache discounts.
+        if (response.model == "qwen4-max" and usage
+                and usage.prompt_tokens is not None and usage.completion_tokens is not None):
+            self.last_usage["estimated_cny"] = (
+                usage.prompt_tokens * 10 + usage.completion_tokens * 30
+            ) / 1_000_000
         return response.choices[0].message.content or ""
 
     def answer(self, question: str, context: str) -> str:

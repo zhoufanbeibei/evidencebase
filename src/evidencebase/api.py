@@ -29,6 +29,7 @@ class AskRequest(BaseModel):
     graph_db: Path = Path("data/graph/evidencebase_graph.db")
     collection: str = "evidencebase_chunks"
     limit: int = Field(default=5, ge=1, le=20)
+    context_bytes: int | None = Field(default=None, gt=0)
     candidate_limit: int = Field(default=10, ge=1, le=50)
     rrf_k: int = Field(default=60, ge=1)
 
@@ -52,8 +53,10 @@ def metrics() -> dict:
 @app.post("/ask")
 def ask(request: AskRequest) -> dict:
     started = time.perf_counter()
+    trace = {}
     try:
         answer, hits, queries = answer_question_with_trace(
+            context_bytes=request.context_bytes, trace=trace,
             question=request.question,
             document_id=request.document_id,
             uri=request.uri,
@@ -79,6 +82,7 @@ def ask(request: AskRequest) -> dict:
     return {
         "question": request.question,
         "answer": answer,
+        "generation": trace,
         "retrieval_strategy": request.strategy,
         "route": hits[0].get("route", request.strategy) if hits else None,
         "rewrite_strategy": request.rewrite,
