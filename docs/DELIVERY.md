@@ -197,3 +197,9 @@ python -m evidencebase evaluate-retrieval --rewrite decompose --with-rerank --qu
 ```
 
 验收 eng083 时检查是否命中两个子问、回答是否包含 openapi_tags 和 application/jsonl，以及每个结论的引用。仅命中文档不足以判定回答成功。
+
+### Phase 31 对话模型切换
+
+本地 .env 和 Compose 使用 QWEN_CHAT_MODEL=qwen4-max、QWEN_CHAT_FALLBACK_MODEL=glm-5.4。正常请求只用首选模型。模型不存在、额度用尽、限流或常见服务端故障时，OpenAI SDK 的重试结束后，QwenChatProvider 在本次请求内改用备用模型一次并记录告警。账户欠费 Arrearage、密钥无效和一般参数错误直接返回。下次请求仍优先主模型。备用也失败时向调用方返回错误。留空备用变量可关闭切换。
+
+免费额度由百炼控制台管理，请保持两个模型的“免费额度用尽即停”开启。程序不查询实时余额，不更改计费选项。Embedding 和 Rerank 依旧需要各自可用的专用模型。独立 Ragas 脚本固定使用主模型，避免混用评审。修改 .env 后用 docker compose up -d --force-recreate api ui 重新载入配置。离线验证可运行 python -m pytest tests/test_chat_fallback.py -q。

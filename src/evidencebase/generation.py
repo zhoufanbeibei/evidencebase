@@ -1,15 +1,17 @@
 from __future__ import annotations
 
+import logging
 import os
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import APIStatusError, OpenAI
 
 
 class QwenChatProvider:
-    def __init__(self, client: OpenAI, model: str) -> None:
+    def __init__(self, client: OpenAI, model: str, fallback: str | None = None) -> None:
         self.client = client
         self.model = model
+        self.fallback = fallback if fallback != model else None
 
     @classmethod
     def from_env(cls) -> "QwenChatProvider":
@@ -23,7 +25,8 @@ class QwenChatProvider:
             raise ValueError("QWEN_BASE_URL is required")
         if not model:
             raise ValueError("QWEN_CHAT_MODEL is required")
-        return cls(OpenAI(api_key=api_key, base_url=base_url), model)
+        return cls(OpenAI(api_key=api_key, base_url=base_url), model,
+                   os.getenv("QWEN_CHAT_FALLBACK_MODEL"))
 
     def complete(
         self,
@@ -31,20 +34,32 @@ class QwenChatProvider:
         user_prompt: str,
         temperature: float = 0.2,
     ) -> str:
-        response = self.client.chat.completions.create(
-            model=self.model,
-            temperature=temperature,
-            messages=[
-                {
-                    "role": "system",
-                    "content": system_prompt,
-                },
-                {
-                    "role": "user",
-                    "content": user_prompt,
-                },
-            ],
-        )
+        messages = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ]
+
+        def request(model):
+            return self.client.chat.completions.create(
+                model=model, temperature=temperature, messages=messages,
+            )
+
+        try:
+            response = request(self.model)
+        except APIStatusError as error:
+            code = str(error.code or "").lower()
+            unavailable = (
+                error.status_code in {404, 429, 500, 502, 503, 504}
+                or code in {"modelnotfound", "model.notfound", "freetieronly",
+                            "insufficient_quota", "throttling.allocationquota"}
+                or "free allocated quota exceeded" in str(error).lower()
+            )
+            if not self.fallback or not unavailable or code == "arrearage":
+                raise
+            logging.getLogger(__name__).warning(
+                "Chat model %s unavailable (%s), using %s", self.model, error.status_code, self.fallback
+            )
+            response = request(self.fallback)
         return response.choices[0].message.content or ""
 
     def answer(self, question: str, context: str) -> str:
