@@ -28,8 +28,11 @@ class HybridRetriever:
         self.document_id = document_id
 
     def search(self, query: str, limit: int = 5, rrf_k: int = 60) -> list[dict]:
+        return self.search_vector(query, self.embedding_provider.embed_query(query), limit, rrf_k)
+
+    def search_vector(self, query, vector, limit, rrf_k):
         dense_hits = self.vector_index.search(
-            self.embedding_provider.embed_query(query),
+            vector,
             limit=limit,
             **({"document_id": self.document_id} if self.document_id else {}),
         )

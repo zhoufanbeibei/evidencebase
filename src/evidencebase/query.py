@@ -12,7 +12,7 @@ from evidencebase.indexing.vector_index import MilvusVectorIndex
 from evidencebase.ingestion.pipeline import load_chunks
 from evidencebase.query_rewriting import QwenQueryRewriter
 from evidencebase.query_rewriting import RewriteStrategy
-from evidencebase.retrieval.fusion import rrf_fuse
+from evidencebase.retrieval.fusion import fuse_queries, rrf_fuse, search_branches
 from evidencebase.retrieval.hybrid import HybridRetriever
 from evidencebase.retrieval.reranker import QwenReranker
 
@@ -81,7 +81,7 @@ def answer_question_with_trace(
         raise ValueError("document_id requires hybrid retrieval")
     if strategy not in {"dense", "hybrid", "rerank", "graph"}:
         raise ValueError(f"unsupported retrieval strategy: {strategy}")
-    if rewrite_strategy not in {"original", "multi-query", "step-back", "auto"}:
+    if rewrite_strategy not in {"original", "multi-query", "step-back", "auto", "decompose"}:
         raise ValueError(f"unsupported rewrite strategy: {rewrite_strategy}")
     if strategy in {"hybrid", "rerank"} and chunks_path is None:
         raise ValueError(
@@ -130,18 +130,22 @@ def answer_question_with_trace(
                     rrf_k=rrf_k,
                 )
             )
-        hits = _fuse_query_results(fused_results, limit=limit, rrf_k=rrf_k)
+        hits = fuse_queries(fused_results, limit, rrf_k, rewrite_strategy)
         graph_index.close()
     else:
         embedding_provider = QwenEmbeddingProvider.from_env()
         index = MilvusVectorIndex(uri, collection_name, embedding_provider.dimensions)
 
+        split = rewrite_strategy == "decompose" and len(queries) > 1
+        if split:
+            vectors = embedding_provider.embed_documents(queries)
         if strategy == "dense":
-            dense_results = [
-                index.search(embedding_provider.embed_query(query), limit=limit)
-                for query in queries
-            ]
-            hits = _fuse_query_results(dense_results, limit=limit, rrf_k=rrf_k)
+            if not split:
+                vectors = [embedding_provider.embed_query(q) for q in queries]
+            dense_results = search_branches(
+                lambda vector: index.search(vector, limit=limit), vectors, rewrite_strategy,
+            )
+            hits = fuse_queries(dense_results, limit, rrf_k, rewrite_strategy)
         else:
             retriever = HybridRetriever(
                 embedding_provider=embedding_provider,
@@ -151,37 +155,19 @@ def answer_question_with_trace(
             if document_id:
                 retriever.restrict_document(document_id)
             candidate_limit_for_query = limit if strategy == "hybrid" else candidate_limit
-            query_results = [
-                retriever.search(
-                    query,
-                    limit=candidate_limit_for_query,
-                    rrf_k=rrf_k,
+            if split:
+                query_results = search_branches(
+                    lambda pair: retriever.search_vector(*pair, candidate_limit_for_query, rrf_k),
+                    list(zip(queries, vectors, strict=True)), rewrite_strategy,
                 )
-                for query in queries
-            ]
-            if strategy == "hybrid":
-                hits = _fuse_query_results(query_results, limit=limit, rrf_k=rrf_k)
             else:
-                candidates = _fuse_query_results(
-                    query_results,
-                    limit=candidate_limit,
-                    rrf_k=rrf_k,
-                )
-                hits = QwenReranker.from_env().rerank(
-                    question,
-                    candidates,
-                    top_n=limit,
-                )
+                query_results = [
+                    retriever.search(q, limit=candidate_limit_for_query, rrf_k=rrf_k)
+                    for q in queries
+                ]
+            hits = fuse_queries(query_results, candidate_limit_for_query, rrf_k, rewrite_strategy)
+            if strategy == "rerank":
+                hits = QwenReranker.from_env().rerank(question, hits, top_n=limit)
 
     answer = QwenChatProvider.from_env().answer(question, build_context(hits))
     return answer, hits, queries
-
-
-def _fuse_query_results(
-    result_lists: list[list[dict]],
-    limit: int,
-    rrf_k: int,
-) -> list[dict]:
-    if len(result_lists) == 1:
-        return result_lists[0][:limit]
-    return rrf_fuse(result_lists, limit=limit, rrf_k=rrf_k)

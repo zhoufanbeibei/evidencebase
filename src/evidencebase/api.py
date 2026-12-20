@@ -23,7 +23,7 @@ class AskRequest(BaseModel):
     question: str = Field(min_length=1)
     document_id: str | None = None
     strategy: Literal["dense", "hybrid", "rerank", "graph"] = "hybrid"
-    rewrite: Literal["original", "multi-query", "step-back", "auto"] = "original"
+    rewrite: Literal["original", "multi-query", "step-back", "auto", "decompose"] = "original"
     uri: Path = Path("data/evidencebase_milvus.db")
     chunks: Path = Path("data/chunks/initial.jsonl")
     graph_db: Path = Path("data/graph/evidencebase_graph.db")

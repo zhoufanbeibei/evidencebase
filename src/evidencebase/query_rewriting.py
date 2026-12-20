@@ -6,7 +6,7 @@ from typing import Literal
 from evidencebase.generation import QwenChatProvider
 
 
-RewriteStrategy = Literal["original", "multi-query", "step-back", "auto"]
+RewriteStrategy = Literal["original", "multi-query", "step-back", "auto", "decompose"]
 
 
 def _clean_query(line: str) -> str:
@@ -23,6 +23,10 @@ class QwenQueryRewriter:
         return cls(QwenChatProvider.from_env())
 
     def rewrite(self, question: str, strategy: RewriteStrategy) -> list[str]:
+        if strategy == "decompose":
+            parts = re.split(r"[？；\n]+|[?;](?=\s|$)|，(?:另一方面|同时又要|再(?=给出|依据)|而(?=以|流式))", question)
+            parts = _unique_queries([re.sub(r"^(?:另外|此外)[，,]\s*", "", p.strip()) for p in parts])
+            return parts if 1 < len(parts) <= self.max_queries else [question]
         if strategy == "auto":
             parts = [part.strip() for part in re.split(r"[?？;；\n]+", question) if part.strip()]
             if len(parts) > 1:

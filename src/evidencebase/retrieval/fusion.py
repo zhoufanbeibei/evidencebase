@@ -1,4 +1,4 @@
-from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor
 
 
 def rrf_fuse(
@@ -25,3 +25,33 @@ def rrf_fuse(
         key=lambda item: item["fusion_score"],
         reverse=True,
     )[:limit]
+
+
+def search_branches(search, items, rewrite):
+    if rewrite != "decompose" or len(items) < 2:
+        return list(map(search, items))
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        return list(pool.map(search, items))
+
+
+def fuse_queries(result_lists, limit, rrf_k, rewrite):
+    if len(result_lists) == 1:
+        return result_lists[0][:limit]
+    if rewrite != "decompose":
+        return rrf_fuse(result_lists, limit=limit, rrf_k=rrf_k)
+
+    # Give each subquestion a turn, skipping already selected chunks.
+    branches = [iter(rows) for rows in result_lists]
+    selected = {}
+    while len(selected) < limit:
+        count = len(selected)
+        for branch in branches:
+            for hit in branch:
+                if hit["chunk_id"] not in selected:
+                    selected[hit["chunk_id"]] = hit
+                    break
+            if len(selected) == limit:
+                break
+        if len(selected) == count:
+            break
+    return list(selected.values())

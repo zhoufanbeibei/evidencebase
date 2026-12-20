@@ -160,3 +160,40 @@ python -m evidencebase evaluate-retrieval --with-rerank --questions data/eval/en
 python -c "import json,pathlib; p=pathlib.Path('data/eval/engineering_dev_v2.jsonl'); pathlib.Path('data/index/revised.jsonl').write_text('\n'.join(s for s in p.read_text('utf8').splitlines() if json.loads(s)['id'] in ('eng083','eng093','eng107')),encoding='utf8')"
 python -m evidencebase evaluate-answers --questions data/index/revised.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --strategy hybrid --output experiments/answer_eval/outputs/revised_v2.json
 ```
+
+## 31 第一轮：并列子问与候选分配
+
+CLI、API、Streamlit 源码支持 rewrite=decompose，默认 original 不变。旧 auto 保留原问题并按标点切分，再做跨查询 RRF。新策略根据标点及并列连接词生成 2–3 个去重子问，其他情况使用原问。每路 Hybrid 仍用 RRF；跨路按顺序轮流选取未出现的 chunk_id，重排使用完整原问。实际 Dense、Hybrid、Rerank 问答对拆分问题批量向量化，至多三个线程并行召回。Graph 仍串行。规则不调用改写模型，不处理依赖上一步答案的推理。本轮路由只决定是否拆分，检索后端由使用者指定。
+
+### 同题实测
+
+v2 候选开发集 140 道正例，未使用测试题。复用 [original](../experiments/ranking/engineering_v2.json)，新增 [auto](../experiments/ranking/phase31_auto.json) 和 [decompose](../experiments/ranking/phase31_decompose.json)。统一 800/120、RRF K=60、候选 10、qwen3-rerank 前五。输入哈希一致。双来源题包含并列问题，不能当成链式推理准确率。
+
+| 改写 | 拆分题数 | 双来源找齐 | Hit@5 | 平均来源召回 | MRR | nDCG@5 | 向量 / 重排 Token | 重排阶段均值 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 0 | 13/56 | 93.57% | 80.36% | 0.8824 | 0.7975 | 6774 / 452967 | 426.8 |
+| auto | 41 | 30/56 | 95.00% | 87.14% | 0.8919 | 0.8461 | 9489 / 448526 | 441.6 |
+| decompose | 46 | 36/56 | 95.00% | 89.29% | 0.8788 | 0.8525 | 6706 / 440408 | 418.7 |
+
+沿用上节单价假设，三组检索分别约 0.230、0.229、0.224 元。耗时含候选构建，不含批量向量化和回答生成。单次实验同时改变拆分规则、融合和执行方式，无法独立归因于并发。无重排 Hybrid 的 Hit@5 从 auto 的 92.86% 降至 decompose 的 90.71%。
+
+相对 original，25 题来源召回增加，eng073 退步。eng083 重排找齐两个标注块，实际回答仍待验证。eng043 和 eng173 属于单来源题，也触发了拆分。仍有 23 题未找齐，25 个来源未进候选，另有 eng079、eng090 各丢失一个已进池来源。下一轮优先检查共享上下文缺失与重排覆盖。
+
+### 验收
+
+项目根目录激活 evidencebase 后，以下命令离线执行。对照脚本检查问题及语料哈希、模型、参数与 ID 顺序。
+
+```powershell
+python -m pytest -q
+python scripts/compare_routes.py
+python -m evidencebase.evaluation.rerank_audit experiments/ranking/phase31_decompose.json data/chunks/engineering.jsonl experiments/ranking/outputs/phase31_audit.json
+```
+
+本轮检索完成后，千问在三题问答复测中返回 HTTP 400，后续请求提示检查账户状态并指向 overdue-payment。账户可用后再运行以下在线命令。Docker 旧镜像需重新构建才包含新选项。
+
+```powershell
+python -m evidencebase ask --strategy rerank --rewrite decompose --chunks data/chunks/engineering.jsonl --uri data/engineering.db --question "在FastAPI中，为接口文档里的路由标签补充描述性元信息时要通过哪个参数传入，而以流式方式逐行返回 JSON Lines 数据时响应应采用哪种内容类型？"
+python -m evidencebase evaluate-retrieval --rewrite decompose --with-rerank --questions data/eval/engineering_dev_v2.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --output experiments/ranking/outputs/decompose.json
+```
+
+验收 eng083 时检查是否命中两个子问、回答是否包含 openapi_tags 和 application/jsonl，以及每个结论的引用。仅命中文档不足以判定回答成功。

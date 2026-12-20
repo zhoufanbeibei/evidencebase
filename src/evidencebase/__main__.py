@@ -110,7 +110,7 @@ def main() -> None:
     )
     ask_parser.add_argument(
         "--rewrite",
-        choices=["original", "multi-query", "step-back", "auto"],
+        choices=["original", "multi-query", "step-back", "auto", "decompose"],
         default="original",
         help="Query rewriting strategy used before retrieval",
     )
@@ -177,7 +177,7 @@ def main() -> None:
     eval_parser.add_argument("--with-rerank", action="store_true")
     eval_parser.add_argument(
         "--rewrite",
-        choices=["original", "multi-query", "step-back", "auto"],
+        choices=["original", "multi-query", "step-back", "auto", "decompose"],
         default="original",
         help="Query rewriting strategy used during evaluation",
     )
@@ -199,7 +199,7 @@ def main() -> None:
     )
     answer_eval_parser.add_argument(
         "--rewrite",
-        choices=["original", "multi-query", "step-back", "auto"],
+        choices=["original", "multi-query", "step-back", "auto", "decompose"],
         default="original",
     )
     answer_eval_parser.add_argument("--limit", type=int, default=5)

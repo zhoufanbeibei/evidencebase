@@ -15,7 +15,7 @@ from evidencebase.indexing.vector_index import MilvusVectorIndex
 from evidencebase.ingestion.pipeline import load_chunks
 from evidencebase.query_rewriting import QwenQueryRewriter
 from evidencebase.query_rewriting import RewriteStrategy
-from evidencebase.retrieval.fusion import rrf_fuse
+from evidencebase.retrieval.fusion import fuse_queries, rrf_fuse, search_branches
 from evidencebase.retrieval.reranker import QwenReranker
 
 
@@ -76,7 +76,7 @@ def evaluate_retrieval(
     candidate_limit: int = 10,
     rewrite_strategy: RewriteStrategy = "original",
 ) -> dict:
-    if rewrite_strategy not in {"original", "multi-query", "step-back", "auto"}:
+    if rewrite_strategy not in {"original", "multi-query", "step-back", "auto", "decompose"}:
         raise ValueError(f"unsupported rewrite strategy: {rewrite_strategy}")
 
     questions = load_questions(questions_path)
@@ -132,35 +132,27 @@ def evaluate_retrieval(
         expected = set(question["expected_source_ids"])
 
         dense_started = time.perf_counter()
-        dense_results_by_query = [
-            vector_index.search(query_embedding, limit=top_k)
-            for query_embedding in query_embeddings
-        ]
-        dense_results = _fuse_query_results(
-            dense_results_by_query,
+        dense_results_by_query = search_branches(
+            lambda vector: vector_index.search(vector, limit=top_k),
+            query_embeddings, rewrite_strategy,
+        )
+        dense_results = fuse_queries(
+            dense_results_by_query, rewrite=rewrite_strategy,
             limit=top_k,
             rrf_k=rrf_k,
         )
         dense_latency.append((time.perf_counter() - dense_started) * 1000)
 
         hybrid_started = time.perf_counter()
-        hybrid_results_by_query = [
-            rrf_fuse(
-                [
-                    dense_results_for_query,
-                    keyword_index.search(query, limit=top_k),
-                ],
-                limit=top_k,
-                rrf_k=rrf_k,
-            )
-            for query, dense_results_for_query in zip(
-                queries,
-                dense_results_by_query,
-                strict=True,
-            )
-        ]
-        hybrid_results = _fuse_query_results(
-            hybrid_results_by_query,
+        def hybrid_search(pair):
+            query, dense = pair
+            return rrf_fuse([dense, keyword_index.search(query, limit=top_k)], limit=top_k, rrf_k=rrf_k)
+
+        hybrid_results_by_query = search_branches(
+            hybrid_search, list(zip(queries, dense_results_by_query, strict=True)), rewrite_strategy,
+        )
+        hybrid_results = fuse_queries(
+            hybrid_results_by_query, rewrite=rewrite_strategy,
             limit=top_k,
             rrf_k=rrf_k,
         )
@@ -187,26 +179,17 @@ def evaluate_retrieval(
             case["source_aliases"] = aliases
         if reranker is not None:
             rerank_started = time.perf_counter()
-            candidates_by_query = [
-                rrf_fuse(
-                    [
-                        vector_index.search(
-                            query_embedding,
-                            limit=candidate_limit,
-                        ),
-                        keyword_index.search(query, limit=candidate_limit),
-                    ],
-                    limit=candidate_limit,
-                    rrf_k=rrf_k,
-                )
-                for query, query_embedding in zip(
-                    queries,
-                    query_embeddings,
-                    strict=True,
-                )
-            ]
-            candidates = _fuse_query_results(
-                candidates_by_query,
+            def candidate_search(pair):
+                query, vector = pair
+                dense = vector_index.search(vector, limit=candidate_limit)
+                sparse = keyword_index.search(query, limit=candidate_limit)
+                return rrf_fuse([dense, sparse], limit=candidate_limit, rrf_k=rrf_k)
+
+            candidates_by_query = search_branches(
+                candidate_search, list(zip(queries, query_embeddings, strict=True)), rewrite_strategy,
+            )
+            candidates = fuse_queries(
+                candidates_by_query, rewrite=rewrite_strategy,
                 limit=candidate_limit,
                 rrf_k=rrf_k,
             )
@@ -291,16 +274,6 @@ def evaluate_retrieval(
             for kind in sorted({case["question_type"] for case in cases})
         }
     return report
-
-
-def _fuse_query_results(
-    result_lists: list[list[dict]],
-    limit: int,
-    rrf_k: int,
-) -> list[dict]:
-    if len(result_lists) == 1:
-        return result_lists[0][:limit]
-    return rrf_fuse(result_lists, limit=limit, rrf_k=rrf_k)
 
 
 def _p95(values: list[float]) -> float:

@@ -89,7 +89,7 @@ def main() -> None:
         )
         rewrite = st.selectbox(
             "查询改写",
-            ["original", "multi-query", "step-back", "auto"],
+            ["original", "multi-query", "step-back", "auto", "decompose"],
         )
         limit = st.slider("返回 Top-K", min_value=1, max_value=10, value=5)
         candidate_limit = st.slider(
