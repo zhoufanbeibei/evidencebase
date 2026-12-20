@@ -1,0 +1,287 @@
+{
+  "dense": {
+    "request": {
+      "question": "什么是 RAG？",
+      "strategy": "dense",
+      "rewrite": "original",
+      "details": true,
+      "limit": 3,
+      "candidate_limit": 6,
+      "context_bytes": 1800
+    },
+    "route": "dense",
+    "merge": "single",
+    "queries": [
+      "什么是 RAG？"
+    ],
+    "candidates": 3,
+    "returned": [
+      "rag-intro-0000",
+      "rag-intro-0014",
+      "rag-intro-0005"
+    ],
+    "context": [
+      "rag-intro-0000",
+      "rag-intro-0014"
+    ],
+    "context_bytes": 1777,
+    "cited": [
+      "rag-intro-0000",
+      "rag-intro-0014"
+    ],
+    "outside": [],
+    "usage": {
+      "embed": {
+        "model": "text-embedding-v4",
+        "tokens": 5
+      }
+    },
+    "planners": [],
+    "answer": {
+      "model": "qwen4-max",
+      "input_tokens": 508,
+      "output_tokens": 595
+    },
+    "ms": {
+      "plan": 0.04,
+      "setup": 756.24,
+      "retrieval": 343.33,
+      "candidates": 0.01,
+      "context": 1.12,
+      "answer": 6788.36
+    }
+  },
+  "hybrid": {
+    "request": {
+      "question": "什么是 RAG？",
+      "strategy": "hybrid",
+      "rewrite": "step-back",
+      "details": true,
+      "limit": 3,
+      "candidate_limit": 6,
+      "context_bytes": 1800
+    },
+    "route": "hybrid",
+    "merge": "rrf",
+    "queries": [
+      "什么是 RAG？",
+      "检索增强生成（RAG）的基本概念、工作原理及其在大语言模型结合外部知识检索中的应用是什么？"
+    ],
+    "candidates": 3,
+    "returned": [
+      "rag-intro-0000",
+      "rag-intro-0005",
+      "rag-intro-0014"
+    ],
+    "context": [
+      "rag-intro-0000",
+      "rag-intro-0005"
+    ],
+    "context_bytes": 1792,
+    "cited": [
+      "rag-intro-0000"
+    ],
+    "outside": [],
+    "usage": {
+      "rewrite": {
+        "model": "qwen4-max",
+        "input_tokens": 66,
+        "output_tokens": 136,
+        "estimated_cny": 0.00474
+      },
+      "embed": {
+        "model": "text-embedding-v4",
+        "tokens": 31
+      }
+    },
+    "planners": [],
+    "answer": {
+      "model": "qwen4-max",
+      "input_tokens": 516,
+      "output_tokens": 597
+    },
+    "ms": {
+      "plan": 2588.39,
+      "setup": 61.52,
+      "retrieval": 358.03,
+      "candidates": 0.05,
+      "context": 0.29,
+      "answer": 6698.18
+    }
+  },
+  "rerank": {
+    "request": {
+      "question": "什么是 RAG？",
+      "strategy": "rerank",
+      "rewrite": "original",
+      "details": true,
+      "limit": 3,
+      "candidate_limit": 6,
+      "context_bytes": 1800
+    },
+    "route": "rerank",
+    "merge": "single",
+    "queries": [
+      "什么是 RAG？"
+    ],
+    "candidates": 6,
+    "returned": [
+      "rag-intro-0000",
+      "rag-intro-0014",
+      "rag-intro-0006"
+    ],
+    "context": [
+      "rag-intro-0000",
+      "rag-intro-0014"
+    ],
+    "context_bytes": 1777,
+    "cited": [
+      "rag-intro-0000",
+      "rag-intro-0014"
+    ],
+    "outside": [],
+    "usage": {
+      "embed": {
+        "model": "text-embedding-v4",
+        "tokens": 5
+      },
+      "rerank": {
+        "model": "qwen3-rerank",
+        "tokens": 2104
+      }
+    },
+    "planners": [],
+    "answer": {
+      "model": "qwen4-max",
+      "input_tokens": 508,
+      "output_tokens": 591
+    },
+    "ms": {
+      "plan": 0.01,
+      "setup": 43.99,
+      "retrieval": 311.08,
+      "candidates": 0.0,
+      "reranked": 382.59,
+      "context": 0.32,
+      "answer": 6117.44
+    }
+  },
+  "graph": {
+    "request": {
+      "question": "什么是 RAG？",
+      "strategy": "graph",
+      "rewrite": "original",
+      "details": true,
+      "limit": 3,
+      "candidate_limit": 6,
+      "context_bytes": 1800
+    },
+    "route": "graph",
+    "merge": "single",
+    "queries": [
+      "什么是 RAG？"
+    ],
+    "candidates": 3,
+    "returned": [
+      "system-evaluation-0001",
+      "rag-intro-0000",
+      "rag-intro-0005"
+    ],
+    "context": [
+      "system-evaluation-0001",
+      "rag-intro-0000"
+    ],
+    "context_bytes": 1800,
+    "cited": [
+      "rag-intro-0000",
+      "system-evaluation-0001"
+    ],
+    "outside": [],
+    "usage": {
+      "embed": {
+        "model": "text-embedding-v4",
+        "tokens": 5
+      }
+    },
+    "planners": [
+      {
+        "model": "qwen4-max",
+        "input_tokens": 62,
+        "output_tokens": 64,
+        "estimated_cny": 0.00254
+      }
+    ],
+    "answer": {
+      "model": "qwen4-max",
+      "input_tokens": 487,
+      "output_tokens": 363
+    },
+    "ms": {
+      "plan": 0.01,
+      "setup": 102.37,
+      "retrieval": 2444.52,
+      "candidates": 0.0,
+      "context": 0.14,
+      "answer": 4947.9
+    }
+  },
+  "adaptive": {
+    "request": {
+      "question": "什么是 RAG？如何进行向量检索？",
+      "strategy": "adaptive",
+      "rewrite": "original",
+      "details": true,
+      "limit": 3,
+      "candidate_limit": 6,
+      "context_bytes": 1800
+    },
+    "route": "rerank",
+    "merge": "round_robin",
+    "queries": [
+      "什么是 RAG",
+      "如何进行向量检索"
+    ],
+    "candidates": 6,
+    "returned": [
+      "rag-intro-0000",
+      "milvus-practice-0009",
+      "vector-database-0000"
+    ],
+    "context": [
+      "rag-intro-0000",
+      "milvus-practice-0009"
+    ],
+    "context_bytes": 1797,
+    "cited": [
+      "rag-intro-0000",
+      "milvus-practice-0009"
+    ],
+    "outside": [],
+    "usage": {
+      "embed": {
+        "model": "text-embedding-v4",
+        "tokens": 10
+      },
+      "rerank": {
+        "model": "qwen3-rerank",
+        "tokens": 2530
+      }
+    },
+    "planners": [],
+    "answer": {
+      "model": "qwen4-max",
+      "input_tokens": 526,
+      "output_tokens": 734
+    },
+    "ms": {
+      "plan": 0.38,
+      "setup": 40.86,
+      "batch_embed": 368.4,
+      "retrieval": 376.66,
+      "candidates": 0.01,
+      "reranked": 382.04,
+      "context": 0.3,
+      "answer": 8104.55
+    }
+  }
+}

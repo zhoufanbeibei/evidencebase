@@ -20,6 +20,7 @@ request_logger = RequestLogger.from_env()
 
 
 class AskRequest(BaseModel):
+    details: bool = False
     question: str = Field(min_length=1)
     document_id: str | None = None
     strategy: Literal["dense", "hybrid", "rerank", "graph", "adaptive"] = "hybrid"
@@ -54,9 +55,10 @@ def metrics() -> dict:
 def ask(request: AskRequest) -> dict:
     started = time.perf_counter()
     trace = {}
+    details = {} if request.details else None
     try:
         answer, hits, queries = answer_question_with_trace(
-            context_bytes=request.context_bytes, trace=trace,
+            context_bytes=request.context_bytes, trace=trace, details=details,
             question=request.question,
             document_id=request.document_id,
             uri=request.uri,
@@ -83,8 +85,9 @@ def ask(request: AskRequest) -> dict:
         "question": request.question,
         "answer": answer,
         "generation": trace,
+        **({"details": details} if request.details else {}),
         "retrieval_strategy": request.strategy,
-        "route": hits[0].get("route", request.strategy) if hits else None,
+        "route": details["route"] if details else (hits[0].get("route", request.strategy) if hits else None),
         "rewrite_strategy": request.rewrite,
         "retrieval_queries": queries,
         "citations": [hit["entity"]["chunk_id"] for hit in hits],

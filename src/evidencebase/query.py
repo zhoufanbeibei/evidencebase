@@ -14,6 +14,7 @@ from evidencebase.indexing.vector_index import MilvusVectorIndex
 from evidencebase.ingestion.pipeline import load_chunks
 from evidencebase.query_rewriting import QwenQueryRewriter
 from evidencebase.query_rewriting import RewriteStrategy
+from evidencebase.retrieval.trace import ranked, summarize, timed
 from evidencebase.retrieval.adaptive import plan
 from evidencebase.retrieval.fusion import fuse_queries, rrf_fuse, search_branches
 from evidencebase.retrieval.hybrid import HybridRetriever
@@ -81,6 +82,7 @@ def answer_question_with_trace(
     document_id: str | None = None,
     context_bytes: int | None = None,
     trace: dict | None = None,
+    details: dict | None = None,
 ) -> tuple[str, list[dict], list[str]]:
     started = perf_counter()
     if context_bytes is not None and context_bytes <= 0:
@@ -112,97 +114,112 @@ def answer_question_with_trace(
     if strategy != "graph" and uri is None:
         raise ValueError(f"uri is required for the {strategy} retrieval strategy")
 
+    usage = {}
     if not adaptive:
-        queries = ([question] if rewrite_strategy == "original"
-                   else QwenQueryRewriter.from_env().rewrite(question, rewrite_strategy))
+        queries = [question]
+        if rewrite_strategy != "original":
+            rewriter = QwenQueryRewriter.from_env()
+            queries = rewriter.rewrite(question, rewrite_strategy)
+            if details is not None and rewrite_strategy in ("step-back", "multi-query"):
+                usage["rewrite"] = rewriter.chat_provider.last_usage
 
-    if strategy == "graph":
-        embedding_provider = QwenEmbeddingProvider.from_env()
-        index = MilvusVectorIndex(uri, collection_name, embedding_provider.dimensions)
+    branches = [None] * len(queries)
+    if details is not None:
+        branches = [{"query": q} for q in queries]
+        merge = "single" if len(queries) == 1 else (
+            "round_robin" if rewrite_strategy == "decompose" else "rrf")
+        details.update(route=strategy, adaptive=adaptive, rewrite=rewrite_strategy, merge=merge,
+                       rrf_k=rrf_k, document_id=document_id, branches=branches, usage=usage,
+                       budget=context_bytes, ms={"plan": (perf_counter() - started) * 1000})
+
+    setup = perf_counter()
+    embedding_provider = QwenEmbeddingProvider.from_env()
+    index = MilvusVectorIndex(uri, collection_name, embedding_provider.dimensions)
+    if strategy != "dense":
         retriever = HybridRetriever(
             embedding_provider=embedding_provider,
             vector_index=index,
             keyword_index=BM25KeywordIndex(load_chunks(chunks_path)),
         )
+        if document_id:
+            retriever.restrict_document(document_id)
+    if strategy == "graph":
         graph_index = SQLiteGraphIndex(graph_db)
         planner = QwenGraphQueryPlanner.from_env()
-        fused_results = []
-        for query in queries:
-            hybrid_results = retriever.search(
-                query,
-                limit=candidate_limit,
-                rrf_k=rrf_k,
-            )
-            graph_results = graph_index.search(
-                query,
-                planner=planner,
-                limit=candidate_limit,
-            )
-            fused_results.append(
-                rrf_fuse(
-                    [hybrid_results, graph_results],
-                    limit=candidate_limit,
-                    rrf_k=rrf_k,
-                )
-            )
-        hits = fuse_queries(fused_results, limit, rrf_k, rewrite_strategy)
-        graph_index.close()
-    else:
-        embedding_provider = QwenEmbeddingProvider.from_env()
-        index = MilvusVectorIndex(uri, collection_name, embedding_provider.dimensions)
+    if details is not None:
+        details["ms"]["setup"] = (perf_counter() - setup) * 1000
 
-        split = rewrite_strategy == "decompose" and len(queries) > 1
+    retrieval = perf_counter()
+    split = rewrite_strategy == "decompose" and len(queries) > 1
+    pool_size = candidate_limit if strategy == "rerank" else limit
+    if strategy == "graph":
+        results = []
+        try:
+            for query, branch in zip(queries, branches, strict=True):
+                hybrid = retriever.search(query, limit=candidate_limit, rrf_k=rrf_k,
+                                          **({"branch": branch} if branch else {}))
+                graph = ranked(branch, "graph", graph_index.search, query,
+                               planner=planner, limit=candidate_limit)
+                if branch is not None:
+                    branch["planner"] = planner.chat_provider.last_usage
+                results.append(ranked(branch, "graph_rrf", rrf_fuse,
+                                      [hybrid, graph], candidate_limit, rrf_k))
+        finally:
+            graph_index.close()
+    else:
         if split:
-            vectors = embedding_provider.embed_documents(queries)
+            vectors = timed(details, "batch_embed", embedding_provider.embed_documents, queries)
         if strategy == "dense":
             if not split:
-                vectors = [embedding_provider.embed_query(q) for q in queries]
-            dense_results = search_branches(
-                lambda vector: index.search(vector, limit=limit), vectors, rewrite_strategy,
+                vectors = [timed(b, "embed", embedding_provider.embed_query, q)
+                           for q, b in zip(queries, branches, strict=True)]
+            results = search_branches(
+                lambda pair: ranked(pair[1], "dense", index.search, pair[0], limit=limit),
+                list(zip(vectors, branches, strict=True)), rewrite_strategy,
             )
-            hits = fuse_queries(dense_results, limit, rrf_k, rewrite_strategy)
+        elif split:
+            results = search_branches(
+                lambda item: retriever.search_vector(item[0], item[1], pool_size, rrf_k, item[2]),
+                list(zip(queries, vectors, branches, strict=True)), rewrite_strategy,
+            )
         else:
-            retriever = HybridRetriever(
-                embedding_provider=embedding_provider,
-                vector_index=index,
-                keyword_index=BM25KeywordIndex(load_chunks(chunks_path)),
-            )
-            if document_id:
-                retriever.restrict_document(document_id)
-            candidate_limit_for_query = limit if strategy == "hybrid" else candidate_limit
-            if split:
-                query_results = search_branches(
-                    lambda pair: retriever.search_vector(*pair, candidate_limit_for_query, rrf_k),
-                    list(zip(queries, vectors, strict=True)), rewrite_strategy,
-                )
-            else:
-                query_results = [
-                    retriever.search(q, limit=candidate_limit_for_query, rrf_k=rrf_k)
-                    for q in queries
-                ]
-            hits = fuse_queries(query_results, candidate_limit_for_query, rrf_k, rewrite_strategy)
-            if strategy == "rerank":
-                hits = QwenReranker.from_env().rerank(
-                    question, hits, top_n=candidate_limit if adaptive else limit,
-                )[:limit]
+            results = [
+                retriever.search(q, limit=pool_size, rrf_k=rrf_k, **({"branch": b} if b else {}))
+                for q, b in zip(queries, branches, strict=True)
+            ]
+    if details is not None:
+        details["ms"]["retrieval"] = (perf_counter() - retrieval) * 1000
+        usage["embed"] = {"model": embedding_provider.model, "tokens": embedding_provider.total_tokens}
+    hits = ranked(details, "candidates", fuse_queries, results, pool_size, rrf_k, rewrite_strategy)
+    if strategy == "rerank":
+        reranker = QwenReranker.from_env()
+        hits = ranked(details, "reranked", reranker.rerank, question, hits,
+                      top_n=candidate_limit if adaptive else limit)[:limit]
+        if details is not None:
+            usage["rerank"] = {"model": reranker.model, "tokens": reranker.last_tokens}
     if adaptive:
         for hit in hits:
             hit["route"] = strategy
-    answer = generate_answer(question, hits, context_bytes, trace)
+    if details is not None:
+        summarize(details)
+    answer = generate_answer(question, hits, context_bytes, trace, details)
     if trace is not None:
         trace["total_ms"] = (perf_counter() - started) * 1000
     return answer, hits, queries
 
 
-def generate_answer(question, hits, context_bytes=None, trace=None):
+def generate_answer(question, hits, context_bytes=None, trace=None, details=None):
     started = perf_counter()
     if context_bytes is None:
         context = build_context(hits)
         ids = [hit["entity"]["chunk_id"] for hit in hits]
     else:
         context, ids = compact_context(hits, context_bytes)
+    if details is not None:
+        details["context"] = context
+        details["ms"]["context"] = (perf_counter() - started) * 1000
     chat = QwenChatProvider.from_env()
-    answer = chat.answer(question, context)
+    answer = timed(details, "answer", chat.answer, question, context)
     if trace is not None:
         cited = extract_citation_ids(answer)
         trace.update(

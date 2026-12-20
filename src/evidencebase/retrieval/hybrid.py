@@ -3,6 +3,7 @@ from __future__ import annotations
 from evidencebase.embeddings import QwenEmbeddingProvider
 from evidencebase.indexing.keyword_index import BM25KeywordIndex
 from evidencebase.indexing.vector_index import MilvusVectorIndex
+from evidencebase.retrieval.trace import ranked, timed
 from evidencebase.retrieval.fusion import rrf_fuse
 from evidencebase.retrieval.reranker import QwenReranker
 
@@ -27,17 +28,18 @@ class HybridRetriever:
         self.keyword_index = BM25KeywordIndex(chunks)
         self.document_id = document_id
 
-    def search(self, query: str, limit: int = 5, rrf_k: int = 60) -> list[dict]:
-        return self.search_vector(query, self.embedding_provider.embed_query(query), limit, rrf_k)
+    def search(self, query: str, limit: int = 5, rrf_k: int = 60, branch=None) -> list[dict]:
+        vector = timed(branch, "embed", self.embedding_provider.embed_query, query)
+        return self.search_vector(query, vector, limit, rrf_k, branch)
 
-    def search_vector(self, query, vector, limit, rrf_k):
-        dense_hits = self.vector_index.search(
+    def search_vector(self, query, vector, limit, rrf_k, branch=None):
+        dense_hits = ranked(branch, "dense", self.vector_index.search,
             vector,
             limit=limit,
             **({"document_id": self.document_id} if self.document_id else {}),
         )
-        sparse_hits = self.keyword_index.search(query, limit=limit)
-        return rrf_fuse([dense_hits, sparse_hits], limit=limit, rrf_k=rrf_k)
+        sparse_hits = ranked(branch, "bm25", self.keyword_index.search, query, limit=limit)
+        return ranked(branch, "rrf", rrf_fuse, [dense_hits, sparse_hits], limit=limit, rrf_k=rrf_k)
 
     def search_with_rerank(
         self,

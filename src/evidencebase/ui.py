@@ -10,6 +10,7 @@ import requests
 from evidencebase.explorer import explore
 from evidencebase.library import LOCK, Library
 from evidencebase.library_ui import manage
+from evidencebase.trace_ui import render
 from pathlib import Path
 
 import streamlit as st
@@ -20,21 +21,6 @@ from evidencebase.request_log import RequestLogger
 
 st.set_page_config(page_title="EvidenceBase", page_icon="🔎", layout="wide")
 request_logger = RequestLogger.from_env()
-
-
-def _render_hit(hit: dict, index: int) -> None:
-    entity = hit["entity"]
-    title = f"{index}. {entity['chunk_id']} · score {hit.get('fusion_score', hit.get('score', 0)):.4f}"
-    with st.expander(title):
-        st.write(f"**标题**：{entity['title']}")
-        st.write(f"**来源**：{entity['source_url']}")
-        st.text(entity["text"])
-        if hit.get("graph_entities"):
-            st.write("**图谱实体**")
-            st.write(", ".join(hit["graph_entities"]))
-        if hit.get("graph_relations"):
-            st.write("**关系路径**")
-            st.json(hit["graph_relations"])
 
 
 def _render_dashboard() -> None:
@@ -86,6 +72,7 @@ def main() -> None:
     page = st.sidebar.radio("工作区", ["知识问答", "资料管理", "资料浏览", "关键词调试", "图谱探索", "实验对照", "请求监控"])
     lib = Library("data/index/personal-docker" if os.getenv("EVIDENCEBASE_API_URL") else "data/index/personal")
     if page == "资料管理":
+        st.session_state.pop("last_answer", None)
         manage(lib)
         return
     personal = st.sidebar.radio("知识库", ["实验库", "个人资料库"]) == "个人资料库"
@@ -145,10 +132,18 @@ def main() -> None:
         height=100,
     )
     submitted = st.button("开始检索", type="primary", disabled=not question.strip())
+    request_key = (question.strip(), strategy, rewrite, uri, chunks, graph_db, document_id, collection,
+                   limit, candidate_limit, context_bytes, lib.version() if personal else None)
     if not submitted:
+        previous = st.session_state.get("last_answer")
+        if previous and previous[0] == request_key:
+            render(*previous[1])
+            return
         st.info("输入问题后开始检索。")
         return
 
+    st.session_state.pop("last_answer", None)
+    details = {}
     started = time.perf_counter()
     trace = {}
     api_url = os.getenv("EVIDENCEBASE_API_URL")
@@ -157,7 +152,7 @@ def main() -> None:
             response = requests.post(
                 api_url.rstrip("/") + "/ask",
                 json={
-                    "context_bytes": context_bytes,
+                    "details": True, "context_bytes": context_bytes,
                     "question": question.strip(), "strategy": strategy, "rewrite": rewrite,
                     "uri": uri, "chunks": chunks, "graph_db": graph_db, "document_id": document_id,
                     "collection": collection, "limit": limit, "candidate_limit": candidate_limit,
@@ -173,14 +168,22 @@ def main() -> None:
             st.error(f"问答服务请求失败，请检查 API 容器和日志。{error}")
             return
         trace = result.get("generation", {})
-        answer, hits, queries = result["answer"], result["hits"], result["retrieval_queries"]
+        if "details" not in result:
+            st.markdown(result["answer"])
+            st.caption("旧版 API 未返回检索过程。")
+            st.write(result["retrieval_queries"])
+            for hit in result["hits"]:
+                st.json(hit)
+            return
+        details = result["details"]
+        answer, hits = result["answer"], result["hits"]
     else:
         try:
             with LOCK if personal else nullcontext():
                 if personal and (lib.pending() or not lib.documents()):
                     raise ValueError("资料库已变化，请检查同步状态。")
-                answer, hits, queries = answer_question_with_trace(
-                    context_bytes=context_bytes, trace=trace,
+                answer, hits, _ = answer_question_with_trace(
+                    context_bytes=context_bytes, trace=trace, details=details,
                     question=question.strip(),
                     document_id=document_id,
                     uri=Path(uri),
@@ -204,27 +207,9 @@ def main() -> None:
         )
 
     elapsed_ms = (time.perf_counter() - started) * 1000
-    metric_columns = st.columns(3)
-    metric_columns[0].metric("策略", hits[0].get("route", strategy) if hits else strategy)
-    metric_columns[1].metric("证据数量", len(hits))
-    metric_columns[2].metric("耗时", f"{elapsed_ms:.0f} ms")
-
-    if trace:
-        st.caption(
-            f"{trace['model']} · 输入 {trace['input_tokens']} / 输出 {trace['output_tokens']} Token"
-            f" · 送入模型 {len(trace['context_ids'])}/{len(hits)} 块，共 {trace['context_bytes']} 字节"
-        )
-        if trace.get("outside_context"):
-            st.warning("以下引用未出现在送入模型的证据中：" + "、".join(trace["outside_context"]))
-        with st.expander("生成用量与实际证据 ID"):
-            st.json(trace)
-    st.subheader("回答")
-    st.markdown(answer)
-    st.subheader("检索查询")
-    st.write(queries)
-    st.subheader("证据与关系路径")
-    for index, hit in enumerate(hits, start=1):
-        _render_hit(hit, index)
+    output = answer, hits, trace, details, elapsed_ms
+    st.session_state.last_answer = request_key, output
+    render(*output)
 
 
 if __name__ == "__main__":
