@@ -1,0 +1,179 @@
+{
+  "question_count": 3,
+  "strategy": "rerank",
+  "rewrite_strategy": "decompose",
+  "limit": 5,
+  "candidate_limit": 10,
+  "rrf_k": 60,
+  "metrics": {
+    "refusal": {
+      "unanswerable_count": 0,
+      "answerable_count": 3,
+      "refusal_rate": null,
+      "false_refusal_rate": 0.0
+    },
+    "retrieved_source_recall": 1.0,
+    "answer_point_coverage_mean": 1.0,
+    "citation_presence": 1.0,
+    "citation_precision_mean": 1.0,
+    "citation_source_recall_mean": 1.0
+  },
+  "latency_ms": {
+    "answer_mean": 7641.123666670562,
+    "answer_p95": 7582.537300011609
+  },
+  "cases": [
+    {
+      "id": "eng083",
+      "question": "在FastAPI中，为接口文档里的路由标签补充描述性元信息时要通过哪个参数传入，而以流式方式逐行返回 JSON Lines 数据时响应应采用哪种内容类型？",
+      "answer": "## 回答\n\n**1. 标签描述性元信息通过 `openapi_tags` 参数传入**\n\n在 FastAPI 中，为接口文档中的路由标签（tags）补充描述性元信息时，需要把元数据传给 `openapi_tags` 参数 [fastapi-86bbec388e420543-0007]。该参数接收一个列表，列表中每个标签对应一个字典，字典可包含 [fastapi-86bbec388e420543-0006]：\n\n- `name`（**必填**）：字符串，与你在 *path operations* 和 `APIRouter` 的 `tags` 参数中使用的标签名一致；\n- `description`：字符串，标签的简短描述，支持 Markdown，会显示在文档 UI 中；\n- `externalDocs`：字典，用于描述外部文档，其中包含 `description`（简短描述）和 `url`（**必填**，外部文档链接）。\n\n补充说明：描述中可以使用 Markdown（例如加粗、斜体）[fastapi-86bbec388e420543-0007]；并且不必为你使用的所有标签都添加元数据 [fastapi-86bbec388e420543-0007]。而把路由归入某个标签，则是在路径操作（及 `APIRouter`）中使用 `tags` 参数 [fastapi-86bbec388e420543-0007]。\n\n**2. 流式返回 JSON Lines 时，响应内容类型为 `application/jsonl`**\n\nJSON Lines 是一种每行发送一个 JSON 对象的格式，此类响应的 content type 应为 `application/jsonl`（而不是 `application/json`）[fastapi-b51302c5f5b9f5a1-0001]。由于各 JSON 对象以换行分隔，其内容中不能包含字面换行符，但可以包含转义的换行（`\\n`），这属于 JSON 标准的一部分，通常框架会自动处理 [fastapi-b51302c5f5b9f5a1-0003]。\n\n另外，官方文档建议：若要流式输出 JSON Lines，可参照 “Stream JSON Lines” 教程；相比直接返回 `StreamingResponse`，推荐采用 “Stream Data” 中的写法，它更方便并在底层处理了取消（cancellation）[fastapi-9cba0eef06c231b7-0011]。",
+      "rewrite_queries": [
+        "在FastAPI中，为接口文档里的路由标签补充描述性元信息时要通过哪个参数传入",
+        "以流式方式逐行返回 JSON Lines 数据时响应应采用哪种内容类型"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-9cba0eef06c231b7-0011",
+        "fastapi-86bbec388e420543-0006",
+        "fastapi-86bbec388e420543-0007",
+        "fastapi-b51302c5f5b9f5a1-0003",
+        "fastapi-b51302c5f5b9f5a1-0001"
+      ],
+      "expected_source_ids": [
+        "fastapi-86bbec388e420543",
+        "fastapi-b51302c5f5b9f5a1"
+      ],
+      "retrieved_source_hit": true,
+      "fact_matches": [
+        true,
+        true
+      ],
+      "answer_point_coverage": 1.0,
+      "must_cite": true,
+      "citation_ids": [
+        "fastapi-86bbec388e420543-0007",
+        "fastapi-86bbec388e420543-0006",
+        "fastapi-b51302c5f5b9f5a1-0001",
+        "fastapi-b51302c5f5b9f5a1-0003",
+        "fastapi-9cba0eef06c231b7-0011"
+      ],
+      "valid_citation_ids": [
+        "fastapi-86bbec388e420543-0007",
+        "fastapi-86bbec388e420543-0006",
+        "fastapi-b51302c5f5b9f5a1-0001",
+        "fastapi-b51302c5f5b9f5a1-0003",
+        "fastapi-9cba0eef06c231b7-0011"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-86bbec388e420543-0007",
+        "fastapi-86bbec388e420543-0006",
+        "fastapi-b51302c5f5b9f5a1-0001",
+        "fastapi-b51302c5f5b9f5a1-0003",
+        "fastapi-9cba0eef06c231b7-0011"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 1.0,
+      "refusal_detected": false
+    },
+    {
+      "id": "eng093",
+      "question": "在FastAPI项目中，若要显式指定应用入口的位置，应在 pyproject.toml 中如何书写该配置项？若要为某个路径操作自定义响应状态码，则应向其装饰器传入哪个参数？",
+      "answer": "## 一、在 `pyproject.toml` 中显式指定应用入口\n\n在 `pyproject.toml` 中使用 `[tool.fastapi]` 表下的 `entrypoint` 配置项：\n\n```toml\n[tool.fastapi]\nentrypoint = \"main:app\"\n```\n\n这会告诉 `fastapi` 命令按如下方式导入应用：`from main import app` [chunk_id: fastapi-dad5c56e144ea799-0006] [chunk_id: fastapi-9648b44b90cf5c40-0010]\n\n如果应用对象位于包内（例如 `app/main.py`），则写成模块路径形式：\n\n```toml\n[tool.fastapi]\nentrypoint = \"app.main:app\"\n```\n\n等价于 `from app.main import app`，这样 `fastapi` 命令就知道去哪里找你的 app [chunk_id: fastapi-e4931039f2183e7f-0027]\n\n补充说明：`fastapi` CLI 默认会自动探测应用（假定是 `main.py` 中名为 `app` 的对象或少数几种变体），而上述配置用于显式指定 [chunk_id: fastapi-dad5c56e144ea799-0006]。也可以每次在命令行传路径（如 `fastapi dev app/main.py`），但需要每次记住传正确的路径 [chunk_id: fastapi-e4931039f2183e7f-0027]。\n\n## 二、自定义响应状态码的参数\n\n向路径操作装饰器（`@app.get()`、`@app.post()`、`@app.put()`、`@app.delete()` 等）传入 **`status_code`** 参数 [chunk_id: fastapi-b52626fc409fea44-0000]\n\n要点：\n\n- `status_code` 是**装饰器方法**（`get`、`post` 等）的参数，而不是路径操作函数的参数 [chunk_id: fastapi-b52626fc409fea44-0000] [chunk_id: fastapi-17a181a357600706-0000]\n- 它接收一个表示 HTTP 状态码的数字（如 `404`）；也可以接收 `IntEnum`，例如 Python 的 `http.HTTPStatus` [chunk_id: fastapi-b52626fc409fea44-0000] [chunk_id: fastapi-17a181a357600706-0000]\n- 若记不住数字含义，可使用 `status` 中的快捷常量 [chunk_id: fastapi-17a181a357600706-0000]\n- 该状态码会用于响应，并被添加到 OpenAPI schema 中 [chunk_id: fastapi-17a181a357600706-0000]",
+      "rewrite_queries": [
+        "在FastAPI项目中，若要显式指定应用入口的位置，应在 pyproject.toml 中如何书写该配置项",
+        "若要为某个路径操作自定义响应状态码，则应向其装饰器传入哪个参数"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-b52626fc409fea44-0000",
+        "fastapi-9648b44b90cf5c40-0010",
+        "fastapi-dad5c56e144ea799-0006",
+        "fastapi-e4931039f2183e7f-0027",
+        "fastapi-17a181a357600706-0000"
+      ],
+      "expected_source_ids": [
+        "fastapi-17a181a357600706",
+        "fastapi-dad5c56e144ea799"
+      ],
+      "retrieved_source_hit": true,
+      "fact_matches": [
+        true,
+        true
+      ],
+      "answer_point_coverage": 1.0,
+      "must_cite": true,
+      "citation_ids": [
+        "fastapi-dad5c56e144ea799-0006",
+        "fastapi-9648b44b90cf5c40-0010",
+        "fastapi-e4931039f2183e7f-0027",
+        "fastapi-b52626fc409fea44-0000",
+        "fastapi-17a181a357600706-0000"
+      ],
+      "valid_citation_ids": [
+        "fastapi-dad5c56e144ea799-0006",
+        "fastapi-9648b44b90cf5c40-0010",
+        "fastapi-e4931039f2183e7f-0027",
+        "fastapi-b52626fc409fea44-0000",
+        "fastapi-17a181a357600706-0000"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-dad5c56e144ea799-0006",
+        "fastapi-9648b44b90cf5c40-0010",
+        "fastapi-e4931039f2183e7f-0027",
+        "fastapi-b52626fc409fea44-0000",
+        "fastapi-17a181a357600706-0000"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 1.0,
+      "refusal_detected": false
+    },
+    {
+      "id": "eng107",
+      "question": "在 FastAPI 的路径操作函数中声明 Response 类型参数后，框架会从该临时响应对象中提取什么内容并放入最终响应？",
+      "answer": "## 结论\n\n在路径操作函数中声明 `Response` 类型的参数后，你可以在这个**临时（temporary）响应对象**上设置 cookies、headers 和状态码；FastAPI 会从这个临时响应中提取 **cookies、headers 和 status code（状态码）** 这三类内容，并把它们放入最终响应中 [fastapi-ae99fa6bc737c809-0000] [fastapi-a83714d887ac00da-0000] [fastapi-dbf0ee86e2a6591a-0002]。\n\n## 具体说明\n\n- **Cookies 场景**：在临时响应对象上设置 cookies 后，FastAPI 用它来提取 cookies（同时也包括 headers 和 status code），放入最终响应 [fastapi-ae99fa6bc737c809-0000]。\n- **Headers 场景**：在临时响应对象上设置 headers 后，FastAPI 用它来提取 headers（同时也包括 cookies 和 status code），放入最终响应 [fastapi-a83714d887ac00da-0000]。\n- **状态码场景**：在临时响应对象上设置 `status_code` 后，FastAPI 用它来提取 status code（同时也包括 cookies 和 headers），放入最终响应 [fastapi-dbf0ee86e2a6591a-0001] [fastapi-dbf0ee86e2a6591a-0002]。\n\n## 与返回值的关系\n\n最终响应的**内容（body）**仍然来自你正常返回的对象（如 `dict`、数据库模型等）；如果声明了 `response_model`，它依然会被用于过滤和转换你返回的对象，最终响应即为「返回值经 `response_model` 过滤后的内容」+「从临时响应提取的 cookies / headers / status code」 [fastapi-ae99fa6bc737c809-0000] [fastapi-a83714d887ac00da-0000] [fastapi-dbf0ee86e2a6591a-0002]。\n\n## 补充\n\n`Response` 参数也可以在依赖项（dependencies）中声明并设置状态码，但要注意**最后被设置的那个会生效（last one to be set will win）** [fastapi-dbf0ee86e2a6591a-0002]。",
+      "rewrite_queries": [
+        "在 FastAPI 的路径操作函数中声明 Response 类型参数后，框架会从该临时响应对象中提取什么内容并放入最终响应？"
+      ],
+      "retrieved_chunk_ids": [
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-dbf0ee86e2a6591a-0002",
+        "fastapi-9cba0eef06c231b7-0001",
+        "fastapi-dbf0ee86e2a6591a-0001"
+      ],
+      "expected_source_ids": [
+        "fastapi-ae99fa6bc737c809"
+      ],
+      "retrieved_source_hit": true,
+      "fact_matches": [
+        true,
+        true,
+        true
+      ],
+      "answer_point_coverage": 1.0,
+      "must_cite": true,
+      "citation_ids": [
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-dbf0ee86e2a6591a-0002",
+        "fastapi-dbf0ee86e2a6591a-0001"
+      ],
+      "valid_citation_ids": [
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-dbf0ee86e2a6591a-0002",
+        "fastapi-dbf0ee86e2a6591a-0001"
+      ],
+      "retrieved_citation_ids": [
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-dbf0ee86e2a6591a-0002",
+        "fastapi-dbf0ee86e2a6591a-0001"
+      ],
+      "citation_present": true,
+      "citation_precision": 1.0,
+      "citation_source_recall": 1.0,
+      "refusal_detected": false
+    }
+  ]
+}

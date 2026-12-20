@@ -203,3 +203,9 @@ python -m evidencebase evaluate-retrieval --rewrite decompose --with-rerank --qu
 本地 .env 和 Compose 使用 QWEN_CHAT_MODEL=qwen4-max、QWEN_CHAT_FALLBACK_MODEL=glm-5.4。正常请求只用首选模型。模型不存在、额度用尽、限流或常见服务端故障时，OpenAI SDK 的重试结束后，QwenChatProvider 在本次请求内改用备用模型一次并记录告警。账户欠费 Arrearage、密钥无效和一般参数错误直接返回。下次请求仍优先主模型。备用也失败时向调用方返回错误。留空备用变量可关闭切换。
 
 免费额度由百炼控制台管理，请保持两个模型的“免费额度用尽即停”开启。程序不查询实时余额，不更改计费选项。Embedding 和 Rerank 依旧需要各自可用的专用模型。独立 Ragas 脚本固定使用主模型，避免混用评审。修改 .env 后用 docker compose up -d --force-recreate api ui 重新载入配置。离线验证可运行 python -m pytest tests/test_chat_fallback.py -q。
+
+### Phase 31 账户恢复后复测
+
+[三题在线报告](../experiments/answer_eval/phase31_decompose.json) 使用 v2 的 eng083、eng093、eng107，策略 decompose + rerank，主模型 qwen4-max。三题分别命中 2/2、2/2、3/3 个短语要点，均未触发拒答检测。每题召回块及顺序与上轮检索报告一致，14 个题内去重引用均来自各自的召回列表。此前拒答的 eng083 此次给出了 openapi_tags 和 application/jsonl。Docker API 另测该题返回两个子问及相同五个块。
+
+本次抽查仅确认链路恢复，生成模型和策略均有变化，无法单独归因。三个样本不适合估算尾延迟，报告中的 answer_p95 沿用旧版向下取整实现，本轮不用于性能判断。备用 glm-5.4 用项目默认参数独立调用成功，显式关闭思考会被拒绝。向量化与重排也均恢复。未核实实际账单扣费。
