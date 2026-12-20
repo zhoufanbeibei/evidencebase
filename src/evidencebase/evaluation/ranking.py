@@ -2,6 +2,10 @@ from math import log2
 from statistics import mean
 
 
+def canonical_sources(ids, aliases):
+    return [aliases.get(key, key) for key in ids]
+
+
 def source_scores(ids, expected, k):
     """Score first occurrences at original chunk ranks. Empty labels need refusal evaluation."""
     if not expected:

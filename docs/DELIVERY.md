@@ -122,3 +122,41 @@ $env:RAGAS_DO_NOT_TRACK="true"
 ```
 
 如已有该隔离环境，跳过建环境和安装步骤。
+
+## 30 第三轮：v2 候选标注与审核
+
+[开发集 v2](../data/eval/engineering_dev_v2.jsonl) 保留 160 题及原 ID，仅修订下列三题。v1 和 40 道留出题不变，未运行留出集。v2 未经人工验收，不作正式冻结。
+
+- eng083 限定逐行 JSON Lines，与 eng093 均归入 compound 并列双问。facts 外层逐项计分，内层任一同义短语命中即可。明确写出的 application/jsonl 保留斜杠。旧题仍沿用原短语规则。
+- eng093 的 alternatives 以必需文档 ID 为键，值为替代证据块 ID 列表。检查每块包含原文锚点后，同题中该文档映射回对应来源组。主来源和替代来源同时出现也只计一次。按文档计分仍可能命中无关块。
+- eng107 独立检查 cookie、响应头和状态码。answer_points 在这三题中保留为原文验证锚点。短语匹配无法判断否定、编造或语义完整性。
+
+[检索复跑](../experiments/ranking/engineering_v2.json) 使用上一轮相同参数。140 道可回答题中，三种方法与 v1 相比均只有 eng093 的命中状态改变，属于标注修订。新旧版本之间不计算算法收益。
+
+| Top-5 | Hit | 平均来源召回 | 全部命中 | MRR | nDCG |
+|---|---:|---:|---:|---:|---:|
+| Dense | 131/140 | 80.36% | 94/140 | 0.8051 | 0.7513 |
+| Hybrid | 126/140 | 76.07% | 87/140 | 0.7632 | 0.7052 |
+| 重排 | 131/140 | 80.36% | 94/140 | 0.8824 | 0.7975 |
+
+[固定候选分析](../experiments/ranking/audit_v2.json) 同池前五 MRR 0.7575，重排后 0.8824。46 题仍缺 52 个标注来源，均未进入候选池。[三题 Hybrid 真实问答](../experiments/answer_eval/revised_v2.json) 中 eng083 拒答，事实命中 0/2，eng093 为 2/2，eng107 为 3/3。原回答修正引用解析后重计，支持带 chunk_id 前缀的引用，排除行内代码中的类型下标。引用 ID 合法不保证内容有依据。
+
+### 人工审核操作
+
+项目根目录激活 evidencebase 后运行。第一组离线，表格仅保存在本机，已有同名文件时请换文件名以保护审核记录。
+
+```powershell
+python -m pytest -q
+python -m evidencebase.evaluation.rerank_audit experiments/ranking/engineering_v2.json data/chunks/engineering.jsonl experiments/ranking/outputs/check_v2.json
+python scripts/review_dev.py experiments/ranking/outputs/review_copy.csv
+```
+
+Excel 打开 CSV，先检查前三题，再看候选缺失题，最后核对负例是否确实缺少证据。逐项对照问题、原文、要点及来源。把“待审”改成“通过”“修改”或“剔除”，在建议修改列填写理由、替代证据块 ID 或准确表述。建议另存为 xlsx。表格不自动修改题库。审核后逐条应用修改，校验来源隔离并重新评估，再冻结正式版本。
+
+以下命令调用千问，结果另存。问答为重新生成，可能波动。
+
+```powershell
+python -m evidencebase evaluate-retrieval --with-rerank --questions data/eval/engineering_dev_v2.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --output experiments/ranking/outputs/v2.json
+python -c "import json,pathlib; p=pathlib.Path('data/eval/engineering_dev_v2.jsonl'); pathlib.Path('data/index/revised.jsonl').write_text('\n'.join(s for s in p.read_text('utf8').splitlines() if json.loads(s)['id'] in ('eng083','eng093','eng107')),encoding='utf8')"
+python -m evidencebase evaluate-answers --questions data/index/revised.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --strategy hybrid --output experiments/answer_eval/outputs/revised_v2.json
+```

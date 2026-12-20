@@ -5,7 +5,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from evidencebase.evaluation.ranking import source_scores, summarize
+from evidencebase.evaluation.ranking import canonical_sources, source_scores, summarize
 
 
 def audit(report, sources):
@@ -19,8 +19,9 @@ def audit(report, sources):
         ranked = case["rerank_chunks"]
         if not set(ranked) <= set(pool):
             raise ValueError(f"{case['id']}: result outside candidate pool")
-        before = [sources[key] for key in pool]
-        after = {sources[key] for key in ranked[:k]}
+        aliases = case.get("source_aliases", {})
+        before = canonical_sources((sources[key] for key in pool), aliases)
+        after = set(canonical_sources((sources[key] for key in ranked[:k]), aliases))
         control.append(source_scores(before, expected, k))
         delta = len(expected & after) - len(expected.intersection(before[:k]))
         changes["gain" if delta > 0 else "loss" if delta < 0 else "same"] += 1

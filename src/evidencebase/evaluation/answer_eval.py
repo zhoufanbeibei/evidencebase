@@ -5,6 +5,7 @@ import re
 import time
 from pathlib import Path
 
+from evidencebase.evaluation.ranking import canonical_sources
 from evidencebase.evaluation.retrieval_eval import load_questions, validate_labels
 from evidencebase.generation import QwenChatProvider
 from evidencebase.ingestion.pipeline import load_chunks
@@ -13,11 +14,12 @@ from evidencebase.query import build_context
 from evidencebase.query_rewriting import RewriteStrategy
 
 
-_CITATION_PATTERN = re.compile(r"\[([A-Za-z0-9][A-Za-z0-9_-]*)\]")
+_CITATION_PATTERN = re.compile(r"\[(?:chunk_id:\s*)?([A-Za-z0-9][A-Za-z0-9_-]*)\]")
 _POINT_SPLIT_PATTERN = re.compile(r"\s*(?:/|、|或|或者|\bor\b)\s*", re.IGNORECASE)
 
 
 def extract_citation_ids(answer: str) -> list[str]:
+    answer = re.sub(r"`[^`\n]*`", "", answer)
     return list(dict.fromkeys(_CITATION_PATTERN.findall(answer)))
 
 
@@ -36,15 +38,16 @@ def resolve_citation_ids(answer: str, hits: list[dict]) -> list[str]:
 
 
 def answer_point_coverage(answer: str, answer_points: list[str]) -> float:
-    if not answer_points:
-        return 1.0
-    normalized_answer = _normalize(answer)
-    matched = 0
-    for point in answer_points:
-        alternatives = _POINT_SPLIT_PATTERN.split(point)
-        if any(_normalize(item) in normalized_answer for item in alternatives if item):
-            matched += 1
-    return matched / len(answer_points)
+    matched = fact_matches(answer, {"answer_points": answer_points})
+    return sum(matched) / len(matched) if matched else 1.0
+
+
+def fact_matches(answer, question):
+    groups = question.get("facts")
+    if groups is None:
+        groups = [_POINT_SPLIT_PATTERN.split(p) for p in question.get("answer_points", [])]
+    text = _normalize(answer)
+    return [any(_normalize(t) in text for t in group if t.strip()) for group in groups]
 
 
 class QwenAnswerJudge:
@@ -98,7 +101,7 @@ def evaluate_answers(
 ) -> dict:
     questions = load_questions(questions_path)
     chunks = load_chunks(chunks_path)
-    validate_labels(questions, chunks)
+    mappings = validate_labels(questions, chunks)
     chunk_documents = {
         chunk["chunk_id"]: chunk["document_id"]
         for chunk in chunks
@@ -144,10 +147,9 @@ def evaluate_answers(
             chunk_documents[citation_id]
             for citation_id in valid_citations
         }
-        point_coverage = answer_point_coverage(
-            answer,
-            question.get("answer_points", []),
-        )
+        aliases = mappings[question["id"]]
+        cited_documents = set(canonical_sources(cited_documents, aliases))
+        matched = fact_matches(answer, question)
         case = {
             "id": question["id"],
             "question": question["question"],
@@ -155,8 +157,9 @@ def evaluate_answers(
             "rewrite_queries": queries,
             "retrieved_chunk_ids": retrieved_chunk_ids,
             "expected_source_ids": sorted(expected_documents),
-            "retrieved_source_hit": bool(retrieved_documents & expected_documents),
-            "answer_point_coverage": point_coverage,
+            "retrieved_source_hit": bool(retrieved_documents & expected_documents.union(aliases)),
+            "fact_matches": matched,
+            "answer_point_coverage": sum(matched) / len(matched) if matched else 1.0,
             "must_cite": bool(question.get("must_cite", False)),
             "citation_ids": citation_ids,
             "valid_citation_ids": valid_citations,
@@ -176,7 +179,7 @@ def evaluate_answers(
                 question=question["question"],
                 answer=answer,
                 context=build_context(hits),
-                answer_points=question.get("answer_points", []),
+                answer_points=[g[0] for g in question["facts"]] if "facts" in question else question.get("answer_points", []),
             )
         cases.append(case)
 
@@ -210,7 +213,7 @@ def evaluate_backend_answers(
     """Compare answer quality for graph backends using the same labeled questions."""
     questions = load_questions(questions_path)
     chunks = load_chunks(chunks_path)
-    validate_labels(questions, chunks)
+    mappings = validate_labels(questions, chunks)
     chunk_documents = {chunk["chunk_id"]: chunk["document_id"] for chunk in chunks}
     reports = {}
     for name, backend in backends.items():
@@ -229,6 +232,9 @@ def evaluate_backend_answers(
             retrieved_ids = [item["entity"]["chunk_id"] for item in hits]
             cited_documents = {chunk_documents[item] for item in valid_citations}
             expected = set(question["expected_source_ids"])
+            aliases = mappings[question["id"]]
+            cited_documents = set(canonical_sources(cited_documents, aliases))
+            matched = fact_matches(answer, question)
             cases.append(
                 {
                     "id": question["id"],
@@ -237,11 +243,10 @@ def evaluate_backend_answers(
                     "must_cite": bool(question.get("must_cite")),
                     "retrieved_chunk_ids": retrieved_ids,
                     "retrieved_source_hit": bool(
-                        {item["entity"]["document_id"] for item in hits} & expected
+                        {item["entity"]["document_id"] for item in hits} & expected.union(aliases)
                     ),
-                    "answer_point_coverage": answer_point_coverage(
-                        answer, question.get("answer_points", [])
-                    ),
+                    "fact_matches": matched,
+                    "answer_point_coverage": sum(matched) / len(matched) if matched else 1.0,
                     "citation_present": bool(citation_ids),
                     "citation_precision": _ratio(len(valid_citations), len(citation_ids)),
                     "citation_source_recall": _ratio(
