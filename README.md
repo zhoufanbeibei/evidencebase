@@ -6,7 +6,9 @@ EvidenceBase 是一个面向 AI 工程资料的深度 RAG 学习与实践项目�
 
 ## 首次运行（Windows PowerShell）
 
-Compose 中 Streamlit 经 FastAPI 的 `/ask` 发起问答，由 API 独占 Milvus Lite。若要通过本地 CLI 更新或查询同一个向量库，先运行 `docker compose stop ui api`，完成后运行 `docker compose start api ui`。不要手动删除 LOCK 文件。单独启动 Streamlit 时可设置 `$env:EVIDENCEBASE_API_URL="http://127.0.0.1:8001"` 复用正在运行的 API。
+运行 `docker compose up -d --build api ui` 后打开 [资料管理](http://127.0.0.1:8502)，在侧栏选择「资料管理」，导入一份可发送给模型的资料。切回「知识问答」并选择「个人资料库」。个人库由单个 Streamlit 进程维护和查询，独立于评测库。详见[管理与恢复说明](docs/DELIVERY.md#phase-331-个人资料管理)。
+
+Compose 中实验库由 Streamlit 经 FastAPI 的 `/ask` 发起问答，由 API 独占 Milvus Lite。若要通过本地 CLI 更新或查询同一个向量库，先运行 `docker compose stop ui api`，完成后运行 `docker compose start api ui`。不要手动删除 LOCK 文件。单独启动 Streamlit 时可设置 `$env:EVIDENCEBASE_API_URL="http://127.0.0.1:8001"` 复用正在运行的 API。
 
 在仓库根目录操作。已有环境可直接激活。保留现有 .env，在系统变量或 .env 设置 DASHSCOPE_API_KEY 并确认模型访问权限。sync 和问答会调用付费 API。以下初始化仅针对全新演示库。
 

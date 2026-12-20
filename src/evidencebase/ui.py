@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import time
+from contextlib import nullcontext
 import json
 import sqlite3
 import os
 import requests
 
 from evidencebase.explorer import explore
+from evidencebase.library import LOCK, Library
+from evidencebase.library_ui import manage
 from pathlib import Path
 
 import streamlit as st
@@ -80,6 +83,16 @@ def main() -> None:
     st.title("EvidenceBase")
     st.caption("可追溯的本地 RAG 与 Graph RAG 实验台")
 
+    page = st.sidebar.radio("工作区", ["知识问答", "资料管理", "资料浏览", "关键词调试", "图谱探索", "实验对照", "请求监控"])
+    lib = Library("data/index/personal-docker" if os.getenv("EVIDENCEBASE_API_URL") else "data/index/personal")
+    if page == "资料管理":
+        manage(lib)
+        return
+    personal = st.sidebar.radio("知识库", ["实验库", "个人资料库"]) == "个人资料库"
+    if personal and page not in ("实验对照", "请求监控") and (lib.pending() or not lib.documents()):
+        st.info("请先在资料管理中导入文档或恢复同步。")
+        return
+
     with st.sidebar:
         st.header("检索配置")
         strategy = st.selectbox(
@@ -104,13 +117,16 @@ def main() -> None:
         context_bytes = None
         if st.checkbox("压缩证据上下文"):
             context_bytes = st.number_input("证据预算（UTF-8 字节）", min_value=256, value=4096)
-        uri = st.text_input("Milvus Lite 路径", "data/evidencebase_milvus.db")
-        chunks = st.text_input("文本块路径", "data/chunks/initial.jsonl")
-        graph_db = st.text_input("图谱路径", "data/graph/evidencebase_graph.db")
-        collection = st.text_input("Collection", "evidencebase_chunks")
+        if personal:
+            uri, chunks, graph_db = map(str, (lib.uri, lib.chunks, lib.graph))
+            collection = "personal"
+        else:
+            uri = st.text_input("Milvus Lite 路径", "data/evidencebase_milvus.db")
+            chunks = st.text_input("文本块路径", "data/chunks/initial.jsonl")
+            graph_db = st.text_input("图谱路径", "data/graph/evidencebase_graph.db")
+            collection = st.text_input("Collection", "evidencebase_chunks")
         show_dashboard = st.checkbox("显示请求和实验概览", value=True)
 
-    page = st.sidebar.radio("工作区", ["知识问答", "资料浏览", "关键词调试", "图谱探索", "实验对照", "请求监控"])
     if page == "请求监控":
         _render_dashboard()
         return
@@ -136,7 +152,7 @@ def main() -> None:
     started = time.perf_counter()
     trace = {}
     api_url = os.getenv("EVIDENCEBASE_API_URL")
-    if api_url:
+    if api_url and not personal:
         try:
             response = requests.post(
                 api_url.rstrip("/") + "/ask",
@@ -160,19 +176,22 @@ def main() -> None:
         answer, hits, queries = result["answer"], result["hits"], result["retrieval_queries"]
     else:
         try:
-            answer, hits, queries = answer_question_with_trace(
-                context_bytes=context_bytes, trace=trace,
-                question=question.strip(),
-                document_id=document_id,
-                uri=Path(uri),
-                collection_name=collection,
-                limit=limit,
-                strategy=strategy,
-                chunks_path=Path(chunks),
-                graph_db=Path(graph_db),
-                candidate_limit=candidate_limit,
-                rewrite_strategy=rewrite,
-            )
+            with LOCK if personal else nullcontext():
+                if personal and (lib.pending() or not lib.documents()):
+                    raise ValueError("资料库已变化，请检查同步状态。")
+                answer, hits, queries = answer_question_with_trace(
+                    context_bytes=context_bytes, trace=trace,
+                    question=question.strip(),
+                    document_id=document_id,
+                    uri=Path(uri),
+                    collection_name=collection,
+                    limit=limit,
+                    strategy=strategy,
+                    chunks_path=Path(chunks),
+                    graph_db=Path(graph_db),
+                    candidate_limit=candidate_limit,
+                    rewrite_strategy=rewrite,
+                )
         except (OSError, ValueError, RuntimeError) as error:
             request_logger.record(
                 question.strip(), strategy, rewrite,

@@ -340,3 +340,23 @@ python -m evidencebase.audit --state data/index/engineering.json --neo4j --light
 本轮隔离实测从 3 份单块文档开始，新增、修改、删除、保留各 1 份，再移除 Milvus 的 d-0000、改写 b-0000、插入 orphan 并篡改 Neo4j 的保留块。首次检查耗时 73.03 ms，写入为零。修复含复检耗时 46905.41 ms，Milvus 补写 2 块并删除 1 块，Neo4j 修正 4 个块节点，LightRAG 删除 2 个版本并写入 2 个版本。再运行耗时 67.26 ms，各端零写入。最后清空并从新进程复核通过。计时包含本机临时 Bolt 转发开销，不外推全库性能。
 
 本次成功实验本地向量用量为初建 17、变更 13、修复 13 Token。图谱抽取 5 次，用量见 JSON。LightRAG 删除时观察到对保留块重新抽取，服务未返回完整用量，记为 null。未计其他复测和中断请求。复测曾因 Milvus Lite 空闲心跳过密收到 too_many_pings，关闭空闲心跳后通过 70 秒空闲读和整轮实验。重开数据库后审计会先加载现有集合。
+
+### Phase 33.1 个人资料管理
+
+单人本地使用，端口仅绑定回环地址。网页不开放新的文件写入 API。实验库问答沿用 API，个人库由一个 Streamlit 进程串行维护并查询。不要同时从 CLI 或其他进程操作个人库。Compose 使用 data/index/personal-docker，单独启动且未设置 EVIDENCEBASE_API_URL 时使用 data/index/personal。设置 API 地址的本机进程也会选 personal-docker，请不要混用不同系统的绝对路径。备份前停止 UI，完整复制个人库目录。
+
+1. 在侧栏选择「资料管理」。支持 MD、UTF-8 TXT、HTML、带文字层的 PDF、DOCX 和 PY，每次一个文件，最大 10 MiB。文档内容会发给配置的模型进行向量化及图谱抽取，问答会使用模型并记录问题。请勿上传敏感资料。
+2. 选择「导入文档」，完成后检查版本和块数。文件名区分大小写，同名需确认覆盖。内容相同的文件共用本地副本。增量同步按清单检查变化。任务按阶段展示，最近 30 条保留状态、耗时、版本或错误类型。
+3. 在「知识问答」选择「个人资料库」，也可切换资料浏览、关键词调试或图谱探索。删除需选择文件并确认，成功后移除本地索引和不再引用的上传副本。不会删除电脑上的原文件、历史提问或模型服务记录。
+4. 「检查服务」探测 API、SQLite 和向量文件存在性。「只读审计」进一步读取 Milvus 并比对本地快照。先核对差异，再确认「修复并复检」。当本地库已清空时修复会清空所选托管副本。
+5. 可选副本默认关闭。只有配置 PERSONAL_NEO4J_URI、PERSONAL_NEO4J_PASSWORD（可选 PERSONAL_NEO4J_USER）或 PERSONAL_LIGHTRAG_URL（可选 PERSONAL_LIGHTRAG_KEY）才在页面提供相应选项。仅使用个人库专用空目标，沿用 32.2 约束。修改环境后重建 UI 容器。外部同步由显式修复触发，导入或删除不会自动推送到外部。
+6. 若同步中断，下一份清单 next.jsonl 会保留。先排查网络、模型余额或磁盘空间，再刷新并选「恢复同步」。恢复前暂停个人库问答和其他变更。不要手动删除锁和恢复日志。任务在前台执行，进程退出后不会自动重试。
+
+验收使用以下命令。第二条需要已构建的 Compose UI 镜像和可用的模型配置，在独立容器临时目录中运行，不挂载个人资料。它会调用真实模型。
+
+```powershell
+python -m pytest -q
+docker run --rm --env-file .env -e DASHSCOPE_API_KEY -v "${PWD}/scripts/check_library.py:/tmp/check_library.py:ro" evidencebase-ui:latest python /tmp/check_library.py
+```
+
+隔离实验先导入 SQLite 笔记，再同名改为 PostgreSQL。问答命中新正文。人为删除一条向量后只读审计报告差异，修复复检通过。删除文档后空库审计通过。另用两个独立容器挂载同一 D 盘测试目录，第一个写入版本 1，第二个重开审计、删除并审计版本 2，均成功。该实验验证操作流程，不改变检索评估基线。网页外部副本未连接正式服务。
