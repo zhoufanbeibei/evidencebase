@@ -1,0 +1,59 @@
+{
+  "phase": "32.2",
+  "script": "scripts/check_external.py",
+  "scope": "isolated single-document lifecycle, not retrieval quality",
+  "neo4j": {
+    "version": "5.26-community",
+    "changes": [
+      "mentions",
+      "relations",
+      "entities",
+      "chunks"
+    ],
+    "initial": [
+      2,
+      1,
+      2,
+      1
+    ],
+    "unchanged": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rollback_text": "LegacyAlpha uses Redis.",
+    "retry": [
+      2,
+      2,
+      2,
+      1
+    ],
+    "retry_text": "CurrentBeta uses Redis.",
+    "delete": [
+      2,
+      1,
+      2,
+      1
+    ],
+    "remaining_nodes": 0
+  },
+  "lightrag": {
+    "version": "1.5.8",
+    "mode": "naive",
+    "initial_inserts": 1,
+    "unchanged_inserts": 0,
+    "unchanged_deletes": 0,
+    "after_interrupted_replace_documents": 0,
+    "retry_inserts": 1,
+    "queries": [
+      "LegacyAlpha",
+      "CurrentBeta"
+    ],
+    "both_return_current_text": true,
+    "legacy_content_hits": 0,
+    "remaining_documents": 0,
+    "remaining_graph_nodes": 0,
+    "remaining_graph_edges": 0
+  }
+}

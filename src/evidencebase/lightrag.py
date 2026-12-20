@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,18 @@ from urllib.request import Request
 from urllib.request import urlopen
 
 from evidencebase.ingestion.pipeline import load_chunks
+
+
+def managed_documents(chunks):
+    grouped = {}
+    for row in sorted(chunks, key=lambda r: r.get("chunk_index", 0)):
+        grouped.setdefault(row["document_id"], []).append(row["text"])
+    wanted = {}
+    for key, parts in grouped.items():
+        text = f"EvidenceBase document {key}\n\n" + "\n\n".join(parts)
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        wanted[f"eb32-{digest}.md"] = (key, text)
+    return wanted
 
 
 class LightRAGHttpIndex:
@@ -71,6 +84,8 @@ def _reference_to_hit(reference: dict, index: int, chunks: list[dict]) -> dict:
         content = "\n\n".join(str(item) for item in content)
     document_id = _match_document_id(str(content), file_path, chunks)
     reference_id = str(reference.get("reference_id") or "")
+    if file_path.startswith("eb32-"):
+        chunks = [row for row in chunks if row["document_id"] == document_id]
     chunk_id = _match_chunk_id(content=str(content), chunks=chunks)
     if not chunk_id:
         chunk_id = reference_id or f"lightrag-{index}"
@@ -89,6 +104,8 @@ def _reference_to_hit(reference: dict, index: int, chunks: list[dict]) -> dict:
 
 
 def _match_document_id(content: str, file_path: str, chunks: list[dict]) -> str:
+    if file_path.startswith("eb32-"):
+        return managed_documents(chunks).get(file_path, (Path(file_path).stem, ""))[0]
     if file_path:
         path_id = Path(file_path).stem
         for chunk in chunks:

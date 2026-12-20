@@ -302,3 +302,21 @@ python scripts/check_lifecycle.py experiments/lifecycle/outputs/local.json
 | 清空测试库 | 0 | 2 | 0 | 0 | 44.89 |
 
 成功步骤合计 340 个向量 Token，图谱抽取估价约 0.0242 元。未计故障注入中断的请求、查询探针和其他轮次。仅用于验证生命周期，不代表 207 文档吞吐。图谱沿用每文档前 12000 字符抽取。未接入 Neo4j 与 LightRAG 的外部副本同步。本轮管理入口是 CLI，网页资料管理和人工验收留至后续。
+
+### Phase 32.2 外部副本增量同步
+
+在 Phase 32.1 本地同步成功后，使用同一批完整 JSONL 与 SQLite 图谱。一次只允许一个写入者。首次使用空的专用数据库和工作目录，每套资料独占一对目标。先配置 NEO4J_URI、NEO4J_USERNAME、NEO4J_PASSWORD、NEO4J_DATABASE、LIGHTRAG_URL，按需设置 LIGHTRAG_API_KEY。LightRAG 服务需关闭回答缓存（ENABLE_LLM_CACHE=false）。Neo4j 驱动使用项目的 graph 可选依赖。
+
+```powershell
+python -m evidencebase.external --graph-db <SQLite文件> --chunks <完整JSONL文件> --neo4j --lightrag
+```
+
+请用实际路径替换尖括号及其中的文字。可只选一个后端。先校验两份输入的块数量、ID、正文和元数据。目标中缺失于本地快照的托管数据会被删除。空快照需显式加 --allow-empty。拒绝无 eb_owner=eb32 标记的 Neo4j 节点和非托管文件名的 LightRAG 文档。标记不区分资料集，请勿指向另一套托管库。历史导入库请保留，另建空库同步后再切换。
+
+- Neo4j 在一个事务中读取全图，按节点和边的属性差异写入。输出为各类新增、修改、删除操作数，换边计删除与新增两次。
+- LightRAG 按文档 ID 和有序块正文计算版本，核对文件名及处理状态。更新先删旧版再写新版，轮询每步最多 300 秒。中断期间可能暂缺文档。排除服务错误后重跑同一命令，已完成的版本跳过，failed 文档删除后重建。持续 pending 需检查服务端处理队列。
+- 两端独立提交，先 Neo4j 后 LightRAG。任一失败命令以非零退出，已提交的后端不会跨库回滚。检查同步后再次运行应全部为零。LightRAG 自行分块和抽取，文档版本一致不保证图谱逐边一致。
+
+[实测记录](../experiments/lifecycle/external.json) 使用单文档，涵盖初建、原样重跑、更新中断、重跑恢复、清空。Neo4j 回滚后旧正文可读。LightRAG 中断后为 0 份，恢复后用新旧关键词检索均得到新版正文，未见旧证据。该实验不衡量问答准确率或全库吞吐。
+
+复测使用两个仅监听回环的空白临时服务，Neo4j 5.26 无认证 Bolt 17688，LightRAG 1.5.8 无认证 HTTP 19621，关闭回答缓存并配置可用的生成和向量模型。运行 `python scripts/check_external.py`，会调用真实模型并删除测试资料。常规离线回归使用 `python -m pytest -q`。
