@@ -11,6 +11,7 @@ class QwenReranker:
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
         self.model = model
+        self.last_tokens: int | None = None
 
     @classmethod
     def from_env(cls) -> "QwenReranker":
@@ -26,6 +27,7 @@ class QwenReranker:
         return cls(api_key, base_url, model)
 
     def rerank(self, query: str, results: list[dict], top_n: int) -> list[dict]:
+        self.last_tokens = None
         if not results:
             return []
 
@@ -47,6 +49,7 @@ class QwenReranker:
         )
         response.raise_for_status()
         payload = response.json()
+        self.last_tokens = (payload.get("usage") or {}).get("total_tokens")
         ranked = []
         for rank, item in enumerate(payload.get("results", []), start=1):
             result = dict(results[item["index"]])

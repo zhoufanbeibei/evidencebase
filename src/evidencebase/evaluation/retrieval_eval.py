@@ -95,7 +95,9 @@ def evaluate_retrieval(
         rewrite_latency.append((time.perf_counter() - rewrite_started) * 1000)
 
     flat_queries = [query for queries in query_sets for query in queries]
+    embedding_started = time.perf_counter()
     flat_embeddings = provider.embed_documents(flat_queries)
+    embedding_ms = (time.perf_counter() - embedding_started) * 1000
     reranker = QwenReranker.from_env() if with_rerank else None
 
     cases = []
@@ -195,6 +197,8 @@ def evaluate_retrieval(
                 top_n=top_k,
             )
             rerank_latency.append((time.perf_counter() - rerank_started) * 1000)
+            case["candidate_chunks"] = [item["entity"]["chunk_id"] for item in candidates]
+            case["rerank_tokens"] = reranker.last_tokens
             rerank_hit = _hit_expected_source(rerank_results, expected)
             rerank_hits += int(rerank_hit)
             case["rerank_hit"] = rerank_hit
@@ -222,7 +226,9 @@ def evaluate_retrieval(
             "query_count_total": sum(len(queries) for queries in query_sets),
             "query_count_mean": sum(len(queries) for queries in query_sets) / count,
         },
+        "usage": {"embedding_tokens": provider.total_tokens},
         "latency_ms": {
+            "embedding_batch_total": embedding_ms,
             "dense_mean": sum(dense_latency) / count,
             "hybrid_mean": sum(hybrid_latency) / count,
             "dense_p95": _p95(dense_latency),
@@ -233,7 +239,10 @@ def evaluate_retrieval(
         "cases": cases,
     }
     if reranker is not None:
+        tokens = [case["rerank_tokens"] for case in cases]
+        report["usage"]["rerank_tokens"] = sum(tokens) if None not in tokens else None
         report["rerank"] = {
+            "model": reranker.model,
             "hit_count": rerank_hits,
             "recall_at_k": rerank_hits / count,
             "candidate_limit": candidate_limit,

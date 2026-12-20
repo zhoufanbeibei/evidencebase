@@ -1,0 +1,58 @@
+{
+  "ragas": "0.4.4",
+  "judge": "qwen4-35b-a3b",
+  "cases": [
+    {
+      "id": "eng035",
+      "rule_coverage": 1.0,
+      "context_relevance": 1.0,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "eng051",
+      "rule_coverage": 0.5,
+      "context_relevance": 0.5,
+      "faithfulness": 0.9166666666666666
+    },
+    {
+      "id": "eng083",
+      "rule_coverage": 0.5,
+      "context_relevance": 0.5,
+      "faithfulness": 0.875
+    },
+    {
+      "id": "eng107",
+      "rule_coverage": 0.0,
+      "context_relevance": 1.0,
+      "faithfulness": 0.875
+    },
+    {
+      "id": "eng139",
+      "rule_coverage": 1.0,
+      "context_relevance": 1.0,
+      "faithfulness": 0.75
+    },
+    {
+      "id": "eng163",
+      "rule_coverage": 1.0,
+      "context_relevance": 1.0,
+      "faithfulness": 0.9411764705882353
+    }
+  ],
+  "summary": {
+    "rule_coverage": {
+      "valid": 6,
+      "mean": 0.6666666666666666
+    },
+    "context_relevance": {
+      "valid": 6,
+      "mean": 0.8333333333333334
+    },
+    "faithfulness": {
+      "valid": 6,
+      "mean": 0.8929738562091503
+    }
+  },
+  "chunks_sha256": "9a5bcb4b548ca9aa8702977cb5b42b9ab351fe433244b1868ac8e0b537fac98e",
+  "answers_sha256": "690720ac47da82d27c88a9b5a24d155c848de67e2c5a78eb3484f06061608395"
+}

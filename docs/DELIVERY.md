@@ -80,3 +80,45 @@ python -m evidencebase evaluate-answers --questions data/eval/refusal_probe.json
 [Hybrid 拒答抽查](../experiments/answer_eval/refusal_probe.json) 取开发集全部负例及每类首道正例。前 120 字规则在 20/20 道负例和 1/6 道正例中检出拒答措辞。初版只识别 11/20，补充“没有足够的证据”等表达后对原回答重算，存在在样本上调规则的偏差。需人工判断部分拒答和编造，不能当作准确率。正例答案短语覆盖均值 66.67%。检查 eng083 可看到 Hybrid 仅召回两个标注来源中的一个，排名第五，回答表示证据不足。
 
 下一步先审核双来源漏召回、补充同义答案及有效来源，再记录调用成本、做 Ragas 对照并冻结评估版本。更改标注后重跑相同基线。当前保留默认策略。
+
+## 30 第二轮：重排、失败定位与 Ragas 抽查
+
+沿用 800/120 切分、原始问题、RRF K=60。与上轮相比，两份输入文件哈希相同，140 题的 Dense、Hybrid 前五个块及顺序逐题一致。测试集未运行。
+
+[检索结果](../experiments/ranking/engineering_rerank.json) 和 [固定候选分析](../experiments/ranking/rerank_audit.json) 如下。原 Hybrid 每路只取 5 条，评估重排贡献应使用后两行，它们共用每路取 10 条再融合得到的同一候选池。
+
+| Top-5 | Hit | 平均来源召回 | 全部来源命中 | MRR | nDCG |
+|---|---:|---:|---:|---:|---:|
+| Dense | 130/140 | 79.64% | 93/140 | 0.7968 | 0.7441 |
+| 原 Hybrid | 125/140 | 75.36% | 86/140 | 0.7551 | 0.6987 |
+| 融合候选前五 | 125/140 | 75.36% | 86/140 | 0.7494 | 0.6944 |
+| qwen3-rerank | 130/140 | 79.64% | 93/140 | 0.8717 | 0.7888 |
+
+10 题覆盖来源数增加，130 题持平。重排后仍有 47 题共缺 54 个标注来源，全部在候选池外。multi_hop 找齐 6/32。不同来源可支持同一答案，按文档 ID 计算的遗漏不等于无法作答。暂不更改默认策略。
+
+140 题共享 text-embedding-v4 批量向量化，耗时 3231 ms、6772 Token。重排 API 返回 453017 Token，逐题见 rerank_tokens。按[百炼中国内地标准价](https://help.aliyun.com/zh/model-studio/model-pricing)两者各 0.5 元/百万 Token 估算，合计 0.229895 元，均摊每题 3284.21 Token、0.001642 元。未计免费额度、生成和评审，缺失用量记 null。重排含候选构建的 p50/p95 为 416.5/464.6 ms，不含向量化。原 Hybrid 的计时仅含额外关键词检索与融合，不能直接相减。
+
+[评审结果](../experiments/answer_eval/ragas_probe.json) 使用已保存的 Hybrid 六道正例回答及当时召回块的正文。Ragas 0.4.4 + qwen4-35b-a3b 给出上下文相关性 0.8333、忠实度 0.8930，短语覆盖 0.6667。忠实度衡量回答能否得到上下文支持，部分拒答也可能得高分。样本很小，同系列模型评审有偏差，不外推到全库。
+
+### 待人工确认的标注问题
+
+- eng083 需限定 JSON Lines，泛称流式数据存在多种内容类型。第一子问缺少 openapi_tags 证据，应按子问判定拒答。
+- eng093 的 fastapi-9648b44b90cf5c40-0010 同样给出 [tool.fastapi] 下的入口配置。应把它列作第一子问的替代来源，直接追加到必需来源会错误提高难度。这道题是并列双问，需复核 comparison 标签。
+- eng107 原文含 cookies、headers 和 status code，回答也提到了三项，英文短语 extract the cookies 没有匹配到中文回答，规则给了零分。需分事实补充同义表达。
+- eng035、eng051、eng139、eng163 的证据短语经抽查能在对应原文找到，仍待独立人工审核。正式冻结前先审核再重跑，保留本轮原始报告。
+
+### 复验
+
+在项目根目录使用 evidencebase 环境。第一条离线重放，要求本地 chunks 文件与报告哈希一致。第二条及最后一条调用千问。Ragas 单独安装，避免修改服务依赖。
+
+```powershell
+python -m evidencebase.evaluation.rerank_audit experiments/ranking/engineering_rerank.json data/chunks/engineering.jsonl experiments/ranking/outputs/audit.json
+python -m evidencebase evaluate-retrieval --with-rerank --questions data/eval/engineering_dev.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --output experiments/ranking/outputs/rerank.json
+$env:UV_CACHE_DIR="$PWD\data\index\uv-cache"
+uv venv --python 3.11 data/index/ragas-uv
+uv pip install --python data/index/ragas-uv/Scripts/python.exe ragas==0.4.4 python-dotenv
+$env:RAGAS_DO_NOT_TRACK="true"
+& data/index/ragas-uv/Scripts/python.exe scripts/ragas_probe.py experiments/answer_eval/refusal_probe.json data/chunks/engineering.jsonl experiments/answer_eval/outputs/ragas.json
+```
+
+如已有该隔离环境，跳过建环境和安装步骤。

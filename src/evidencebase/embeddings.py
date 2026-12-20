@@ -18,6 +18,7 @@ class QwenEmbeddingProvider:
         self.model = model
         self.dimensions = dimensions
         self.batch_size = batch_size
+        self.total_tokens: int | None = 0
 
     @classmethod
     def from_env(cls) -> "QwenEmbeddingProvider":
@@ -46,6 +47,10 @@ class QwenEmbeddingProvider:
                 dimensions=self.dimensions,
                 encoding_format="float",
             )
+            if not response.usage or response.usage.total_tokens is None:
+                self.total_tokens = None
+            elif self.total_tokens is not None:
+                self.total_tokens += response.usage.total_tokens
             ordered = sorted(response.data, key=lambda item: item.index)
             embeddings.extend(item.embedding for item in ordered)
         return embeddings
