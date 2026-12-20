@@ -2,10 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sqlite3
+from contextlib import closing
+from time import perf_counter
 from datetime import datetime
 from datetime import timezone
 from pathlib import Path
 
+from evidencebase.graph import build_graph
 from evidencebase.embeddings import QwenEmbeddingProvider
 from evidencebase.indexing.vector_index import MilvusVectorIndex
 from evidencebase.ingestion.readers import read_chunks
@@ -57,6 +61,8 @@ def plan_incremental_sync(
     documents = load_manifest(manifest_path)
     current = {}
     for document in documents:
+        if document.document_id in current:
+            raise ValueError(f"duplicate document_id: {document.document_id}")
         current[document.document_id] = {
             "content_hash": file_sha256(document.local_path),
             "title": document.title,
@@ -101,17 +107,72 @@ def sync_index(
     state_path: Path,
     chunk_size: int = 800,
     chunk_overlap: int = 120,
+    graph_db: Path | None = None,
+    dry_run: bool = False,
 ) -> dict:
+    args = manifest_path, chunks_path, uri, collection_name, state_path, chunk_size, chunk_overlap, graph_db
+    if dry_run:
+        return _sync(*args, dry_run=True)
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    lock = state_path.with_suffix(state_path.suffix + ".lock.sqlite3")
+    with closing(sqlite3.connect(lock, timeout=0)) as connection:
+        connection.execute("BEGIN IMMEDIATE")
+        return _sync(*args, dry_run=False)
+
+
+def _sync(manifest_path, chunks_path, uri, collection_name, state_path,
+          chunk_size, chunk_overlap, graph_db, dry_run):
+    started = perf_counter()
+    paths = [manifest_path, chunks_path, uri, state_path]
+    if len({path.resolve() for path in paths}) != len(paths):
+        raise ValueError("Manifest, chunks, vector store and state need distinct paths")
     state = load_index_state(state_path)
+    journal = state_path.with_suffix(state_path.suffix + ".pending")
+    pending = json.loads(journal.read_text("utf8")) if journal.exists() else {}
+    target = {"collection_name": collection_name, "uri": str(uri.resolve()),
+              "chunks_path": str(chunks_path.resolve())}
+    for record in (state, pending):
+        if any(record.get(key, value) != value for key, value in target.items()):
+            raise ValueError("Sync target differs from saved state")
+        if record.get("graph_db"):
+            saved = Path(record["graph_db"])
+            if graph_db and graph_db.resolve() != saved:
+                raise ValueError("Use the graph_db registered for this index")
+            graph_db = saved
+    if graph_db:
+        if graph_db.resolve() in {path.resolve() for path in paths}:
+            raise ValueError("Graph must have a dedicated database path")
+        target["graph_db"] = str(graph_db.resolve())
+
     plan = plan_incremental_sync(
         manifest_path,
         state,
         chunk_size,
         chunk_overlap,
     )
-    chunks_path.parent.mkdir(parents=True, exist_ok=True)
+    outputs = [chunks_path, state_path, journal]
+    if graph_db:
+        outputs.extend([graph_db, graph_db.with_suffix(".extractions.json"), journal.with_suffix(".staged.jsonl")])
+    destinations = {path.resolve() for path in outputs}
+    if (len(destinations) != len(outputs) or manifest_path.resolve() in destinations
+            or any(doc.local_path.resolve() in destinations for doc in plan["documents"])):
+        raise ValueError("Sync outputs must not overwrite source files or one another")
     existing_chunks = _load_chunks_if_present(chunks_path)
     existing_by_document = _group_chunks(existing_chunks)
+    dirty = set(pending.get("dirty", []))
+    if not uri.exists():
+        dirty.update(plan["unchanged"])
+    for key in plan["unchanged"]:
+        actual = [c["chunk_id"] for c in existing_by_document.get(key, [])]
+        if actual != state["documents"][key]["chunk_ids"]:
+            dirty.add(key)
+    for key in sorted(dirty.intersection(plan["unchanged"])):
+        plan["unchanged"].remove(key)
+        plan["updated"].append(key)
+    changes = {f"{key}_documents": plan[key] for key in ("added", "updated", "removed", "unchanged")}
+    if dry_run:
+        return {**changes, "pending_recovery": bool(pending), "graph_enabled": bool(graph_db)}
+    chunks_path.parent.mkdir(parents=True, exist_ok=True)
     documents_by_id = {
         document.document_id: document
         for document in plan["documents"]
@@ -142,35 +203,46 @@ def sync_index(
         for chunk in chunks_by_document[document_id]
     ]
 
+    for key in changed_ids:
+        if file_sha256(documents_by_id[key].local_path) != plan["document_map"][key]["content_hash"]:
+            raise ValueError(f"Source changed during sync: {key}")
     provider = QwenEmbeddingProvider.from_env()
     index = MilvusVectorIndex(
         uri=uri,
         collection_name=collection_name,
         dimension=provider.dimensions,
     )
-    old_chunk_ids = [
-        chunk_id
-        for document_id in plan["updated"] + plan["removed"]
-        for chunk_id in state.get("documents", {})
-        .get(document_id, {})
-        .get("chunk_ids", [])
-    ]
-    new_chunk_ids = {
-        chunk["chunk_id"]
-        for document_id in plan["updated"]
-        for chunk in replacement_chunks[document_id]
-    }
-    stale_chunk_ids = [chunk_id for chunk_id in old_chunk_ids if chunk_id not in new_chunk_ids]
+    # Include attempted IDs from every interrupted run, even after a manifest reversal.
+    old_ids = set(pending.get("attempted", []))
+    for key in plan["updated"] + plan["removed"]:
+        old_ids.update(state["documents"][key]["chunk_ids"])
+    stale_chunk_ids = sorted(old_ids - {chunk["chunk_id"] for chunk in all_chunks})
 
     chunks_to_upsert = [
         chunk
         for document_id in changed_ids
         for chunk in replacement_chunks[document_id]
     ]
+    embeddings = provider.embed_documents([c["text"] for c in chunks_to_upsert]) if chunks_to_upsert else []
+    graph_result = None
+    graph_refresh = graph_db and (
+        not state.get("graph_db") or not graph_db.exists() or pending or changed_ids or plan["removed"]
+    )
+    if graph_refresh or chunks_to_upsert or stale_chunk_ids or pending:
+        save_index_state(journal, {
+            **target,
+            "dirty": sorted(dirty.union(changed_ids, plan["removed"])),
+            "attempted": sorted(old_ids.union(c["chunk_id"] for c in chunks_to_upsert)),
+        })
+    if graph_refresh:
+        changed = set(changed_ids) if state.get("graph_db") and graph_db.exists() and not pending else None
+        staged = journal.with_suffix(".staged.jsonl")
+        try:
+            _write_chunks(staged, all_chunks)
+            graph_result = build_graph(staged, graph_db, changed=changed)
+        finally:
+            staged.unlink(missing_ok=True)
     if chunks_to_upsert:
-        embeddings = provider.embed_documents(
-            [chunk["text"] for chunk in chunks_to_upsert]
-        )
         index.upsert(chunks_to_upsert, embeddings)
     index.delete_chunk_ids(stale_chunk_ids)
 
@@ -194,18 +266,21 @@ def sync_index(
             )
         ),
         "synced_at": datetime.now(timezone.utc).isoformat(),
-        "collection_name": collection_name,
+        **target,
         "chunk_size": chunk_size,
         "chunk_overlap": chunk_overlap,
         "documents": updated_documents,
     }
     _write_chunks(chunks_path, all_chunks)
     save_index_state(state_path, new_state)
+    journal.unlink(missing_ok=True)
     return {
-        "added_documents": plan["added"],
-        "updated_documents": plan["updated"],
-        "removed_documents": plan["removed"],
-        "unchanged_documents": plan["unchanged"],
+        "recovered": bool(pending),
+        "elapsed_ms": round((perf_counter() - started) * 1000, 2),
+        "embedding_model": getattr(provider, "model", None),
+        "embedding_tokens": getattr(provider, "total_tokens", None),
+        "graph": graph_result,
+        **changes,
         "upserted_chunks": len(chunks_to_upsert),
         "deleted_chunks": len(stale_chunk_ids),
         "total_chunks": len(all_chunks),

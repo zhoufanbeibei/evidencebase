@@ -272,3 +272,33 @@ Docker UI 选择 adaptive、data/engineering.db、data/chunks/engineering.jsonl�
 python -m pytest -q
 python scripts/evaluate_context.py experiments/answer_eval/outputs/context_local.json
 ```
+
+## 32.1 本地知识库增量维护与恢复
+
+清单是本次同步的完整目标集合。新增记录即加入文档，修改源文件、标题或 URL 后重新同步即可更新。从清单移除记录将清理索引，原始文件仍保留。空清单会清空对应索引。先用 --dry-run 查看新增、更新、移除、未变化 ID 和 pending_recovery。预览不调用模型、不写文件，也不检查向量内容完整性。正式工程库本次仅预览，207 份文档未变化。
+
+```powershell
+python -m evidencebase sync --dry-run --manifest data/manifests/engineering.jsonl --chunks data/chunks/engineering.jsonl --uri data/engineering.db --state data/index/engineering.json
+python -m pytest -q
+python scripts/check_lifecycle.py experiments/lifecycle/outputs/local.json
+```
+
+最后一条会调用在线模型，自动在 data/index 下建立独立目录并验收，不写正式库。维护其他库时替换全部路径，确认变更后去掉 --dry-run。首次加 --graph-db 时选该清单专用的新 SQLite 文件，已有不同知识库的图谱不可混用。后续同步会从状态文件恢复图谱路径。状态与本机绝对路径绑定，Windows 和容器应分别建库与维护。不要让服务和同步进程同时打开同一个 Milvus Lite 库。状态文件、图谱缓存和向量库需整套保留。
+
+同步使用同一状态文件旁的 SQLite 写锁。先完成分块及向量化，在更新图谱与向量前原子保存 .pending 中的受影响文档和待写 ID。图谱先抽取再在单个 SQLite 事务内批量替换，未变文档复用抽取缓存。向量写入、清理和文本块发布完成后才提交状态并清除日志。失败时保留日志，使用同一目标重跑 sync，按最新清单重算脏文档并清除上次尝试写入的多余 ID。即使撤回中断时的新增文档也可清理。跨库不具备原子可见性，出现未完成日志时应先恢复再提供查询。没有后台自动重试。锁只保护共享状态路径的 sync 写入。
+
+### 真实隔离联测
+
+[完整记录](../experiments/lifecycle/local.json) 使用小型合成 Markdown、text-embedding-v4、qwen4-max、Milvus Lite、BM25 和 SQLite。逐步比对主键及正文，执行真实向量查询、关键词检索，核查图谱块、悬空关系和缓存。统计为单次 sync 调用，不含验收查询时间。
+
+| 操作 | 写入块 | 删除块 | 向量 Token | 新抽取文档 | 耗时 ms |
+|---|---:|---:|---:|---:|---:|
+| 初始两份文档 | 3 | 0 | 324 | 2 | 6827.76 |
+| 原样重跑 | 0 | 0 | 0 | 0 | 38.54 |
+| 新增 | 1 | 0 | 8 | 1 | 5291.43 |
+| 缩短正文 | 1 | 1 | 8 | 1 | 2702.39 |
+| 删除一份 | 0 | 1 | 0 | 0 | 63.94 |
+| 写入后异常，撤回新增并恢复 | 0 | 1 | 0 | 0 | 63.37 |
+| 清空测试库 | 0 | 2 | 0 | 0 | 44.89 |
+
+成功步骤合计 340 个向量 Token，图谱抽取估价约 0.0242 元。未计故障注入中断的请求、查询探针和其他轮次。仅用于验证生命周期，不代表 207 文档吞吐。图谱沿用每文档前 12000 字符抽取。未接入 Neo4j 与 LightRAG 的外部副本同步。本轮管理入口是 CLI，网页资料管理和人工验收留至后续。

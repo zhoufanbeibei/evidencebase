@@ -131,6 +131,7 @@ class SQLiteGraphIndex:
         document_id: str,
         chunks: list[dict],
         extraction: dict,
+        commit: bool = True,
     ) -> None:
         connection = self.connection
         connection.execute("DELETE FROM mentions WHERE document_id = ?", (document_id,))
@@ -237,7 +238,8 @@ class SQLiteGraphIndex:
             )
             """
         )
-        connection.commit()
+        if commit:
+            connection.commit()
 
     def search(
         self,
@@ -535,13 +537,15 @@ def build_graph(
     chunks_path: Path,
     graph_db: Path,
     recreate: bool = False,
+    changed: set[str] | None = None,
 ) -> dict:
     chunks = load_chunks(chunks_path)
     grouped: dict[str, list[dict]] = {}
     for chunk in chunks:
         grouped.setdefault(chunk["document_id"], []).append(chunk)
-    extractor = QwenGraphExtractor.from_env()
-    index = SQLiteGraphIndex(graph_db, recreate=recreate)
+    extractor = None
+    usage = []
+    prepared = {}
     extracted_documents = 0
     cached_documents = 0
     cache_path = graph_db.with_suffix(".extractions.json")
@@ -554,20 +558,32 @@ def build_graph(
             extraction = cached["extraction"]
             cached_documents += 1
         else:
+            if extractor is None:
+                extractor = QwenGraphExtractor.from_env()
             extraction = extractor.extract(text[:12000])
             extraction_cache[document_id] = {
                 "text_sha256": text_hash,
                 "extraction": extraction,
             }
             extracted_documents += 1
-        index.replace_document(document_id, document_chunks, extraction)
-    previous = {row[0] for row in index.connection.execute("SELECT DISTINCT document_id FROM chunks")}
-    for removed in previous - grouped.keys():
-        index.replace_document(removed, [], {})
+            if hasattr(extractor, "chat_provider"):
+                usage.append(extractor.chat_provider.last_usage)
+        prepared[document_id] = extraction
+    index = SQLiteGraphIndex(graph_db, recreate=recreate)
+    try:
+        with index.connection:
+            for doc, rows in grouped.items():
+                if changed is None or doc in changed or recreate:
+                    index.replace_document(doc, rows, prepared[doc], commit=False)
+            previous = {row[0] for row in index.connection.execute("SELECT DISTINCT document_id FROM chunks")}
+            for removed in previous - grouped.keys():
+                index.replace_document(removed, [], {}, commit=False)
+        counts = index.counts()
+    finally:
+        index.close()
     _save_extraction_cache(cache_path, {key: extraction_cache[key] for key in grouped})
-    counts = index.counts()
-    index.close()
     return {
+        "extraction_usage": usage,
         "documents_extracted": extracted_documents,
         "documents_cached": cached_documents,
         **counts,
@@ -616,10 +632,9 @@ def _load_extraction_cache(path: Path) -> dict:
 
 def _save_extraction_cache(path: Path, cache: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(cache, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    temp.replace(path)
 
 
 def export_neo4j_cypher(graph_db: Path, output: Path) -> dict[str, int]:

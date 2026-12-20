@@ -1,0 +1,209 @@
+{
+  "initial": {
+    "recovered": false,
+    "elapsed_ms": 6827.76,
+    "embedding_model": "text-embedding-v4",
+    "embedding_tokens": 324,
+    "graph": {
+      "extraction_usage": [
+        {
+          "model": "qwen4-max",
+          "input_tokens": 381,
+          "output_tokens": 115,
+          "estimated_cny": 0.00726
+        },
+        {
+          "model": "qwen4-max",
+          "input_tokens": 106,
+          "output_tokens": 140,
+          "estimated_cny": 0.00526
+        }
+      ],
+      "documents_extracted": 2,
+      "documents_cached": 0,
+      "documents": 2,
+      "chunks": 3,
+      "entities": 5,
+      "relations": 4
+    },
+    "added_documents": [
+      "a",
+      "b"
+    ],
+    "updated_documents": [],
+    "removed_documents": [],
+    "unchanged_documents": [],
+    "upserted_chunks": 3,
+    "deleted_chunks": 0,
+    "total_chunks": 3,
+    "index_version": 1
+  },
+  "unchanged": {
+    "recovered": false,
+    "elapsed_ms": 38.54,
+    "embedding_model": "text-embedding-v4",
+    "embedding_tokens": 0,
+    "graph": null,
+    "added_documents": [],
+    "updated_documents": [],
+    "removed_documents": [],
+    "unchanged_documents": [
+      "a",
+      "b"
+    ],
+    "upserted_chunks": 0,
+    "deleted_chunks": 0,
+    "total_chunks": 3,
+    "index_version": 1
+  },
+  "add": {
+    "recovered": false,
+    "elapsed_ms": 5291.43,
+    "embedding_model": "text-embedding-v4",
+    "embedding_tokens": 8,
+    "graph": {
+      "extraction_usage": [
+        {
+          "model": "qwen4-max",
+          "input_tokens": 107,
+          "output_tokens": 200,
+          "estimated_cny": 0.00707
+        }
+      ],
+      "documents_extracted": 1,
+      "documents_cached": 2,
+      "documents": 3,
+      "chunks": 4,
+      "entities": 8,
+      "relations": 6
+    },
+    "added_documents": [
+      "c"
+    ],
+    "updated_documents": [],
+    "removed_documents": [],
+    "unchanged_documents": [
+      "a",
+      "b"
+    ],
+    "upserted_chunks": 1,
+    "deleted_chunks": 0,
+    "total_chunks": 4,
+    "index_version": 2
+  },
+  "shrink": {
+    "recovered": false,
+    "elapsed_ms": 2702.39,
+    "embedding_model": "text-embedding-v4",
+    "embedding_tokens": 8,
+    "graph": {
+      "extraction_usage": [
+        {
+          "model": "qwen4-max",
+          "input_tokens": 107,
+          "output_tokens": 118,
+          "estimated_cny": 0.00461
+        }
+      ],
+      "documents_extracted": 1,
+      "documents_cached": 2,
+      "documents": 3,
+      "chunks": 3,
+      "entities": 7,
+      "relations": 4
+    },
+    "added_documents": [],
+    "updated_documents": [
+      "a"
+    ],
+    "removed_documents": [],
+    "unchanged_documents": [
+      "b",
+      "c"
+    ],
+    "upserted_chunks": 1,
+    "deleted_chunks": 1,
+    "total_chunks": 3,
+    "index_version": 3
+  },
+  "delete": {
+    "recovered": false,
+    "elapsed_ms": 63.94,
+    "embedding_model": "text-embedding-v4",
+    "embedding_tokens": 0,
+    "graph": {
+      "extraction_usage": [],
+      "documents_extracted": 0,
+      "documents_cached": 2,
+      "documents": 2,
+      "chunks": 2,
+      "entities": 5,
+      "relations": 3
+    },
+    "added_documents": [],
+    "updated_documents": [],
+    "removed_documents": [
+      "b"
+    ],
+    "unchanged_documents": [
+      "a",
+      "c"
+    ],
+    "upserted_chunks": 0,
+    "deleted_chunks": 1,
+    "total_chunks": 2,
+    "index_version": 4
+  },
+  "recover_reverted_manifest": {
+    "recovered": true,
+    "elapsed_ms": 63.37,
+    "embedding_model": "text-embedding-v4",
+    "embedding_tokens": 0,
+    "graph": {
+      "extraction_usage": [],
+      "documents_extracted": 0,
+      "documents_cached": 2,
+      "documents": 2,
+      "chunks": 2,
+      "entities": 5,
+      "relations": 3
+    },
+    "added_documents": [],
+    "updated_documents": [],
+    "removed_documents": [],
+    "unchanged_documents": [
+      "a",
+      "c"
+    ],
+    "upserted_chunks": 0,
+    "deleted_chunks": 1,
+    "total_chunks": 2,
+    "index_version": 4
+  },
+  "empty": {
+    "recovered": false,
+    "elapsed_ms": 44.89,
+    "embedding_model": "text-embedding-v4",
+    "embedding_tokens": 0,
+    "graph": {
+      "extraction_usage": [],
+      "documents_extracted": 0,
+      "documents_cached": 0,
+      "documents": 0,
+      "chunks": 0,
+      "entities": 0,
+      "relations": 0
+    },
+    "added_documents": [],
+    "updated_documents": [],
+    "removed_documents": [
+      "a",
+      "c"
+    ],
+    "unchanged_documents": [],
+    "upserted_chunks": 0,
+    "deleted_chunks": 2,
+    "total_chunks": 0,
+    "index_version": 5
+  }
+}

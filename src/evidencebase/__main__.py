@@ -50,6 +50,8 @@ def main() -> None:
     )
     sync_parser.add_argument("--manifest", type=Path, required=True)
     sync_parser.add_argument("--chunks", type=Path, required=True)
+    sync_parser.add_argument("--dry-run", action="store_true", help="Preview document changes without writes or API calls")
+    sync_parser.add_argument("--graph-db", type=Path, help="Maintain a dedicated SQLite graph for this manifest")
     sync_parser.add_argument("--state", type=Path, required=True)
     sync_parser.add_argument("--uri", type=Path, required=True)
     sync_parser.add_argument("--collection", default="evidencebase_chunks")
@@ -288,6 +290,8 @@ def main() -> None:
             uri=args.uri,
             collection_name=args.collection,
             state_path=args.state,
+            dry_run=args.dry_run,
+            graph_db=args.graph_db,
             chunk_size=args.chunk_size,
             chunk_overlap=args.chunk_overlap,
         )

@@ -16,11 +16,11 @@ class BM25KeywordIndex:
     def __init__(self, chunks: list[dict]) -> None:
         self.chunks = chunks
         self.tokenized_chunks = [tokenize(chunk["text"]) for chunk in chunks]
-        self.bm25 = BM25Okapi(self.tokenized_chunks)
+        self.bm25 = BM25Okapi(self.tokenized_chunks) if chunks else None
 
     def search(self, query: str, limit: int = 5) -> list[dict]:
         query_tokens = tokenize(query)
-        if not query_tokens:
+        if not query_tokens or self.bm25 is None:
             return []
 
         scores = self.bm25.get_scores(query_tokens)
