@@ -84,13 +84,16 @@ def main() -> None:
         st.header("检索配置")
         strategy = st.selectbox(
             "检索策略",
-            ["dense", "hybrid", "rerank", "graph"],
+            ["dense", "hybrid", "rerank", "graph", "adaptive"],
             index=1,
         )
         rewrite = st.selectbox(
             "查询改写",
-            ["original", "multi-query", "step-back", "auto", "decompose"],
+            ["decompose"] if strategy == "adaptive" else ["original", "multi-query", "step-back", "auto", "decompose"],
         )
+        document_id = None
+        if strategy in {"adaptive", "hybrid"}:
+            document_id = st.text_input("限定文档 ID（可选）").strip() or None
         limit = st.slider("返回 Top-K", min_value=1, max_value=10, value=5)
         candidate_limit = st.slider(
             "候选数量",
@@ -135,7 +138,7 @@ def main() -> None:
                 api_url.rstrip("/") + "/ask",
                 json={
                     "question": question.strip(), "strategy": strategy, "rewrite": rewrite,
-                    "uri": uri, "chunks": chunks, "graph_db": graph_db,
+                    "uri": uri, "chunks": chunks, "graph_db": graph_db, "document_id": document_id,
                     "collection": collection, "limit": limit, "candidate_limit": candidate_limit,
                 },
                 timeout=(5, 180),
@@ -153,6 +156,7 @@ def main() -> None:
         try:
             answer, hits, queries = answer_question_with_trace(
                 question=question.strip(),
+                document_id=document_id,
                 uri=Path(uri),
                 collection_name=collection,
                 limit=limit,
@@ -175,7 +179,7 @@ def main() -> None:
 
     elapsed_ms = (time.perf_counter() - started) * 1000
     metric_columns = st.columns(3)
-    metric_columns[0].metric("策略", strategy)
+    metric_columns[0].metric("策略", hits[0].get("route", strategy) if hits else strategy)
     metric_columns[1].metric("证据数量", len(hits))
     metric_columns[2].metric("耗时", f"{elapsed_ms:.0f} ms")
 

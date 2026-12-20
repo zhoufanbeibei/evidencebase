@@ -209,3 +209,37 @@ python -m evidencebase evaluate-retrieval --rewrite decompose --with-rerank --qu
 [三题在线报告](../experiments/answer_eval/phase31_decompose.json) 使用 v2 的 eng083、eng093、eng107，策略 decompose + rerank，主模型 qwen4-max。三题分别命中 2/2、2/2、3/3 个短语要点，均未触发拒答检测。每题召回块及顺序与上轮检索报告一致，14 个题内去重引用均来自各自的召回列表。此前拒答的 eng083 此次给出了 openapi_tags 和 application/jsonl。Docker API 另测该题返回两个子问及相同五个块。
 
 本次抽查仅确认链路恢复，生成模型和策略均有变化，无法单独归因。三个样本不适合估算尾延迟，报告中的 answer_p95 沿用旧版向下取整实现，本轮不用于性能判断。备用 glm-5.4 用项目默认参数独立调用成功，显式关闭思考会被拒绝。向量化与重排也均恢复。未核实实际账单扣费。
+
+## 31 第二轮：按问题选择检索路径
+
+在知识问答页选择 adaptive。CLI 与 POST /ask 也接受 strategy=adaptive，返回 route 说明实际路径。该策略内置拆分，仅接受默认 original 或 decompose。默认检索配置保持原样。
+
+- 单问只做向量检索。分号前缺少疑问词时保留整句，避免拆散背景和问题（eng043、eng173）。
+- 并列子问走并行 Hybrid，均衡取候选并按原问重排。Top-K=5，候选 10，RRF K=60。
+- 如指定 document_id，优先走 Hybrid，向量与关键词两路都限制文档。未知 ID 报错。当前仅支持明确文档 ID，不自动猜测版本、来源。
+
+### 开发集对照
+
+[本轮报告](../experiments/ranking/phase31_adaptive.json) 对照 [上一轮](../experiments/ranking/phase31_decompose.json)，验证问题、语料哈希、模型和题序。共 140 道可回答题，未跑留出集。adaptive 走 Dense 96 次、重排 44 次，文档过滤单独验收。
+
+| 方案 | 重排次数 | 向量 / 重排 Token | Hit@5 | 平均来源召回 | 全部命中 | MRR | nDCG@5 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| decompose 全量重排 | 140 | 6706 / 440408 | 95.00% | 89.29% | 117/140 | 0.8788 | 0.8525 |
+| adaptive | 44 | 6708 / 139580 | 95.00% | 89.29% | 117/140 | 0.8400 | 0.8248 |
+| adaptive 强制保留每路第一块 | 44 | 复用同批结果 | 95.00% | 88.93% | 116/140 | 0.8400 | 0.8231 |
+
+两种主策略每题来源召回分数一致，双来源题均找齐 36/56。重排 Token 降低 68.31%，向量与重排合计下降 67.28%，不含生成和其他实验。MRR 降低 0.0388。对排序敏感的场景仍建议比较全量重排。本次按题请求向量，预建索引后的检索均值 274 ms，和上轮分阶段计时口径不同。
+
+[补词试验](../experiments/ranking/phase31_context_trial.json) 将首个子问中唯一出现的框架名补入缺少框架名的后续子问。报告中的 unprotected 表示补词后直接重排，adaptive 表示另加每路前两块中排名最高者保护。两组召回均为 87.86%。相对不补词，eng062 改善，eng059、eng067、eng068、eng070 退步。未上线该规则。本轮 protected 强制留首块改动 8 题，eng061 从两来源降为一来源，故只保留为离线实验。
+
+[真实问答](../experiments/answer_eval/phase31_adaptive.json) 中 eng083、eng093 走重排，eng107 走 Dense，7 个短语要点均命中，不能外推到全部问题。问答 p95 改用向上取整排名。新版 Docker /ask 验证 eng083、eng107 前五块与报告一致，eng107 限定 fastapi-ae99fa6bc737c809 后走 Hybrid，三块均来自指定文档。
+
+### Windows 验收
+
+本机 Docker UI 使用 data/engineering.db 与 data/chunks/engineering.jsonl。先问“FastAPI 如何启动？如何定义路径参数？”，再问“FastAPI 如何启动？”，观察策略从 rerank 变为 dense。下列第一组离线，最后一条调用千问。不要在本机 CLI 与 Docker 同时打开同一 Milvus Lite 库。本次在 D 盘保留约 24 MiB 的独立评测副本 data/index/route31.db，仅用于本轮固定快照。
+
+```powershell
+python -m pytest -q
+(Get-Content experiments/ranking/phase31_adaptive.json -Raw -Encoding utf8 | ConvertFrom-Json).scores | ConvertTo-Json
+python scripts/evaluate_adaptive.py data/index/route31.db experiments/ranking/outputs/adaptive_local.json
+```

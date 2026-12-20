@@ -12,12 +12,13 @@ from evidencebase.indexing.vector_index import MilvusVectorIndex
 from evidencebase.ingestion.pipeline import load_chunks
 from evidencebase.query_rewriting import QwenQueryRewriter
 from evidencebase.query_rewriting import RewriteStrategy
+from evidencebase.retrieval.adaptive import plan
 from evidencebase.retrieval.fusion import fuse_queries, rrf_fuse, search_branches
 from evidencebase.retrieval.hybrid import HybridRetriever
 from evidencebase.retrieval.reranker import QwenReranker
 
 
-RetrievalStrategy = Literal["dense", "hybrid", "rerank", "graph"]
+RetrievalStrategy = Literal["dense", "hybrid", "rerank", "graph", "adaptive"]
 
 
 def build_context(hits: list[dict]) -> str:
@@ -77,6 +78,14 @@ def answer_question_with_trace(
     rewrite_strategy: RewriteStrategy = "original",
     document_id: str | None = None,
 ) -> tuple[str, list[dict], list[str]]:
+    adaptive = strategy == "adaptive"
+    if adaptive:
+        if rewrite_strategy not in {"original", "decompose"}:
+            raise ValueError("adaptive handles decomposition; choose original or decompose")
+        strategy, queries = plan(question, document_id)
+        rewrite_strategy = "decompose"
+        if strategy == "rerank" and candidate_limit < limit:
+            raise ValueError("candidate_limit must be at least limit")
     if document_id and strategy != "hybrid":
         raise ValueError("document_id requires hybrid retrieval")
     if strategy not in {"dense", "hybrid", "rerank", "graph"}:
@@ -96,10 +105,9 @@ def answer_question_with_trace(
     if strategy != "graph" and uri is None:
         raise ValueError(f"uri is required for the {strategy} retrieval strategy")
 
-    if rewrite_strategy == "original":
-        queries = [question]
-    else:
-        queries = QwenQueryRewriter.from_env().rewrite(question, rewrite_strategy)
+    if not adaptive:
+        queries = ([question] if rewrite_strategy == "original"
+                   else QwenQueryRewriter.from_env().rewrite(question, rewrite_strategy))
 
     if strategy == "graph":
         embedding_provider = QwenEmbeddingProvider.from_env()
@@ -167,7 +175,11 @@ def answer_question_with_trace(
                 ]
             hits = fuse_queries(query_results, candidate_limit_for_query, rrf_k, rewrite_strategy)
             if strategy == "rerank":
-                hits = QwenReranker.from_env().rerank(question, hits, top_n=limit)
-
+                hits = QwenReranker.from_env().rerank(
+                    question, hits, top_n=candidate_limit if adaptive else limit,
+                )[:limit]
+    if adaptive:
+        for hit in hits:
+            hit["route"] = strategy
     answer = QwenChatProvider.from_env().answer(question, build_context(hits))
     return answer, hits, queries

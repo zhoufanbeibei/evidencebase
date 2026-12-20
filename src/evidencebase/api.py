@@ -22,7 +22,7 @@ request_logger = RequestLogger.from_env()
 class AskRequest(BaseModel):
     question: str = Field(min_length=1)
     document_id: str | None = None
-    strategy: Literal["dense", "hybrid", "rerank", "graph"] = "hybrid"
+    strategy: Literal["dense", "hybrid", "rerank", "graph", "adaptive"] = "hybrid"
     rewrite: Literal["original", "multi-query", "step-back", "auto", "decompose"] = "original"
     uri: Path = Path("data/evidencebase_milvus.db")
     chunks: Path = Path("data/chunks/initial.jsonl")
@@ -80,6 +80,7 @@ def ask(request: AskRequest) -> dict:
         "question": request.question,
         "answer": answer,
         "retrieval_strategy": request.strategy,
+        "route": hits[0].get("route", request.strategy) if hits else None,
         "rewrite_strategy": request.rewrite,
         "retrieval_queries": queries,
         "citations": [hit["entity"]["chunk_id"] for hit in hits],

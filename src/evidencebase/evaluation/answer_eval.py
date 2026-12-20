@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from math import ceil
 from pathlib import Path
 
 from evidencebase.evaluation.ranking import canonical_sources
@@ -155,6 +156,7 @@ def evaluate_answers(
             "question": question["question"],
             "answer": answer,
             "rewrite_queries": queries,
+            "route": hits[0].get("route", strategy) if hits else None,
             "retrieved_chunk_ids": retrieved_chunk_ids,
             "expected_source_ids": sorted(expected_documents),
             "retrieved_source_hit": bool(retrieved_documents & expected_documents.union(aliases)),
@@ -399,4 +401,4 @@ def _ratio(numerator: int, denominator: int) -> float:
 
 
 def _p95(values: list[float]) -> float:
-    return sorted(values)[max(0, int(len(values) * 0.95) - 1)]
+    return sorted(values)[max(0, ceil(len(values) * 0.95) - 1)]

@@ -13,6 +13,12 @@ def _clean_query(line: str) -> str:
     return re.sub(r"^(?:[-*•]|\d+[.)])\s*", "", line).strip()
 
 
+def decompose(question: str, max_queries: int = 3) -> list[str]:
+    parts = re.split(r"[？；\n]+|[?;](?=\s|$)|，(?:另一方面|同时又要|再(?=给出|依据)|而(?=以|流式))", question)
+    parts = _unique_queries([re.sub(r"^(?:另外|此外)[，,]\s*", "", p.strip()) for p in parts])
+    return parts if 1 < len(parts) <= max_queries else [question]
+
+
 class QwenQueryRewriter:
     def __init__(self, chat_provider: QwenChatProvider, max_queries: int = 3) -> None:
         self.chat_provider = chat_provider
@@ -24,9 +30,7 @@ class QwenQueryRewriter:
 
     def rewrite(self, question: str, strategy: RewriteStrategy) -> list[str]:
         if strategy == "decompose":
-            parts = re.split(r"[？；\n]+|[?;](?=\s|$)|，(?:另一方面|同时又要|再(?=给出|依据)|而(?=以|流式))", question)
-            parts = _unique_queries([re.sub(r"^(?:另外|此外)[，,]\s*", "", p.strip()) for p in parts])
-            return parts if 1 < len(parts) <= self.max_queries else [question]
+            return decompose(question, self.max_queries)
         if strategy == "auto":
             parts = [part.strip() for part in re.split(r"[?？;；\n]+", question) if part.strip()]
             if len(parts) > 1:

@@ -34,3 +34,17 @@ def summarize(rows):
     metrics = {key: mean(row[key] for row in valid) for key in valid[0]}
     metrics["mrr"] = metrics.pop("reciprocal_rank")
     return {"scored": len(valid), **metrics}
+
+
+def cover(ranked, branches, limit):
+    """Keep the first candidate of each branch when the budget allows."""
+    present = {hit["chunk_id"] for hit in ranked}
+    required = {branch[0]["chunk_id"] for branch in branches if branch} & present
+    if len(required) > limit:
+        return ranked[:limit]
+    keep = set(required)
+    for hit in ranked:
+        if len(keep) >= limit:
+            break
+        keep.add(hit["chunk_id"])
+    return [hit for hit in ranked if hit["chunk_id"] in keep]

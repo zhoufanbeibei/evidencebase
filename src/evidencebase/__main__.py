@@ -99,14 +99,14 @@ def main() -> None:
     ask_parser = subparsers.add_parser("ask", help="Answer a question with retrieved evidence")
     ask_parser.add_argument(
         "--strategy",
-        choices=["dense", "hybrid", "rerank", "graph"],
+        choices=["dense", "hybrid", "rerank", "graph", "adaptive"],
         default="dense",
         help="Retrieval strategy used before generation",
     )
     ask_parser.add_argument(
         "--chunks",
         type=Path,
-        help="Chunk JSONL required by hybrid, rerank, and graph strategies",
+        help="Chunk JSONL required by hybrid, rerank, adaptive and graph strategies",
     )
     ask_parser.add_argument(
         "--rewrite",
@@ -194,7 +194,7 @@ def main() -> None:
     answer_eval_parser.add_argument("--output", type=Path, required=True)
     answer_eval_parser.add_argument(
         "--strategy",
-        choices=["dense", "hybrid", "rerank", "graph"],
+        choices=["dense", "hybrid", "rerank", "graph", "adaptive"],
         default="hybrid",
     )
     answer_eval_parser.add_argument(
@@ -365,6 +365,7 @@ def main() -> None:
             "question": question,
             "answer": answer,
             "retrieval_strategy": args.strategy,
+            "route": hits[0].get("route", args.strategy) if hits else None,
             "rewrite_strategy": args.rewrite,
             "retrieval_queries": retrieval_queries,
             "citations": [hit["entity"]["chunk_id"] for hit in hits],
