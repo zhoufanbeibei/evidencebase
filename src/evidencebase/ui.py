@@ -70,13 +70,21 @@ def main() -> None:
     st.caption("可追溯的本地 RAG 与 Graph RAG 实验台")
 
     page = st.sidebar.radio("工作区", ["知识问答", "资料管理", "资料浏览", "关键词调试", "图谱探索", "实验对照", "请求监控"])
+    if page == "实验对照":
+        try:
+            from evidencebase.comparison_ui import panel
+            st.subheader(page)
+            panel()
+        except (OSError, ValueError, KeyError) as error:
+            st.error(f"实验报告不可用，请核对文件与字段。{error}")
+        return
     lib = Library("data/index/personal-docker" if os.getenv("EVIDENCEBASE_API_URL") else "data/index/personal")
     if page == "资料管理":
         st.session_state.pop("last_answer", None)
         manage(lib)
         return
     personal = st.sidebar.radio("知识库", ["实验库", "个人资料库"]) == "个人资料库"
-    if personal and page not in ("实验对照", "请求监控") and (lib.pending() or not lib.documents()):
+    if personal and page != "请求监控" and (lib.pending() or not lib.documents()):
         st.info("请先在资料管理中导入文档或恢复同步。")
         return
 

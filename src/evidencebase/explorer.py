@@ -1,7 +1,5 @@
-import json
 import sqlite3
 from contextlib import closing
-from pathlib import Path
 
 import streamlit as st
 
@@ -11,16 +9,6 @@ from evidencebase.ingestion.pipeline import load_chunks
 
 def explore(page, chunks_path, graph_db, limit):
     st.subheader(page)
-    if page == "实验对照":
-        rows = []
-        for name in ("regression", "auto"):
-            report = json.loads(Path(f"experiments/ranking/{name}.json").read_text(encoding="utf8"))
-            for strategy in ("dense", "hybrid"):
-                rows.append({"策略": strategy, "改写": report["rewrite"]["strategy"],
-                             **report[strategy]["source_metrics"]})
-        st.caption("历史 30 题 · Top-5 · 每个来源仅首次出现计分。命中任一来源与找齐所有来源分别统计。")
-        st.dataframe(rows, hide_index=True)
-        return
     if page == "图谱探索":
         st.caption("SQLite 快照。sync 后需重新 build-graph，外部图数据库需另行更新。")
         if not graph_db.is_file():
