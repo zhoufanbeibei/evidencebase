@@ -20,5 +20,7 @@ jobs:
         run: python -m compileall -q src tests
       - name: Run tests
         run: pytest -q
+      - name: Verify release evidence offline
+        run: python scripts/check_release.py
       - name: Check dependencies
         run: python -m pip check

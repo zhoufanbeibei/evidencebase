@@ -395,3 +395,15 @@ python scripts/check_trace.py data/index/trace332.json
 4. **答案与引用**。在 [7 题同证据重放](../experiments/answer_eval/phase31_context.json) 中查看 eng083 的三组回答和评审。完整、3000、4096 字节三组要点分别命中 11、10、11 项，共 12 项。估价只计生成，模型评审仍需人工核对。
 5. **拒答抽查**。单列 [Hybrid 历史抽查](../experiments/answer_eval/refusal_probe.json)。20 道负例全部检出拒答措辞，6 道正例中 1 道疑似误拒。检测规则曾在该批样本上调整，不能外推为拒答准确率。
 6. **复现条件**。展示报告路径、题集与文本块哈希、模型、候选数和 RRF 参数。校验题集哈希、题序、报告间配置，按历史块 ID 末尾的编号还原文档 ID，复算 1520 个题目与方案组合的得分并核对汇总。该验证不证明当前索引内容与历史一致。v2 标注仍待人工审核，未使用留出集。
+
+### Phase 33.4 发布复验与交接
+
+[使用手册](RUNBOOK.md) · [计划核对、演示及人工清单](HANDOVER.md) · [本轮结果与逐题排名](../experiments/release/phase334.json)
+
+以 8edf54e 为应用基线，使用无缓存构建的 Python 3.11 Linux 镜像和独立克隆，未复用本机向量库。下载并校验 12 份原文，首次同步写入 177 块，嵌入用量 54294 Token，含图谱抽取共 281.08 秒。preflight 通过。真实提问 What is RAG? 使用 qwen4-max，5 个上下文块中引用 3 个，无越界。
+
+原始题集与文本块的字节哈希和历史报告不同。现场对两份 JSONL 分别统一 LF 后与本机基准逐字节一致，逐行解析也一致。保留各次原始指纹。30 题 Dense、Hybrid 各自的有序 Top-5 与 [历史报告](../experiments/ranking/regression.json) 全部相同。来源 Hit@5 分别为 29/30、30/30，来源 Recall@5 为 95.00%、98.33%。这次验证复现性，不新增调优结论。
+
+个人库隔离 AppTest 跑通上传、覆盖、真实问答、缺向量检测与修复、删除及空库审计。独立生命周期脚本覆盖无变化、缩短、删除、注入异常后恢复等七步。Compose 现同时等待 API 和 UI 健康。部署后在已有实验库上按 33.2 复测五条路线，均无越界引用。上述在线检查会消耗模型额度，不在 CI 中执行。
+
+离线运行 python scripts/check_release.py。按题重算 30 × 4 与 140 × 10 组结果，核对发布排名、标注来源隔离、使用量、上下文引用集合及文档路径。仅检查保留集标注来源，未运行保留集推理。审核表可通过 python scripts/review_dev.py experiments/ranking/outputs/review_copy.csv 另存，勿覆盖已填写的文件。

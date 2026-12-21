@@ -30,6 +30,11 @@ services:
     volumes:
       - ./data:/app/data
       - ./experiments:/app/experiments
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8502/_stcore/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
     depends_on:
       api:
         condition: service_healthy

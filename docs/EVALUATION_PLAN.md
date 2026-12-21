@@ -1,5 +1,7 @@
 # EvidenceBase 评估计划
 
+> 历史基线中的 Recall@5 对应来源 Hit@5。新版来源 Recall@5 及实测进度见[交付记录](DELIVERY.md)。
+
 ## 1. 问题类型
 
 评估集至少包含以下类型：
