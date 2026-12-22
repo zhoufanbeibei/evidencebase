@@ -2,7 +2,7 @@
 
 把学习笔记、官方文档和项目 README 放进个人知识库。提问后可以查看模型读到了哪些段落、实际引用了哪些段落，以及检索策略变化如何影响结果。适合单人在本机使用，向量化、重排和生成依赖远程模型。
 
-[使用与排障](docs/RUNBOOK.md) · [演示、面试与验收](docs/HANDOVER.md) · [逐阶段实验记录](docs/DELIVERY.md) · [历史命令](docs/CLI_REFERENCE.md)
+[新手第一课与接手指南](docs/MENTOR.md) · [使用与排障](docs/RUNBOOK.md) · [演示、面试与验收](docs/HANDOVER.md) · [逐阶段实验记录](docs/DELIVERY.md) · [历史命令](docs/CLI_REFERENCE.md)
 
 ## 在 Windows 上启动
 
