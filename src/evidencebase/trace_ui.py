@@ -26,11 +26,12 @@ def ranking(details, hits, trace):
 
 def render(answer, hits, trace, details, elapsed_ms):
     context = trace["context_ids"]
+    evidence_hits = hits + details.get("expanded", [])
     cited = trace["cited_ids"]
     valid = [k for k in cited if k in context]
     cols = st.columns(4)
     cols[0].metric("实际路线", details["route"])
-    cols[1].metric("送入模型 / 返回", f"{len(context)} / {len(hits)}")
+    cols[1].metric("送入模型 / 可用块", f"{len(context)} / {len(evidence_hits)}")
     cols[2].metric("上下文内引用", len(valid))
     cols[3].metric("请求耗时", f"{elapsed_ms / 1000:.2f} 秒")
     st.subheader("回答")
@@ -48,10 +49,12 @@ def render(answer, hits, trace, details, elapsed_ms):
                    " · 引用 ID 匹配仅说明来源可查，仍需核对原文。")
         with st.expander("查看实际送入模型的上下文"):
             st.text(details["context"])
-        for i, hit in enumerate(hits, 1):
+        for i, hit in enumerate(evidence_hits, 1):
             doc = hit["entity"]
             key = doc["chunk_id"]
             label = "已引用" if key in valid else "已送入" if key in context else "未送入"
+            if "expanded_from" in hit:
+                label += " · 扩展自 " + hit["expanded_from"]
             with st.expander(f"{i} · {label} · {key}"):
                 st.text(doc["title"] + " · " + doc["source_url"])
                 st.text(doc["text"])

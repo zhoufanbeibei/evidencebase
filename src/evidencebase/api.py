@@ -30,6 +30,7 @@ class AskRequest(BaseModel):
     graph_db: Path = Path("data/graph/evidencebase_graph.db")
     collection: str = "evidencebase_chunks"
     limit: int = Field(default=5, ge=1, le=20)
+    expansion: Literal["none", "neighbor", "parent"] = "none"
     context_bytes: int | None = Field(default=None, gt=0)
     candidate_limit: int = Field(default=10, ge=1, le=50)
     rrf_k: int = Field(default=60, ge=1)
@@ -58,7 +59,7 @@ def ask(request: AskRequest) -> dict:
     details = {} if request.details else None
     try:
         answer, hits, queries = answer_question_with_trace(
-            context_bytes=request.context_bytes, trace=trace, details=details,
+            expansion=request.expansion, context_bytes=request.context_bytes, trace=trace, details=details,
             question=request.question,
             document_id=request.document_id,
             uri=request.uri,

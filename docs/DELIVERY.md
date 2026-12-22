@@ -415,3 +415,7 @@ python scripts/check_trace.py data/index/trace332.json
 ### Phase 34 质量回归
 
 [引用解析、精确块指标、上下文诊断和个人库验收](PHASE34.md)。原始答案与成绩保持冻结。
+
+### Phase 35 证据扩展
+
+[实现、盲测、验收和决策](PHASE35.md)。Docker API 实测问题“什么是 RAG？”，Hybrid、Top-2、4096 字节。none、neighbor、parent 分别增加 0、3、6 个候选，送入 2927、4096、4096 字节，引用 2、3、3 个块，无越界。扩展默认关闭。

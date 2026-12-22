@@ -6,6 +6,7 @@ from typing import Literal
 
 from evidencebase.context import compact_context, extract_citation_ids
 from evidencebase.embeddings import QwenEmbeddingProvider
+from evidencebase.expansion import balanced_context, expand
 from evidencebase.generation import QwenChatProvider
 from evidencebase.graph import QwenGraphQueryPlanner
 from evidencebase.graph import SQLiteGraphIndex
@@ -83,6 +84,7 @@ def answer_question_with_trace(
     context_bytes: int | None = None,
     trace: dict | None = None,
     details: dict | None = None,
+    expansion: str = "none",
 ) -> tuple[str, list[dict], list[str]]:
     started = perf_counter()
     if context_bytes is not None and context_bytes <= 0:
@@ -135,11 +137,14 @@ def answer_question_with_trace(
     setup = perf_counter()
     embedding_provider = QwenEmbeddingProvider.from_env()
     index = MilvusVectorIndex(uri, collection_name, embedding_provider.dimensions)
+    if expansion != "none" and (chunks_path is None or context_bytes is None):
+        raise ValueError("扩展需要文本块文件和上下文预算")
+    corpus = load_chunks(chunks_path) if strategy != "dense" or expansion != "none" else None
     if strategy != "dense":
         retriever = HybridRetriever(
             embedding_provider=embedding_provider,
             vector_index=index,
-            keyword_index=BM25KeywordIndex(load_chunks(chunks_path)),
+            keyword_index=BM25KeywordIndex(corpus),
         )
         if document_id:
             retriever.restrict_document(document_id)
@@ -202,15 +207,27 @@ def answer_question_with_trace(
             hit["route"] = strategy
     if details is not None:
         summarize(details)
-    answer = generate_answer(question, hits, context_bytes, trace, details)
+    if expansion == "none":
+        answer = generate_answer(question, hits, context_bytes, trace, details)
+    else:
+        expanded = expand(hits, corpus, expansion)
+        answer = generate_answer(question, expanded, context_bytes, trace, details, anchors=len(hits))
+        extra = expanded[len(hits):]
+        if trace is not None:
+            trace["expansion"] = expansion
+            trace["expanded_from"] = {h["entity"]["chunk_id"]: h["expanded_from"] for h in extra}
+        if details is not None:
+            details["expanded"] = extra
     if trace is not None:
         trace["total_ms"] = (perf_counter() - started) * 1000
     return answer, hits, queries
 
 
-def generate_answer(question, hits, context_bytes=None, trace=None, details=None):
+def generate_answer(question, hits, context_bytes=None, trace=None, details=None, *, anchors=None):
     started = perf_counter()
-    if context_bytes is None:
+    if anchors is not None:
+        context, ids = balanced_context(question, hits, context_bytes, anchors)
+    elif context_bytes is None:
         context = build_context(hits)
         ids = [hit["entity"]["chunk_id"] for hit in hits]
     else:

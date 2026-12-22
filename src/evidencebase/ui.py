@@ -110,8 +110,11 @@ def main() -> None:
             value=max(10, limit),
         )
         context_bytes = None
+        expansion = "none"
         if st.checkbox("压缩证据上下文"):
             context_bytes = st.number_input("证据预算（UTF-8 字节）", min_value=256, value=4096)
+            expansion = st.selectbox("证据扩展", ["none", "neighbor", "parent"],
+                                     help="neighbor 取相邻块，parent 取同文档四块一组的父块。扩展时按问题分配字节。")
         if personal:
             uri, chunks, graph_db = map(str, (lib.uri, lib.chunks, lib.graph))
             collection = "personal"
@@ -141,7 +144,7 @@ def main() -> None:
     )
     submitted = st.button("开始检索", type="primary", disabled=not question.strip())
     request_key = (question.strip(), strategy, rewrite, uri, chunks, graph_db, document_id, collection,
-                   limit, candidate_limit, context_bytes, lib.version() if personal else None)
+                   limit, candidate_limit, context_bytes, expansion, lib.version() if personal else None)
     if not submitted:
         previous = st.session_state.get("last_answer")
         if previous and previous[0] == request_key:
@@ -160,7 +163,7 @@ def main() -> None:
             response = requests.post(
                 api_url.rstrip("/") + "/ask",
                 json={
-                    "details": True, "context_bytes": context_bytes,
+                    "details": True, "expansion": expansion, "context_bytes": context_bytes,
                     "question": question.strip(), "strategy": strategy, "rewrite": rewrite,
                     "uri": uri, "chunks": chunks, "graph_db": graph_db, "document_id": document_id,
                     "collection": collection, "limit": limit, "candidate_limit": candidate_limit,
@@ -191,7 +194,7 @@ def main() -> None:
                 if personal and (lib.pending() or not lib.documents()):
                     raise ValueError("资料库已变化，请检查同步状态。")
                 answer, hits, _ = answer_question_with_trace(
-                    context_bytes=context_bytes, trace=trace, details=details,
+                    expansion=expansion, context_bytes=context_bytes, trace=trace, details=details,
                     question=question.strip(),
                     document_id=document_id,
                     uri=Path(uri),

@@ -71,6 +71,45 @@ def check_reviewed():
     return count
 
 
+def check_expansion():
+    from statistics import mean
+    from evaluate_expansion import MODES, BUDGET
+
+    policy = read_report("release/phase35_freeze")
+    report = read_report("release/phase35")
+    path = Path("data/eval/phase35_blind.jsonl")
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    require(sha256(raw).hexdigest() == policy["blind_sha256"] and BUDGET == policy["budget"], "Phase 35 drift")
+    blind = {q["id"]: q for q in map(json.loads, raw.splitlines())}
+    require(len(blind) == len(sources(path)) == 25, "Blind cohort")
+    for name in ("engineering_dev_v3", "engineering_test", "questions"):
+        require(not sources(path) & sources(f"data/eval/{name}.jsonl"), "Phase 35 shared label")
+    paired = report["blind"]
+    require(set(paired["ranks"]) == set(blind), "Blind ranks")
+    for questions, results in [(load_group("reviewed")[0], report["dev"]), (blind, paired["results"])]:
+        require(set(results) == set(MODES), "Missing ablation")
+        for result in results.values():
+            cases = result["cases"]
+            for key, case in zip(questions, cases, strict=True):
+                ids = case["context"]
+                q = questions[key]
+                require(key == case["id"] and 0 < case["size"] <= BUDGET and len(ids) == len(set(ids))
+                        and len(case["matches"]) == len(q["answer_points"])
+                        and evidence_scores(ids, q, len(ids))["recall_at_k"] == case["block_recall"], key)
+            require(result["phrase_recall"] == mean(mean(c["matches"]) for c in cases)
+                    and result["block_recall"] == mean(c["block_recall"] for c in cases)
+                    and result["mean_bytes"] == mean(c["size"] for c in cases)
+                    and result["complete"] == sum(all(c["matches"]) for c in cases), "Expansion summary")
+    for mode in (policy["baseline"], policy["candidate"]):
+        answers = [a for a in paired["answers"] if a["mode"] == mode]
+        for a, c in zip(answers, paired["results"][mode]["cases"], strict=True):
+            point = blind[a["id"]]["answer_points"][0]
+            require(a["id"] == c["id"] and a["match"] == (point.casefold() in a["answer"].casefold())
+                    and a["outside"] == sorted(set(extract_citation_ids(a["answer"])) - set(c["context"])),
+                    "Blind answers")
+    return len(paired["answers"])
+
+
 def check():
     dev = sources("data/eval/engineering_dev_v2.jsonl")
     require(dev.isdisjoint(sources("data/eval/engineering_test.jsonl")), "Shared evaluation source")
@@ -97,11 +136,12 @@ def check():
         ids = usage["context_ids"]
         require(set(ids) <= set(runs["Adaptive"]["chunks"][case["id"]]), "Unknown context block")
         require(set(usage["cited_ids"]) - set(ids) == set(usage["outside_context"]), "Citation mismatch")
-    for file in ("README.md", "docs/RUNBOOK.md", "docs/HANDOVER.md", "docs/REVIEWED.md", "docs/PHASE34.md"):
+    for file in ("README.md", "docs/RUNBOOK.md", "docs/HANDOVER.md", "docs/REVIEWED.md", "docs/PHASE34.md", "docs/PHASE35.md"):
         for path in re.findall(r"\]\(([^)]+)\)", Path(file).read_text("utf8")):
             if "://" not in path:
                 require((Path(file).parent / path.split("#")[0]).is_file(), f"Missing link in {file}: {path}")
     return {
+        "expansion_answers": check_expansion(),
         "reviewed_pairs": check_reviewed(),
         "retrieval_pairs": len(legacy) * len(old_runs) + len(questions) * len(runs),
         "adaptive": runs["Adaptive"]["metrics"],

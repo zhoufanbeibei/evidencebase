@@ -1,0 +1,14 @@
+{
+  "blind_sha256": "65ef37efc1bac94e2213a7ba36d55f923f2830ce53ac254f917c0037d2e19bda",
+  "strategy": "adaptive",
+  "top_k": 5,
+  "candidate_limit": 10,
+  "rrf_k": 60,
+  "budget": 4096,
+  "baseline": "original",
+  "candidate": "parent_balanced",
+  "parent_width": 4,
+  "anchor_reserve": 0.5,
+  "primary": "phrase_recall",
+  "secondary": ["block_recall", "complete", "mean_bytes", "answer_literal_match", "input_tokens"]
+}
