@@ -48,3 +48,22 @@ def cover(ranked, branches, limit):
             break
         keep.add(hit["chunk_id"])
     return [hit for hit in ranked if hit["chunk_id"] in keep]
+
+
+def evidence_ranks(ids, question, k=5):
+    """Count only labeled blocks, accepting equivalent evidence once per target."""
+    targets = dict(zip(question["expected_source_ids"], question["evidence_chunk_ids"], strict=True))
+    aliases = {chunk: targets[doc] for doc, chunks in question.get("alternatives", {}).items()
+               for chunk in chunks}
+    ranked = canonical_sources(ids[:k], aliases)
+    return ranked, list(targets.values())
+
+
+def evidence_scores(ids, question, k=5):
+    ranked, targets = evidence_ranks(ids, question, k)
+    return source_scores(ranked, set(targets), k)
+
+
+def missing_evidence(ids, question, k=5):
+    ranked, targets = evidence_ranks(ids, question, k)
+    return [key for key in targets if key not in ranked]

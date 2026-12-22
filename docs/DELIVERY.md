@@ -411,3 +411,7 @@ python scripts/check_trace.py data/index/trace332.json
 ### 审核后评估
 
 [开发集 v3、冻结配置、40 题保留集结果和验收步骤](REVIEWED.md)。前文的待审与保留状态是相应阶段的历史记录。
+
+### Phase 34 质量回归
+
+[引用解析、精确块指标、上下文诊断和个人库验收](PHASE34.md)。原始答案与成绩保持冻结。

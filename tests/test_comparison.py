@@ -68,6 +68,8 @@ def test_panel_switch(tmp_path, monkeypatch):
     assert any(x.value == "30" for x in app.metric)
     for label, count in [("审核开发集 v3 · 167 题", "167"), ("保留测试集 · 35 题", "35")]:
         app.selectbox(key="eval_group").select(label).run()
+        assert not app.exception and not app.error
+        assert any(x.label == "精确证据块对照" for x in app.expander)
         assert any(x.value == count for x in app.metric)
         app.segmented_control[0].set_value("耗时与用量").run()
         assert not app.exception and not app.error

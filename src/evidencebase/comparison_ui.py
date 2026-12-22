@@ -4,13 +4,13 @@ from collections import Counter
 import streamlit as st
 
 from evidencebase.evaluation.comparison import GROUPS, context_rows, load_group, read_report, source_id
-from evidencebase.evaluation.ranking import summarize
+from evidencebase.evaluation.ranking import evidence_scores, missing_evidence, summarize
 
 
 def metrics(name, scores):
     m = summarize(scores)
     return {"方案": name, "题数": m["scored"], "Hit@5": m["hit_at_k"], "Recall@5": m["recall_at_k"],
-            "全部找齐": sum(s["all_sources"] for s in scores), "MRR": m["mrr"], "nDCG@5": m["ndcg_at_k"]}
+            "Precision@5": m["precision_at_k"], "全部找齐": sum(s["all_sources"] for s in scores), "MRR": m["mrr"], "nDCG@5": m["ndcg_at_k"]}
 
 
 def retrieval(questions, runs, group):
@@ -34,6 +34,14 @@ def retrieval(questions, runs, group):
                      for k in ("Hit@5", "Recall@5", "MRR", "nDCG@5")})
     st.caption("Hit@5 衡量至少命中一个来源的题目比例，Recall@5 为每题命中来源比例的均值。"
                "MRR 取首个正确来源排名倒数的均值，nDCG@5 按排名折损并归一化。")
+    if group in ("reviewed", "holdout"):
+        with st.expander("精确证据块对照"):
+            evidence = []
+            for name, run in runs.items():
+                scores = [evidence_scores(run["chunks"][key], q) for key, q in questions.items()]
+                evidence.append(metrics(name, scores))
+            st.dataframe(evidence, hide_index=True)
+            st.caption("只计标注块及明确列出的等价块，同一目标只计一次。Precision@5 分母固定为 5。")
     st.subheader("分题型与失败定位")
     kinds = sorted({q["question_type"] for q in questions.values()})
     rows = []
@@ -81,6 +89,9 @@ def retrieval(questions, runs, group):
             seen.add(source)
             blocks.append({"名次": i, "来源": label, "块 ID": chunk})
         col.dataframe(blocks, hide_index=True)
+        if group in ("reviewed", "holdout"):
+            exact = evidence_scores(runs[name]["chunks"][key], q)
+            col.caption(f"证据块召回 {exact['recall_at_k']:.0%} · 缺失 " + ("、".join(missing_evidence(runs[name]["chunks"][key], q)) or "无"))
         missing = [s for s in q["expected_source_ids"] if s not in seen]
         col.caption("未找到 " + "、".join(missing) if missing else "已找齐标注来源")
 

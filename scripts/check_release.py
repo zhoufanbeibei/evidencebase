@@ -1,10 +1,12 @@
 """Offline release checks. No API keys, active index or held-out model run."""
 import json
 import re
+from hashlib import sha256
 from pathlib import Path
 
 from evidencebase.evaluation.answer_eval import fact_matches, refusal_metrics
 from evidencebase.context import extract_citation_ids
+from evidencebase.evaluation.ranking import evidence_scores, summarize
 from evidencebase.evaluation.comparison import context_rows, load_group, read_report
 
 
@@ -25,9 +27,13 @@ def check_reviewed():
     policy = read_report("release/reviewed_freeze")
     require(sources("data/eval/engineering_dev_v3.jsonl").isdisjoint(
         sources("data/eval/engineering_test.jsonl")), "Shared v3 source")
+    audit = read_report('release/evidence_audit')
     count = 0
     for split, group in (("dev", "reviewed"), ("test", "holdout")):
         questions, runs, reports = load_group(group)
+        for name, run in runs.items():
+            scores = [evidence_scores(run["chunks"][k], q) for k, q in questions.items()]
+            require(summarize(scores) == audit["metrics"][group][name], "Evidence metrics")
         count += len(questions) * len(runs)
         adaptive = reports[split + "_adaptive"]
         config = adaptive["config"]
@@ -41,10 +47,13 @@ def check_reviewed():
             require(tokens == sum(c["rerank_tokens"] for c in report["cases"]), "Unexpected token sum")
         require(adaptive["rerank_calls"] == sum(c["route"] == "rerank" for c in adaptive["cases"]),
                 "Adaptive count mismatch")
-    answers = read_report("answer_eval/holdout_answers")
+    raw = Path("experiments/answer_eval/holdout_answers.json").read_bytes().replace(b"\r\n", b"\n")
+    require(sha256(raw).hexdigest() == "ef3d12a63628d62e202afd4a05593fcaec59a0ccbae729ecb278bda1077d9ebf",
+            "Frozen answers changed")
+    answers = json.loads(raw)
     labels = [json.loads(s) for s in Path("data/eval/engineering_test.jsonl").read_text("utf8").splitlines()]
     require(answers["config"] == config and answers["budget"] == policy["context_bytes"], "Answer snapshot")
-    for q, case in zip(labels, answers["cases"], strict=True):
+    for q, case, replay in zip(labels, answers["cases"], audit["cases"], strict=True):
         usage = case["usage"]
         require(q["id"] == case["id"] and q["expected_source_ids"] == case["expected_source_ids"], "Label")
         if q["expected_source_ids"]:
@@ -53,8 +62,10 @@ def check_reviewed():
                 usage["context_bytes"] <= answers["budget"] and
                 set(usage["context_ids"]) <= set(case["retrieved"]), "Context")
         cited = extract_citation_ids(case["answer"])
-        require(cited == usage["cited_ids"] and
-                sorted(set(cited) - set(usage["context_ids"])) == usage["outside_context"], "Citations")
+        require(replay["id"] == q["id"] and replay["cited"] == cited and
+                replay["removed"] == sorted(set(usage["cited_ids"]) - set(cited)) and
+                replay["outside"] == sorted(set(cited) - set(usage["context_ids"])), "Replayed citations")
+        require(sorted(set(usage["cited_ids"]) - set(usage["context_ids"])) == usage["outside_context"], "Citations")
         require(case["matched"] == fact_matches(case["answer"], q), "Fact scoring")
     require(refusal_metrics(answers["cases"]) == answers["refusal"], "Refusal scoring")
     return count
@@ -86,7 +97,7 @@ def check():
         ids = usage["context_ids"]
         require(set(ids) <= set(runs["Adaptive"]["chunks"][case["id"]]), "Unknown context block")
         require(set(usage["cited_ids"]) - set(ids) == set(usage["outside_context"]), "Citation mismatch")
-    for file in ("README.md", "docs/RUNBOOK.md", "docs/HANDOVER.md", "docs/REVIEWED.md"):
+    for file in ("README.md", "docs/RUNBOOK.md", "docs/HANDOVER.md", "docs/REVIEWED.md", "docs/PHASE34.md"):
         for path in re.findall(r"\]\(([^)]+)\)", Path(file).read_text("utf8")):
             if "://" not in path:
                 require((Path(file).parent / path.split("#")[0]).is_file(), f"Missing link in {file}: {path}")

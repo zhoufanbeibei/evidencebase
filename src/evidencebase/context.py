@@ -1,13 +1,25 @@
 """Extract ranked evidence without changing the source records."""
 import re
 
+from markdown_it import MarkdownIt
+
 
 _CITATION_PATTERN = re.compile(r"\[(?:chunk_id:\s*)?([A-Za-z0-9][A-Za-z0-9_-]*)\](?!\()")
 
 
 def extract_citation_ids(answer: str) -> list[str]:
-    answer = re.sub(r"`[^`\n]*`", "", answer)
-    return list(dict.fromkeys(_CITATION_PATTERN.findall(answer)))
+    ids = {}
+    for block in MarkdownIt().parse(answer):
+        if block.type != "inline":
+            continue
+        in_link = False
+        for token in block.children:
+            if token.type in ("link_open", "link_close"):
+                in_link = token.type == "link_open"
+            elif token.type == "text" and not in_link:
+                for key in _CITATION_PATTERN.findall(token.content):
+                    ids[key] = None
+    return list(ids)
 
 
 def _trim_overlap(text, previous):
