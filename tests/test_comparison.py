@@ -66,3 +66,10 @@ def test_panel_switch(tmp_path, monkeypatch):
     app.selectbox(key="eval_group").select("历史回归 · 30 题").run()
     assert not app.exception and not app.error
     assert any(x.value == "30" for x in app.metric)
+    for label, count in [("审核开发集 v3 · 167 题", "167"), ("保留测试集 · 35 题", "35")]:
+        app.selectbox(key="eval_group").select(label).run()
+        assert any(x.value == count for x in app.metric)
+        app.segmented_control[0].set_value("耗时与用量").run()
+        assert not app.exception and not app.error
+        assert any(x.label == "Adaptive 重排次数" for x in app.metric)
+        app.segmented_control[0].set_value("检索对照").run()

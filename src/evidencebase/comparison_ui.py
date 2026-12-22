@@ -16,7 +16,7 @@ def metrics(name, scores):
 def retrieval(questions, runs, group):
     names = list(runs)
     left, right = st.columns(2)
-    base = left.selectbox("基线", names, index=names.index("decompose · Rerank") if group == "dev" else 0)
+    base = left.selectbox("基线", names, index=names.index("decompose · Rerank") if group != "legacy" else 0)
     target = right.selectbox("对照方案", [n for n in names if n != base], index=len(names) - 2)
     a, b = runs[base], runs[target]
     cols = st.columns(5)
@@ -98,9 +98,10 @@ def usage(reports):
                      "重排均值 ms": times.get("rerank_mean"), "重排 P95 ms": times.get("rerank_p95")})
     st.dataframe(rows, hide_index=True)
     st.caption("整组题集的 Token 用量。空白表示未记录或未执行。Dense 不含向量化，Hybrid 只计额外关键词与融合，重排含候选构建。")
-    if "phase31_adaptive" in reports:
-        d = reports["phase31_adaptive"]
-        full = reports["phase31_decompose"]["usage"]["rerank_tokens"]
+    for name, d in reports.items():
+        if not name.endswith("_adaptive"):
+            continue
+        full = reports[name.replace("_adaptive", "_decompose")]["usage"]["rerank_tokens"]
         a, b, c = st.columns(3)
         a.metric("Adaptive 重排次数", f"{d['rerank_calls']} / {len(d['cases'])}")
         b.metric("重排 Token", f"{d['rerank_tokens']:,}", f"{d['rerank_tokens']/full - 1:.2%}", delta_color="inverse")
@@ -147,11 +148,16 @@ def refusal():
 
 
 def panel():
-    label = st.selectbox("评估题集", ["工程开发集 v2 · 140 题", "历史回归 · 30 题"], key="eval_group")
-    group = "dev" if label.startswith("工程") else "legacy"
+    options = {
+        "工程开发集 v2 · 140 题": ("dev", "审核前基线，排除 20 道拒答题。"),
+        "审核开发集 v3 · 167 题": ("reviewed", "拆分 27 道并列题，排除 20 道拒答题。请在同一版本内比较。"),
+        "保留测试集 · 35 题": ("holdout", "冻结策略后评估。另有 5 道拒答题，不进入检索指标。"),
+        "历史回归 · 30 题": ("legacy", "与扩展库分开统计。"),
+    }
+    label = st.selectbox("评估题集", list(options), key="eval_group")
+    group, note = options[label]
     questions, runs, reports = load_group(group)
-    st.caption("只读历史实验 · 不使用当前个人库，不调用模型。" +
-               ("开发集标注待人工确认，已排除 20 道不可回答题，未使用留出集。" if group == "dev" else "与扩展库分开统计。"))
+    st.caption("只读历史实验 · 不使用当前个人库，不调用模型。" + note)
     sections = ["检索对照", "耗时与用量", "复现条件"]
     if group == "dev":
         sections += ["答案与引用", "拒答抽查"]

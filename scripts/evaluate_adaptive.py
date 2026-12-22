@@ -1,4 +1,4 @@
-"""Replay the v2 development set against the saved decompose baseline."""
+"""Replay a question set against the saved decompose baseline."""
 import hashlib
 import json
 import sys
@@ -27,9 +27,11 @@ def rank_branches(question, pairs, retriever, reranker, candidate_limit, rrf_k):
     return ranked, branches
 
 
-def evaluate(uri):
-    base = json.loads(Path("experiments/ranking/phase31_decompose.json").read_text("utf8"))
-    questions = Path("data/eval/engineering_dev_v2.jsonl")
+def evaluate(uri, questions=Path("data/eval/engineering_dev_v2.jsonl"),
+             baseline=Path("experiments/ranking/phase31_decompose.json")):
+    base = json.loads(baseline.read_text("utf8"))
+    if base["rewrite"]["strategy"] != "decompose":
+        raise ValueError("Expected a decompose baseline")
     chunks = Path("data/chunks/engineering.jsonl")
     for name, path in [("questions", questions), ("chunks", chunks)]:
         if hashlib.sha256(path.read_bytes()).hexdigest() != base["config"][name + "_sha256"]:

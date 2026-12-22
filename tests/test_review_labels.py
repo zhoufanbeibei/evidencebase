@@ -50,3 +50,24 @@ def test_revision_only_changes_reviewed_rows_and_keeps_holdout_disjoint():
         assert test_docs.isdisjoint(q["expected_source_ids"])
         for chunks in q.get("alternatives", {}).values():
             assert test_docs.isdisjoint(k.rsplit("-", 1)[0] for k in chunks)
+
+
+def test_reviewed_split_preserves_lineage_and_evidence():
+    from pathlib import Path
+    from evidencebase.evaluation.retrieval_eval import load_questions
+
+    data = Path("data/eval")
+    old = load_questions(data / "engineering_dev_v2.jsonl")
+    new = load_questions(data / "engineering_dev_v3.jsonl")
+    test = load_questions(data / "engineering_test.jsonl")
+    assert len(new) == 187
+    assert len({q["id"] for q in new + test}) == len({q["question"] for q in new + test}) == 227
+    assert sum(q in old for q in new) == 119
+    assert sum(not q["expected_source_ids"] for q in new) == 20
+    for q in old:
+        children = [x for x in new if x["id"].rstrip("ab") == q["id"]]
+        assert [x["id"] for x in children] in ([q["id"]], [q["id"] + "a", q["id"] + "b"])
+        def anchors(rows):
+            return sorted(triple for row in rows for triple in zip(
+                row["expected_source_ids"], row["evidence_chunk_ids"], row["answer_points"], strict=True))
+        assert anchors(children) == anchors([q])

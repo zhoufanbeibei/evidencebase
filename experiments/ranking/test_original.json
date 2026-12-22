@@ -1,0 +1,2744 @@
+{
+  "question_count": 35,
+  "excluded_unanswerable": 5,
+  "top_k": 5,
+  "rrf_k": 60,
+  "dense": {
+    "hit_count": 34,
+    "recall_at_k": 0.9714285714285714,
+    "source_metrics": {
+      "scored": 35,
+      "hit_at_k": 0.9714285714285714,
+      "recall_at_k": 0.8571428571428571,
+      "precision_at_k": 0.2285714285714286,
+      "ndcg_at_k": 0.7998548599689629,
+      "all_sources": 0.7428571428571429,
+      "mrr": 0.8404761904761905
+    },
+    "by_type": {
+      "comparison": {
+        "scored": 6,
+        "hit_at_k": 1,
+        "recall_at_k": 0.6666666666666666,
+        "precision_at_k": 0.26666666666666666,
+        "ndcg_at_k": 0.6194428156057374,
+        "all_sources": 0.3333333333333333,
+        "mrr": 0.7638888888888888
+      },
+      "keyword_exact": {
+        "scored": 6,
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1,
+        "mrr": 1.0
+      },
+      "multi_hop": {
+        "scored": 8,
+        "hit_at_k": 1,
+        "recall_at_k": 0.75,
+        "precision_at_k": 0.30000000000000004,
+        "ndcg_at_k": 0.7145821117043031,
+        "all_sources": 0.5,
+        "mrr": 0.84375
+      },
+      "single_hop": {
+        "scored": 8,
+        "hit_at_k": 0.875,
+        "recall_at_k": 0.875,
+        "precision_at_k": 0.17500000000000002,
+        "ndcg_at_k": 0.8288662191964322,
+        "all_sources": 0.875,
+        "mrr": 0.8125
+      },
+      "troubleshooting": {
+        "scored": 3,
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "ndcg_at_k": 0.643558852691131,
+        "all_sources": 1,
+        "mrr": 0.5277777777777778
+      },
+      "version_sensitive": {
+        "scored": 4,
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1,
+        "mrr": 1.0
+      }
+    }
+  },
+  "hybrid": {
+    "hit_count": 31,
+    "recall_at_k": 0.8857142857142857,
+    "source_metrics": {
+      "scored": 35,
+      "hit_at_k": 0.8857142857142857,
+      "recall_at_k": 0.8,
+      "precision_at_k": 0.21142857142857144,
+      "ndcg_at_k": 0.741917588170466,
+      "all_sources": 0.7142857142857143,
+      "mrr": 0.7876190476190477
+    },
+    "by_type": {
+      "comparison": {
+        "scored": 6,
+        "hit_at_k": 0.8333333333333334,
+        "recall_at_k": 0.5833333333333334,
+        "precision_at_k": 0.23333333333333334,
+        "ndcg_at_k": 0.5012105679087064,
+        "all_sources": 0.3333333333333333,
+        "mrr": 0.6166666666666667
+      },
+      "keyword_exact": {
+        "scored": 6,
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1,
+        "mrr": 1.0
+      },
+      "multi_hop": {
+        "scored": 8,
+        "hit_at_k": 0.875,
+        "recall_at_k": 0.6875,
+        "precision_at_k": 0.275,
+        "ndcg_at_k": 0.6341249214099413,
+        "all_sources": 0.5,
+        "mrr": 0.7916666666666666
+      },
+      "single_hop": {
+        "scored": 8,
+        "hit_at_k": 0.875,
+        "recall_at_k": 0.875,
+        "precision_at_k": 0.17500000000000002,
+        "ndcg_at_k": 0.8125,
+        "all_sources": 0.875,
+        "mrr": 0.7916666666666666
+      },
+      "troubleshooting": {
+        "scored": 3,
+        "hit_at_k": 0.6666666666666666,
+        "recall_at_k": 0.6666666666666666,
+        "precision_at_k": 0.13333333333333333,
+        "ndcg_at_k": 0.46228426907818054,
+        "all_sources": 0.6666666666666666,
+        "mrr": 0.4
+      },
+      "version_sensitive": {
+        "scored": 4,
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1,
+        "mrr": 1.0
+      }
+    }
+  },
+  "rewrite": {
+    "strategy": "original",
+    "query_count_total": 35,
+    "query_count_mean": 1.0
+  },
+  "usage": {
+    "embedding_tokens": 1532,
+    "rerank_tokens": 112203
+  },
+  "latency_ms": {
+    "embedding_batch_total": 1445.5874999985099,
+    "dense_mean": 17.99271142476105,
+    "hybrid_mean": 21.983194292988628,
+    "dense_p95": 4.016399965621531,
+    "hybrid_p95": 40.01190001145005,
+    "rewrite_mean": 0.0004228553734719753,
+    "rewrite_p95": 0.000800006091594696,
+    "rerank_mean": 397.1475542822321,
+    "rerank_p95": 439.99670003540814,
+    "dense_p50": 3.505699976813048,
+    "hybrid_p50": 19.5953999646008,
+    "rerank_p50": 396.70960005605593
+  },
+  "cases": [
+    {
+      "id": "eng000",
+      "question_type": "version_sensitive",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-4ab68a032ab83440"
+      ],
+      "rewrite_queries": [
+        "FastAPI 从哪个版本开始允许配置 separate_input_output_schemas？"
+      ],
+      "dense_chunks": [
+        "fastapi-4ab68a032ab83440-0006",
+        "fastapi-4ab68a032ab83440-0000",
+        "fastapi-4ab68a032ab83440-0005",
+        "fastapi-4ab68a032ab83440-0001",
+        "fastapi-4ab68a032ab83440-0004"
+      ],
+      "hybrid_chunks": [
+        "fastapi-4ab68a032ab83440-0006",
+        "all-in-rag-c9c044e21d68d022-0009",
+        "fastapi-4ab68a032ab83440-0000",
+        "vector-database-0004",
+        "fastapi-4ab68a032ab83440-0005"
+      ],
+      "candidate_chunks": [
+        "fastapi-4ab68a032ab83440-0006",
+        "all-in-rag-c9c044e21d68d022-0009",
+        "fastapi-4ab68a032ab83440-0000",
+        "vector-database-0004",
+        "fastapi-4ab68a032ab83440-0005",
+        "knowledge-graph-rag-0002",
+        "fastapi-4ab68a032ab83440-0001",
+        "rag-quickstart-0008",
+        "fastapi-4ab68a032ab83440-0004",
+        "text-chunking-0013"
+      ],
+      "rerank_tokens": 2845,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-4ab68a032ab83440-0006",
+        "fastapi-4ab68a032ab83440-0000",
+        "fastapi-4ab68a032ab83440-0005",
+        "fastapi-4ab68a032ab83440-0004",
+        "fastapi-4ab68a032ab83440-0001"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng001",
+      "question_type": "version_sensitive",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-c7672386ae759bd6"
+      ],
+      "rewrite_queries": [
+        "FastAPI 从 0.95.0 版本开始新增支持并开始推荐使用哪一种类型注解写法来声明依赖等参数？"
+      ],
+      "dense_chunks": [
+        "fastapi-c7672386ae759bd6-0003",
+        "fastapi-dc0571d580ba925d-0005",
+        "fastapi-c7672386ae759bd6-0007",
+        "fastapi-dc0571d580ba925d-0009",
+        "fastapi-c7672386ae759bd6-0006"
+      ],
+      "hybrid_chunks": [
+        "fastapi-c7672386ae759bd6-0003",
+        "all-in-rag-0f547d9809323312-0005",
+        "fastapi-dc0571d580ba925d-0005",
+        "vector-database-0004",
+        "fastapi-c7672386ae759bd6-0007"
+      ],
+      "candidate_chunks": [
+        "fastapi-c7672386ae759bd6-0003",
+        "all-in-rag-0f547d9809323312-0005",
+        "fastapi-dc0571d580ba925d-0005",
+        "vector-database-0004",
+        "fastapi-c7672386ae759bd6-0007",
+        "text-chunking-0013",
+        "fastapi-dc0571d580ba925d-0009",
+        "knowledge-graph-rag-0002",
+        "fastapi-c7672386ae759bd6-0006",
+        "all-in-rag-62141e970e368ea6-0005"
+      ],
+      "rerank_tokens": 3373,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-c7672386ae759bd6-0003",
+        "fastapi-dc0571d580ba925d-0005",
+        "fastapi-dc0571d580ba925d-0009",
+        "fastapi-c7672386ae759bd6-0006",
+        "fastapi-c7672386ae759bd6-0007"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng002",
+      "question_type": "version_sensitive",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-aea4f04469545850"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 中，表单字段用 Pydantic 模型整体接收需要至少哪个版本？"
+      ],
+      "dense_chunks": [
+        "fastapi-aea4f04469545850-0000",
+        "fastapi-aea4f04469545850-0001",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-1fa63c53860dfe9c-0002",
+        "fastapi-65375f5ff08ae004-0006"
+      ],
+      "hybrid_chunks": [
+        "fastapi-aea4f04469545850-0000",
+        "all-in-rag-0f547d9809323312-0004",
+        "fastapi-aea4f04469545850-0001",
+        "rag-quickstart-0009",
+        "fastapi-aea4f04469545850-0006"
+      ],
+      "candidate_chunks": [
+        "fastapi-aea4f04469545850-0000",
+        "all-in-rag-0f547d9809323312-0004",
+        "fastapi-aea4f04469545850-0001",
+        "rag-quickstart-0009",
+        "fastapi-aea4f04469545850-0006",
+        "knowledge-graph-rag-0001",
+        "fastapi-1fa63c53860dfe9c-0002",
+        "all-in-rag-c9c044e21d68d022-0002",
+        "fastapi-65375f5ff08ae004-0006",
+        "all-in-rag-954b892bf84a68d6-0011"
+      ],
+      "rerank_tokens": 3181,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-aea4f04469545850-0000",
+        "fastapi-aea4f04469545850-0001",
+        "fastapi-65375f5ff08ae004-0006",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-1fa63c53860dfe9c-0002"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng003",
+      "question_type": "version_sensitive",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-aea4f04469545850"
+      ],
+      "rewrite_queries": [
+        "FastAPI 表单模型拒绝未声明字段的支持是哪个版本加入的？"
+      ],
+      "dense_chunks": [
+        "fastapi-aea4f04469545850-0001",
+        "fastapi-aea4f04469545850-0000",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-aea4f04469545850-0004",
+        "fastapi-aea4f04469545850-0002"
+      ],
+      "hybrid_chunks": [
+        "fastapi-aea4f04469545850-0001",
+        "all-in-rag-954b892bf84a68d6-0003",
+        "fastapi-aea4f04469545850-0000",
+        "all-in-rag-0f547d9809323312-0005",
+        "fastapi-aea4f04469545850-0006"
+      ],
+      "candidate_chunks": [
+        "fastapi-aea4f04469545850-0001",
+        "all-in-rag-954b892bf84a68d6-0003",
+        "fastapi-aea4f04469545850-0000",
+        "all-in-rag-0f547d9809323312-0005",
+        "fastapi-aea4f04469545850-0006",
+        "vector-embedding-0004",
+        "fastapi-aea4f04469545850-0004",
+        "rag-quickstart-0004",
+        "fastapi-aea4f04469545850-0002",
+        "vector-embedding-0007"
+      ],
+      "rerank_tokens": 3029,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-aea4f04469545850-0001",
+        "fastapi-aea4f04469545850-0000",
+        "fastapi-aea4f04469545850-0004",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-aea4f04469545850-0002"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng004",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-1b46ab9d53508467",
+        "fastapi-98eb7415261d50f5"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 项目中启用跨域支持时，除了使用 FastAPI 提供的中间件外，还可以从哪个模块导入 CORSMiddleware？另外，生产环境中若用服务器上的一台程序统一接收加密的 HTTPS 请求、把解密后的 HTTP 请求转给 FastAPI 应用再把响应加密回传，这种服务器通常被称为什么？"
+      ],
+      "dense_chunks": [
+        "fastapi-1b46ab9d53508467-0008",
+        "fastapi-98eb7415261d50f5-0004",
+        "fastapi-1b46ab9d53508467-0002",
+        "fastapi-57ba9e7d2f639f50-0000",
+        "fastapi-19ea9b83323d9080-0002"
+      ],
+      "hybrid_chunks": [
+        "fastapi-1b46ab9d53508467-0008",
+        "all-in-rag-62141e970e368ea6-0001",
+        "fastapi-98eb7415261d50f5-0004",
+        "data-loading-0000",
+        "fastapi-1b46ab9d53508467-0002"
+      ],
+      "candidate_chunks": [
+        "fastapi-1b46ab9d53508467-0008",
+        "all-in-rag-62141e970e368ea6-0001",
+        "fastapi-98eb7415261d50f5-0004",
+        "data-loading-0000",
+        "fastapi-1b46ab9d53508467-0002",
+        "all-in-rag-0f547d9809323312-0006",
+        "fastapi-57ba9e7d2f639f50-0000",
+        "all-in-rag-62141e970e368ea6-0002",
+        "fastapi-19ea9b83323d9080-0002",
+        "all-in-rag-0f547d9809323312-0000"
+      ],
+      "rerank_tokens": 3515,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-98eb7415261d50f5-0004",
+        "fastapi-1b46ab9d53508467-0008",
+        "fastapi-57ba9e7d2f639f50-0000",
+        "fastapi-1b46ab9d53508467-0002",
+        "fastapi-19ea9b83323d9080-0002"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng005",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-c2364da5e1166caa",
+        "fastapi-d64d75bdaf65ccf4"
+      ],
+      "rewrite_queries": [
+        "在准备一份 FastAPI 团队分享稿时：第一步，查阅依赖测试相关文档，指出当测试期间不希望运行原始依赖及其子依赖、而只想在测试中提供替代依赖时，文档给出的做法标题是什么；第二步，查阅项目历史文档，指出 FastAPI 的历史在很大程度上是谁的历史。"
+      ],
+      "dense_chunks": [
+        "fastapi-a414a2f838b1a32d-0010",
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "fastapi-c2364da5e1166caa-0002",
+        "fastapi-c7672386ae759bd6-0010",
+        "fastapi-c7672386ae759bd6-0000"
+      ],
+      "hybrid_chunks": [
+        "fastapi-a414a2f838b1a32d-0010",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "vector-embedding-0008",
+        "fastapi-c2364da5e1166caa-0002"
+      ],
+      "candidate_chunks": [
+        "fastapi-a414a2f838b1a32d-0010",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "vector-embedding-0008",
+        "fastapi-c2364da5e1166caa-0002",
+        "query-rewriting-0005",
+        "fastapi-c7672386ae759bd6-0010",
+        "all-in-rag-89b21f3b799d5449-0005",
+        "fastapi-c7672386ae759bd6-0000",
+        "query-rewriting-0006"
+      ],
+      "rerank_tokens": 3331,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "fastapi-c2364da5e1166caa-0002",
+        "fastapi-a414a2f838b1a32d-0010",
+        "fastapi-c7672386ae759bd6-0000",
+        "fastapi-c7672386ae759bd6-0010"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6934264036172708,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg_at_k": 0.5437713091520254,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng006",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-98eb7415261d50f5",
+        "fastapi-d64d75bdaf65ccf4"
+      ],
+      "rewrite_queries": [
+        "在规划 FastAPI 应用的生产部署时，同一台服务器上负责接收加密的 HTTPS 请求、把解密后的 HTTP 请求转交给应用的那个程序被称为什么？另外，FastAPI 项目的历史在很大程度上是哪一部分的历史？"
+      ],
+      "dense_chunks": [
+        "fastapi-98eb7415261d50f5-0004",
+        "fastapi-bcb69b26ed03a0a2-0004",
+        "fastapi-badcb4857822329c-0025",
+        "fastapi-98eb7415261d50f5-0019",
+        "fastapi-4b41cbb30fdd709a-0000"
+      ],
+      "hybrid_chunks": [
+        "fastapi-98eb7415261d50f5-0004",
+        "all-in-rag-0f547d9809323312-0000",
+        "fastapi-bcb69b26ed03a0a2-0004",
+        "all-in-rag-0f547d9809323312-0006",
+        "fastapi-badcb4857822329c-0025"
+      ],
+      "candidate_chunks": [
+        "fastapi-98eb7415261d50f5-0004",
+        "all-in-rag-0f547d9809323312-0000",
+        "fastapi-bcb69b26ed03a0a2-0004",
+        "all-in-rag-0f547d9809323312-0006",
+        "fastapi-badcb4857822329c-0025",
+        "milvus-practice-0005",
+        "fastapi-98eb7415261d50f5-0019",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "fastapi-4b41cbb30fdd709a-0000",
+        "all-in-rag-c9c044e21d68d022-0003"
+      ],
+      "rerank_tokens": 3311,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-98eb7415261d50f5-0004",
+        "fastapi-98eb7415261d50f5-0019",
+        "fastapi-badcb4857822329c-0025",
+        "fastapi-4b41cbb30fdd709a-0000",
+        "fastapi-bcb69b26ed03a0a2-0004"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      }
+    },
+    {
+      "id": "eng007",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": false,
+      "expected_source_ids": [
+        "fastapi-726b6c39bbaac2eb",
+        "fastapi-ca04805426fc5ea9"
+      ],
+      "rewrite_queries": [
+        "为一个支持第三方账号登录的 FastAPI 项目做安全设计与接口测试时：先确认 Google 登录所采用的、建立在 OAuth2 之上的规范名称是什么；再确认编写测试用例时，TestClient 除 fastapi.testclient 外还可以直接从哪个模块导入？"
+      ],
+      "dense_chunks": [
+        "fastapi-496505484404e408-0002",
+        "fastapi-496505484404e408-0004",
+        "fastapi-9f27f37ad4ebb0b6-0008",
+        "fastapi-ca04805426fc5ea9-0005",
+        "fastapi-d7ca6f34a3570de2-0000"
+      ],
+      "hybrid_chunks": [
+        "fastapi-496505484404e408-0002",
+        "all-in-rag-62141e970e368ea6-0005",
+        "fastapi-496505484404e408-0004",
+        "all-in-rag-62141e970e368ea6-0001",
+        "fastapi-9f27f37ad4ebb0b6-0008"
+      ],
+      "candidate_chunks": [
+        "fastapi-496505484404e408-0002",
+        "all-in-rag-62141e970e368ea6-0005",
+        "fastapi-496505484404e408-0004",
+        "all-in-rag-62141e970e368ea6-0001",
+        "fastapi-9f27f37ad4ebb0b6-0008",
+        "all-in-rag-62141e970e368ea6-0000",
+        "fastapi-ca04805426fc5ea9-0005",
+        "milvus-practice-0005",
+        "fastapi-d7ca6f34a3570de2-0000",
+        "rag-quickstart-0000"
+      ],
+      "rerank_tokens": 3295,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-d7ca6f34a3570de2-0000",
+        "fastapi-496505484404e408-0002",
+        "fastapi-496505484404e408-0004",
+        "fastapi-ca04805426fc5ea9-0005",
+        "fastapi-9f27f37ad4ebb0b6-0008"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.25,
+        "ndcg_at_k": 0.2640681225725909,
+        "all_sources": 0
+      },
+      "hybrid_scores": {
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_k": 0.0,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.25,
+        "ndcg_at_k": 0.2640681225725909,
+        "all_sources": 0
+      }
+    },
+    {
+      "id": "eng008",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-34b5853ca9872535",
+        "fastapi-d64d75bdaf65ccf4"
+      ],
+      "rewrite_queries": [
+        "FastAPI 项目的历史在很大程度上是谁的历史？另外在手动部署 FastAPI 应用时，若不用安装后自带的 fastapi run 启动方式，而改用 uv 手动安装 Uvicorn 这个 ASGI 服务器，应执行哪条命令？"
+      ],
+      "dense_chunks": [
+        "fastapi-34b5853ca9872535-0006",
+        "fastapi-34b5853ca9872535-0004",
+        "fastapi-34b5853ca9872535-0007",
+        "fastapi-34b5853ca9872535-0000",
+        "fastapi-dad5c56e144ea799-0006"
+      ],
+      "hybrid_chunks": [
+        "fastapi-34b5853ca9872535-0006",
+        "milvus-practice-0002",
+        "fastapi-34b5853ca9872535-0004",
+        "all-in-rag-a2ca1dd1e1835d98-0001",
+        "fastapi-34b5853ca9872535-0007"
+      ],
+      "candidate_chunks": [
+        "fastapi-34b5853ca9872535-0006",
+        "milvus-practice-0002",
+        "fastapi-34b5853ca9872535-0004",
+        "all-in-rag-a2ca1dd1e1835d98-0001",
+        "fastapi-34b5853ca9872535-0007",
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "fastapi-34b5853ca9872535-0000",
+        "milvus-practice-0000",
+        "fastapi-dad5c56e144ea799-0006",
+        "all-in-rag-62141e970e368ea6-0005"
+      ],
+      "rerank_tokens": 3491,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-34b5853ca9872535-0000",
+        "fastapi-34b5853ca9872535-0007",
+        "fastapi-dad5c56e144ea799-0006",
+        "fastapi-34b5853ca9872535-0004",
+        "fastapi-34b5853ca9872535-0006"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      }
+    },
+    {
+      "id": "eng009",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-1b46ab9d53508467",
+        "fastapi-a88cf9a7c49fc12d"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 中同时声明多个 body 参数时，如果想再额外增加一个可选的查询参数而不显式使用 Query，可以直接写的参数声明语句是什么？该接口上线后需要允许浏览器跨域调用，CORS 中间件判定“简单请求”所依据的请求头是哪一个？"
+      ],
+      "dense_chunks": [
+        "fastapi-a88cf9a7c49fc12d-0000",
+        "fastapi-a88cf9a7c49fc12d-0007",
+        "fastapi-a88cf9a7c49fc12d-0004",
+        "fastapi-d81410dabcdddbe1-0006",
+        "fastapi-1bd820da2c9b174e-0011"
+      ],
+      "hybrid_chunks": [
+        "fastapi-a88cf9a7c49fc12d-0000",
+        "all-in-rag-0f547d9809323312-0006",
+        "fastapi-a88cf9a7c49fc12d-0007",
+        "milvus-practice-0005",
+        "fastapi-a88cf9a7c49fc12d-0004"
+      ],
+      "candidate_chunks": [
+        "fastapi-a88cf9a7c49fc12d-0000",
+        "all-in-rag-0f547d9809323312-0006",
+        "fastapi-a88cf9a7c49fc12d-0007",
+        "milvus-practice-0005",
+        "fastapi-a88cf9a7c49fc12d-0004",
+        "hybrid-search-0005",
+        "fastapi-d81410dabcdddbe1-0006",
+        "milvus-practice-0009",
+        "fastapi-1bd820da2c9b174e-0011",
+        "all-in-rag-9e2b5094df9e155b-0000"
+      ],
+      "rerank_tokens": 3343,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-a88cf9a7c49fc12d-0004",
+        "fastapi-a88cf9a7c49fc12d-0000",
+        "fastapi-d81410dabcdddbe1-0006",
+        "fastapi-a88cf9a7c49fc12d-0007",
+        "fastapi-1bd820da2c9b174e-0011"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      }
+    },
+    {
+      "id": "eng010",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-8f625843ad5dc716",
+        "fastapi-967634d5c083980f"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 安全教程中，上一章已让路径操作函数拿到 token 字符串，接下来要先定义 Pydantic 用户模型，再新建哪个依赖来返回当前用户？另外，若想让该项目的接口文档关闭语法高亮，应在创建 FastAPI() 应用对象时传入哪个参数来传递这些配置？"
+      ],
+      "dense_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-9f27f37ad4ebb0b6-0011",
+        "fastapi-967634d5c083980f-0000",
+        "fastapi-38b00bb1d68cc257-0002",
+        "fastapi-967634d5c083980f-0002"
+      ],
+      "hybrid_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "rag-quickstart-0009",
+        "fastapi-9f27f37ad4ebb0b6-0011",
+        "query-rewriting-0006",
+        "fastapi-967634d5c083980f-0000"
+      ],
+      "candidate_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "rag-quickstart-0009",
+        "fastapi-9f27f37ad4ebb0b6-0011",
+        "query-rewriting-0006",
+        "fastapi-967634d5c083980f-0000",
+        "all-in-rag-0f547d9809323312-0005",
+        "fastapi-38b00bb1d68cc257-0002",
+        "all-in-rag-c0ff3b2321a2d08a-0003",
+        "fastapi-967634d5c083980f-0002",
+        "all-in-rag-0f547d9809323312-0006"
+      ],
+      "rerank_tokens": 3626,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-967634d5c083980f-0000",
+        "fastapi-9f27f37ad4ebb0b6-0011",
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-967634d5c083980f-0002",
+        "fastapi-38b00bb1d68cc257-0002"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8503449055347546,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng011",
+      "question_type": "multi_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-34b5853ca9872535",
+        "fastapi-bdd03da2050601fe"
+      ],
+      "rewrite_queries": [
+        "手动部署 FastAPI 项目时，若要额外安装带标准依赖的 Uvicorn 作为 ASGI 服务器，应执行哪条命令？另外，如果该项目还需要在某个路径下挂载 WSGI（Flask）应用，原先从 fastapi.middleware.wsgi 导入 WSGIMiddleware 的方式已被弃用，现在应该改为从哪个包导入？"
+      ],
+      "dense_chunks": [
+        "fastapi-34b5853ca9872535-0007",
+        "fastapi-bdd03da2050601fe-0001",
+        "fastapi-19ea9b83323d9080-0001",
+        "fastapi-34b5853ca9872535-0006",
+        "fastapi-34b5853ca9872535-0004"
+      ],
+      "hybrid_chunks": [
+        "fastapi-34b5853ca9872535-0007",
+        "all-in-rag-62141e970e368ea6-0005",
+        "fastapi-bdd03da2050601fe-0001",
+        "all-in-rag-a2ca1dd1e1835d98-0001",
+        "fastapi-19ea9b83323d9080-0001"
+      ],
+      "candidate_chunks": [
+        "fastapi-34b5853ca9872535-0007",
+        "all-in-rag-62141e970e368ea6-0005",
+        "fastapi-bdd03da2050601fe-0001",
+        "all-in-rag-a2ca1dd1e1835d98-0001",
+        "fastapi-19ea9b83323d9080-0001",
+        "milvus-practice-0000",
+        "fastapi-34b5853ca9872535-0006",
+        "all-in-rag-62141e970e368ea6-0013",
+        "fastapi-34b5853ca9872535-0004",
+        "vector-database-0004"
+      ],
+      "rerank_tokens": 3501,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-bdd03da2050601fe-0001",
+        "fastapi-34b5853ca9872535-0007",
+        "fastapi-34b5853ca9872535-0006",
+        "fastapi-34b5853ca9872535-0004",
+        "fastapi-19ea9b83323d9080-0001"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng012",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-4ab68a032ab83440",
+        "fastapi-726b6c39bbaac2eb"
+      ],
+      "rewrite_queries": [
+        "在接口规范与认证规范的处理方式上，FastAPI 对含默认值的 Pydantic 模型会在生成的 OpenAPI 中产生几套 JSON Schema，而 OpenID Connect 又是在哪一个规范的基础上扩展制定的？"
+      ],
+      "dense_chunks": [
+        "fastapi-726b6c39bbaac2eb-0003",
+        "fastapi-e81db0900884e749-0002",
+        "fastapi-496505484404e408-0004",
+        "fastapi-108541048b4c8475-0000",
+        "fastapi-58f027be180a7e25-0005"
+      ],
+      "hybrid_chunks": [
+        "fastapi-726b6c39bbaac2eb-0003",
+        "text-chunking-0013",
+        "fastapi-e81db0900884e749-0002",
+        "all-in-rag-954b892bf84a68d6-0000",
+        "fastapi-496505484404e408-0004"
+      ],
+      "candidate_chunks": [
+        "fastapi-726b6c39bbaac2eb-0003",
+        "text-chunking-0013",
+        "fastapi-e81db0900884e749-0002",
+        "all-in-rag-954b892bf84a68d6-0000",
+        "fastapi-496505484404e408-0004",
+        "all-in-rag-0f547d9809323312-0003",
+        "fastapi-108541048b4c8475-0000",
+        "rag-intro-0013",
+        "fastapi-58f027be180a7e25-0005",
+        "all-in-rag-0f547d9809323312-0004"
+      ],
+      "rerank_tokens": 3235,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-e81db0900884e749-0002",
+        "fastapi-726b6c39bbaac2eb-0003",
+        "fastapi-108541048b4c8475-0000",
+        "fastapi-496505484404e408-0004",
+        "fastapi-58f027be180a7e25-0005"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.38685280723454163,
+        "all_sources": 0
+      }
+    },
+    {
+      "id": "eng013",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-8f625843ad5dc716",
+        "fastapi-aea4f04469545850"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 中，表单请求使用可选的联合模型时，是靠哪个字段来决定用哪个模型校验数据；而若要自定义 Swagger UI 的行为，又是通过哪个参数把配置项传入的？"
+      ],
+      "dense_chunks": [
+        "fastapi-aea4f04469545850-0004",
+        "fastapi-aea4f04469545850-0003",
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-8f625843ad5dc716-0003"
+      ],
+      "hybrid_chunks": [
+        "fastapi-aea4f04469545850-0004",
+        "all-in-rag-0f547d9809323312-0005",
+        "fastapi-aea4f04469545850-0003",
+        "all-in-rag-0f547d9809323312-0008",
+        "fastapi-8f625843ad5dc716-0000"
+      ],
+      "candidate_chunks": [
+        "fastapi-aea4f04469545850-0004",
+        "all-in-rag-0f547d9809323312-0005",
+        "fastapi-aea4f04469545850-0003",
+        "all-in-rag-0f547d9809323312-0008",
+        "fastapi-8f625843ad5dc716-0000",
+        "vector-embedding-0007",
+        "fastapi-aea4f04469545850-0006",
+        "rag-quickstart-0009",
+        "fastapi-8f625843ad5dc716-0003",
+        "query-construction-0008"
+      ],
+      "rerank_tokens": 3278,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-aea4f04469545850-0004",
+        "fastapi-aea4f04469545850-0003",
+        "fastapi-8f625843ad5dc716-0003",
+        "fastapi-aea4f04469545850-0006"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8503449055347546,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng014",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-4f631122f248d063",
+        "fastapi-726b6c39bbaac2eb"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 的文档中，WebSocketDisconnect、WebSocketState 这类附加类是由哪个库直接提供的？而 OpenID Connect 这一附加规范又是在哪个规范的基础上扩展出来的？"
+      ],
+      "dense_chunks": [
+        "fastapi-4f631122f248d063-0002",
+        "fastapi-726b6c39bbaac2eb-0003",
+        "fastapi-726b6c39bbaac2eb-0002",
+        "fastapi-4f631122f248d063-0001",
+        "fastapi-496505484404e408-0004"
+      ],
+      "hybrid_chunks": [
+        "fastapi-4f631122f248d063-0002",
+        "all-in-rag-c0ff3b2321a2d08a-0017",
+        "fastapi-726b6c39bbaac2eb-0003",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "fastapi-726b6c39bbaac2eb-0002"
+      ],
+      "candidate_chunks": [
+        "fastapi-4f631122f248d063-0002",
+        "all-in-rag-c0ff3b2321a2d08a-0017",
+        "fastapi-726b6c39bbaac2eb-0003",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "fastapi-726b6c39bbaac2eb-0002",
+        "all-in-rag-c9c044e21d68d022-0002",
+        "fastapi-4f631122f248d063-0001",
+        "milvus-practice-0009",
+        "fastapi-496505484404e408-0004",
+        "all-in-rag-954b892bf84a68d6-0000"
+      ],
+      "rerank_tokens": 3339,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-4f631122f248d063-0002",
+        "fastapi-4f631122f248d063-0001",
+        "fastapi-726b6c39bbaac2eb-0002",
+        "fastapi-726b6c39bbaac2eb-0003",
+        "fastapi-496505484404e408-0004"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng015",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-1b46ab9d53508467",
+        "fastapi-8fbd2f0ebc98bda3"
+      ],
+      "rewrite_queries": [
+        "在让 FastAPI 应用跑起来并支持浏览器前端调用的过程中，uv 对虚拟环境采取什么处理方式，而后端面对跨源请求又必须准备什么？"
+      ],
+      "dense_chunks": [
+        "fastapi-8fbd2f0ebc98bda3-0000",
+        "fastapi-8fbd2f0ebc98bda3-0001",
+        "fastapi-bcb69b26ed03a0a2-0009",
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "fastapi-1bcaa1ea24df371c-0005"
+      ],
+      "hybrid_chunks": [
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "fastapi-8fbd2f0ebc98bda3-0000",
+        "all-in-rag-62141e970e368ea6-0005",
+        "fastapi-8fbd2f0ebc98bda3-0001",
+        "rag-quickstart-0000"
+      ],
+      "candidate_chunks": [
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "fastapi-8fbd2f0ebc98bda3-0000",
+        "all-in-rag-62141e970e368ea6-0005",
+        "fastapi-8fbd2f0ebc98bda3-0001",
+        "rag-quickstart-0000",
+        "fastapi-bcb69b26ed03a0a2-0009",
+        "all-in-rag-62141e970e368ea6-0000",
+        "fastapi-1bcaa1ea24df371c-0005",
+        "all-in-rag-62141e970e368ea6-0013",
+        "fastapi-5729001cccbb76e9-0007"
+      ],
+      "rerank_tokens": 3033,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-8fbd2f0ebc98bda3-0001",
+        "fastapi-8fbd2f0ebc98bda3-0000",
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "fastapi-1bcaa1ea24df371c-0005",
+        "fastapi-bcb69b26ed03a0a2-0009"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.38685280723454163,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      }
+    },
+    {
+      "id": "eng016",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": false,
+      "expected_source_ids": [
+        "fastapi-9cba0eef06c231b7",
+        "fastapi-ca04805426fc5ea9"
+      ],
+      "rewrite_queries": [
+        "FastAPI 文档的“Technical Details”提示块分别给出了两种替代做法：在自定义响应中，声明什么可以不经过 JSONResponse 类而直接序列化数据获得最佳性能；在编写测试时，测试客户端除了 fastapi.testclient 之外还可以从哪个模块导入？"
+      ],
+      "dense_chunks": [
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "fastapi-68e6cdad0b2c418f-0003",
+        "fastapi-370651ad61c86cb3-0001",
+        "fastapi-9cba0eef06c231b7-0008",
+        "fastapi-ae99fa6bc737c809-0002"
+      ],
+      "hybrid_chunks": [
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "fastapi-68e6cdad0b2c418f-0003",
+        "all-in-rag-c9c044e21d68d022-0002",
+        "fastapi-370651ad61c86cb3-0001"
+      ],
+      "candidate_chunks": [
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "fastapi-68e6cdad0b2c418f-0003",
+        "all-in-rag-c9c044e21d68d022-0002",
+        "fastapi-370651ad61c86cb3-0001",
+        "milvus-practice-0005",
+        "fastapi-9cba0eef06c231b7-0008",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "fastapi-ae99fa6bc737c809-0002",
+        "rag-intro-0000"
+      ],
+      "rerank_tokens": 3459,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-9cba0eef06c231b7-0008",
+        "fastapi-68e6cdad0b2c418f-0003",
+        "fastapi-ae99fa6bc737c809-0002",
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "fastapi-370651ad61c86cb3-0001"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.25,
+        "ndcg_at_k": 0.2640681225725909,
+        "all_sources": 0
+      },
+      "hybrid_scores": {
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_k": 0.0,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      }
+    },
+    {
+      "id": "eng017",
+      "question_type": "comparison",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-a83714d887ac00da",
+        "fastapi-f58fcc86827383f7"
+      ],
+      "rewrite_queries": [
+        "在响应处理方面，FastAPI 对 datetime.timedelta 类型的值以什么形式输出，而对通过 Response 参数声明的临时响应对象又要从中提取什么内容？"
+      ],
+      "dense_chunks": [
+        "fastapi-68e6cdad0b2c418f-0002",
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-9cba0eef06c231b7-0007",
+        "fastapi-68e6cdad0b2c418f-0001"
+      ],
+      "hybrid_chunks": [
+        "fastapi-68e6cdad0b2c418f-0002",
+        "data-loading-0012",
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "rag-intro-0005",
+        "fastapi-a83714d887ac00da-0000"
+      ],
+      "candidate_chunks": [
+        "fastapi-68e6cdad0b2c418f-0002",
+        "data-loading-0012",
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "rag-intro-0005",
+        "fastapi-a83714d887ac00da-0000",
+        "hybrid-search-0002",
+        "fastapi-9cba0eef06c231b7-0007",
+        "milvus-practice-0005",
+        "fastapi-68e6cdad0b2c418f-0001",
+        "all-in-rag-0f547d9809323312-0005"
+      ],
+      "rerank_tokens": 3297,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-68e6cdad0b2c418f-0001",
+        "fastapi-68e6cdad0b2c418f-0002",
+        "fastapi-9cba0eef06c231b7-0007",
+        "fastapi-a52ed83bfa60e0e5-0001"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg_at_k": 0.3065735963827292,
+        "all_sources": 0
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.2,
+        "ndcg_at_k": 0.23719771276929622,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      }
+    },
+    {
+      "id": "eng018",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-bdd03da2050601fe"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 中通过路径挂载 WSGI（如 Flask）应用时，原先从 fastapi.middleware.wsgi 导入的 WSGIMiddleware 已被弃用，官方建议改为使用哪个包来导入 WSGIMiddleware？"
+      ],
+      "dense_chunks": [
+        "fastapi-bdd03da2050601fe-0001",
+        "fastapi-bdd03da2050601fe-0000",
+        "fastapi-19ea9b83323d9080-0001",
+        "fastapi-1b46ab9d53508467-0008",
+        "fastapi-57ba9e7d2f639f50-0000"
+      ],
+      "hybrid_chunks": [
+        "fastapi-bdd03da2050601fe-0000",
+        "fastapi-bdd03da2050601fe-0001",
+        "rag-intro-0005",
+        "fastapi-19ea9b83323d9080-0001",
+        "all-in-rag-62141e970e368ea6-0006"
+      ],
+      "candidate_chunks": [
+        "fastapi-bdd03da2050601fe-0000",
+        "fastapi-bdd03da2050601fe-0001",
+        "rag-intro-0005",
+        "fastapi-19ea9b83323d9080-0001",
+        "all-in-rag-62141e970e368ea6-0006",
+        "fastapi-1b46ab9d53508467-0008",
+        "all-in-rag-9e2b5094df9e155b-0006",
+        "fastapi-57ba9e7d2f639f50-0000",
+        "milvus-practice-0005",
+        "fastapi-19ea9b83323d9080-0002"
+      ],
+      "rerank_tokens": 3037,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-bdd03da2050601fe-0001",
+        "fastapi-bdd03da2050601fe-0000",
+        "fastapi-1b46ab9d53508467-0008",
+        "fastapi-57ba9e7d2f639f50-0000",
+        "fastapi-19ea9b83323d9080-0002"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng019",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-8f625843ad5dc716"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 中自定义 Swagger UI 的各项参数时，创建 FastAPI() 应用对象或调用 get_swagger_ui_html() 需要传入哪个参数名？"
+      ],
+      "dense_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-8f625843ad5dc716-0002",
+        "fastapi-8f625843ad5dc716-0003",
+        "fastapi-741b012421f9db95-0002",
+        "fastapi-741b012421f9db95-0009"
+      ],
+      "hybrid_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "milvus-practice-0005",
+        "fastapi-8f625843ad5dc716-0002",
+        "data-loading-0012",
+        "fastapi-8f625843ad5dc716-0003"
+      ],
+      "candidate_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "milvus-practice-0005",
+        "fastapi-8f625843ad5dc716-0002",
+        "data-loading-0012",
+        "fastapi-8f625843ad5dc716-0003",
+        "hybrid-search-0005",
+        "fastapi-741b012421f9db95-0002",
+        "all-in-rag-9e2b5094df9e155b-0006",
+        "fastapi-741b012421f9db95-0009",
+        "all-in-rag-c0ff3b2321a2d08a-0014"
+      ],
+      "rerank_tokens": 3006,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-741b012421f9db95-0002",
+        "fastapi-8f625843ad5dc716-0002",
+        "fastapi-741b012421f9db95-0009",
+        "fastapi-8f625843ad5dc716-0003"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng020",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-8486293a3fb1f9cc"
+      ],
+      "rewrite_queries": [
+        "FastAPI 官方在 Bluesky 平台上使用的账号名称是什么？"
+      ],
+      "dense_chunks": [
+        "fastapi-0fd864643121ba53-0008",
+        "fastapi-8486293a3fb1f9cc-0002",
+        "fastapi-8486293a3fb1f9cc-0000",
+        "fastapi-0fd864643121ba53-0011",
+        "fastapi-a414a2f838b1a32d-0001"
+      ],
+      "hybrid_chunks": [
+        "fastapi-0fd864643121ba53-0008",
+        "all-in-rag-62141e970e368ea6-0000",
+        "fastapi-8486293a3fb1f9cc-0002",
+        "all-in-rag-62141e970e368ea6-0001",
+        "fastapi-8486293a3fb1f9cc-0000"
+      ],
+      "candidate_chunks": [
+        "fastapi-0fd864643121ba53-0008",
+        "all-in-rag-62141e970e368ea6-0000",
+        "fastapi-8486293a3fb1f9cc-0002",
+        "all-in-rag-62141e970e368ea6-0001",
+        "fastapi-8486293a3fb1f9cc-0000",
+        "milvus-practice-0005",
+        "fastapi-0fd864643121ba53-0011",
+        "all-in-rag-62141e970e368ea6-0005",
+        "fastapi-a414a2f838b1a32d-0001",
+        "all-in-rag-c9c044e21d68d022-0003"
+      ],
+      "rerank_tokens": 2857,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-8486293a3fb1f9cc-0002",
+        "fastapi-8486293a3fb1f9cc-0000",
+        "fastapi-0fd864643121ba53-0011",
+        "fastapi-a414a2f838b1a32d-0001",
+        "fastapi-0fd864643121ba53-0008"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg_at_k": 0.5,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng021",
+      "question_type": "single_hop",
+      "dense_hit": false,
+      "hybrid_hit": false,
+      "expected_source_ids": [
+        "fastapi-0fd864643121ba53"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 中，路径 /items/{item_id} 的路径参数 item_id 应该是什么数据类型？"
+      ],
+      "dense_chunks": [
+        "fastapi-f6ff428f4af2a559-0002",
+        "fastapi-43ba58c42d0a363b-0003",
+        "fastapi-f6ff428f4af2a559-0001",
+        "fastapi-8a1c44f20e1e937c-0002",
+        "fastapi-a6c2a30dd45b95f0-0002"
+      ],
+      "hybrid_chunks": [
+        "fastapi-f6ff428f4af2a559-0002",
+        "data-loading-0012",
+        "fastapi-43ba58c42d0a363b-0003",
+        "rag-intro-0005",
+        "fastapi-f6ff428f4af2a559-0001"
+      ],
+      "candidate_chunks": [
+        "fastapi-f6ff428f4af2a559-0002",
+        "data-loading-0012",
+        "fastapi-43ba58c42d0a363b-0003",
+        "rag-intro-0005",
+        "fastapi-f6ff428f4af2a559-0001",
+        "query-rewriting-0007",
+        "fastapi-8a1c44f20e1e937c-0002",
+        "all-in-rag-c0ff3b2321a2d08a-0017",
+        "fastapi-a6c2a30dd45b95f0-0002",
+        "query-construction-0011"
+      ],
+      "rerank_tokens": 3314,
+      "rerank_hit": false,
+      "rerank_chunks": [
+        "fastapi-f6ff428f4af2a559-0001",
+        "fastapi-f6ff428f4af2a559-0002",
+        "fastapi-a6c2a30dd45b95f0-0002",
+        "fastapi-8a1c44f20e1e937c-0002",
+        "fastapi-43ba58c42d0a363b-0003"
+      ],
+      "dense_scores": {
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_k": 0.0,
+        "all_sources": 0
+      },
+      "hybrid_scores": {
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_k": 0.0,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_k": 0.0,
+        "all_sources": 0
+      }
+    },
+    {
+      "id": "eng022",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-94f246071faf0d33"
+      ],
+      "rewrite_queries": [
+        "在FastAPI的OAuth2与JWT登录教程中，为了避免用户ID冲突，示例里建议给JWT的`sub`键值加上用户名前缀，此时`sub`的值可以写成什么？"
+      ],
+      "dense_chunks": [
+        "fastapi-94f246071faf0d33-0011",
+        "fastapi-94f246071faf0d33-0009",
+        "fastapi-92b9a93963086183-0012",
+        "fastapi-94f246071faf0d33-0010",
+        "fastapi-496505484404e408-0000"
+      ],
+      "hybrid_chunks": [
+        "fastapi-94f246071faf0d33-0011",
+        "hybrid-search-0002",
+        "fastapi-94f246071faf0d33-0009",
+        "all-in-rag-954b892bf84a68d6-0012",
+        "fastapi-92b9a93963086183-0012"
+      ],
+      "candidate_chunks": [
+        "fastapi-94f246071faf0d33-0011",
+        "hybrid-search-0002",
+        "fastapi-94f246071faf0d33-0009",
+        "all-in-rag-954b892bf84a68d6-0012",
+        "fastapi-92b9a93963086183-0012",
+        "all-in-rag-c9c044e21d68d022-0003",
+        "fastapi-94f246071faf0d33-0010",
+        "all-in-rag-954b892bf84a68d6-0001",
+        "fastapi-496505484404e408-0000",
+        "all-in-rag-954b892bf84a68d6-0000"
+      ],
+      "rerank_tokens": 3366,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-94f246071faf0d33-0011",
+        "fastapi-94f246071faf0d33-0009",
+        "fastapi-94f246071faf0d33-0010",
+        "fastapi-496505484404e408-0000",
+        "fastapi-92b9a93963086183-0012"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng023",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-a83714d887ac00da"
+      ],
+      "rewrite_queries": [
+        "在 FastAPI 的路径操作函数中，若要在响应里设置自定义响应头，需要声明哪种类型的参数？"
+      ],
+      "dense_chunks": [
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-f85d4bf6437d3448-0001",
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-dbf0ee86e2a6591a-0001",
+        "fastapi-a83714d887ac00da-0001"
+      ],
+      "hybrid_chunks": [
+        "fastapi-a83714d887ac00da-0000",
+        "data-loading-0012",
+        "fastapi-f85d4bf6437d3448-0001",
+        "all-in-rag-0f547d9809323312-0008",
+        "fastapi-ae99fa6bc737c809-0000"
+      ],
+      "candidate_chunks": [
+        "fastapi-a83714d887ac00da-0000",
+        "data-loading-0012",
+        "fastapi-f85d4bf6437d3448-0001",
+        "all-in-rag-0f547d9809323312-0008",
+        "fastapi-ae99fa6bc737c809-0000",
+        "all-in-rag-b5d4c9e317ecd156-0002",
+        "fastapi-dbf0ee86e2a6591a-0001",
+        "all-in-rag-9e2b5094df9e155b-0006",
+        "fastapi-a83714d887ac00da-0001",
+        "all-in-rag-0f547d9809323312-0006"
+      ],
+      "rerank_tokens": 2726,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-dbf0ee86e2a6591a-0001",
+        "fastapi-a83714d887ac00da-0001",
+        "fastapi-f85d4bf6437d3448-0001"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng024",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "fastapi-58f027be180a7e25"
+      ],
+      "rewrite_queries": [
+        "在将已有 Pydantic 模型的数据解包用于构造 UserInDB 时，额外传入的那个关键字参数名是什么？"
+      ],
+      "dense_chunks": [
+        "fastapi-58f027be180a7e25-0003",
+        "fastapi-58f027be180a7e25-0002",
+        "fastapi-58f027be180a7e25-0004",
+        "fastapi-370651ad61c86cb3-0011",
+        "fastapi-58f027be180a7e25-0001"
+      ],
+      "hybrid_chunks": [
+        "fastapi-58f027be180a7e25-0003",
+        "rag-quickstart-0004",
+        "fastapi-58f027be180a7e25-0002",
+        "milvus-practice-0004",
+        "fastapi-58f027be180a7e25-0004"
+      ],
+      "candidate_chunks": [
+        "fastapi-58f027be180a7e25-0003",
+        "rag-quickstart-0004",
+        "fastapi-58f027be180a7e25-0002",
+        "milvus-practice-0004",
+        "fastapi-58f027be180a7e25-0004",
+        "rag-intro-0000",
+        "fastapi-370651ad61c86cb3-0011",
+        "all-in-rag-954b892bf84a68d6-0000",
+        "fastapi-58f027be180a7e25-0001",
+        "all-in-rag-0f547d9809323312-0008"
+      ],
+      "rerank_tokens": 3351,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "fastapi-58f027be180a7e25-0004",
+        "fastapi-58f027be180a7e25-0003",
+        "fastapi-58f027be180a7e25-0001",
+        "fastapi-58f027be180a7e25-0002",
+        "fastapi-370651ad61c86cb3-0011"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng025",
+      "question_type": "single_hop",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "pydantic-6ae390d6c7eac33f"
+      ],
+      "rewrite_queries": [
+        "在 Pydantic 的校验错误详情中，loc 列表的第一项代表什么内容？"
+      ],
+      "dense_chunks": [
+        "pydantic-6ae390d6c7eac33f-0015",
+        "pydantic-6ae390d6c7eac33f-0003",
+        "pydantic-6ae390d6c7eac33f-0006",
+        "pydantic-6ae390d6c7eac33f-0004",
+        "pydantic-6ae390d6c7eac33f-0018"
+      ],
+      "hybrid_chunks": [
+        "pydantic-6ae390d6c7eac33f-0015",
+        "all-in-rag-954b892bf84a68d6-0001",
+        "pydantic-6ae390d6c7eac33f-0003",
+        "all-in-rag-c0ff3b2321a2d08a-0003",
+        "pydantic-6ae390d6c7eac33f-0006"
+      ],
+      "candidate_chunks": [
+        "pydantic-6ae390d6c7eac33f-0015",
+        "all-in-rag-954b892bf84a68d6-0001",
+        "pydantic-6ae390d6c7eac33f-0003",
+        "all-in-rag-c0ff3b2321a2d08a-0003",
+        "pydantic-6ae390d6c7eac33f-0006",
+        "all-in-rag-c0ff3b2321a2d08a-0011",
+        "pydantic-6ae390d6c7eac33f-0004",
+        "all-in-rag-c0ff3b2321a2d08a-0016",
+        "pydantic-6ae390d6c7eac33f-0018",
+        "all-in-rag-954b892bf84a68d6-0000"
+      ],
+      "rerank_tokens": 2681,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-6ae390d6c7eac33f-0006",
+        "pydantic-6ae390d6c7eac33f-0004",
+        "pydantic-6ae390d6c7eac33f-0003",
+        "pydantic-6ae390d6c7eac33f-0018",
+        "pydantic-6ae390d6c7eac33f-0015"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng026",
+      "question_type": "keyword_exact",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "pydantic-ee5e61e684cebea8"
+      ],
+      "rewrite_queries": [
+        "在 Pydantic 中定义模型时，元类会分析模型主体，把已定义的注解收集起来构建模型字段，这些字段最终存放在哪个属性中？"
+      ],
+      "dense_chunks": [
+        "pydantic-ee5e61e684cebea8-0001",
+        "pydantic-e17ab58e36e40d79-0000",
+        "pydantic-8d8cc811f2c3674e-0007",
+        "pydantic-b99d7f6050e48bd5-0004",
+        "pydantic-8d8cc811f2c3674e-0001"
+      ],
+      "hybrid_chunks": [
+        "pydantic-ee5e61e684cebea8-0001",
+        "all-in-rag-0f547d9809323312-0004",
+        "pydantic-e17ab58e36e40d79-0000",
+        "all-in-rag-0f547d9809323312-0005",
+        "pydantic-8d8cc811f2c3674e-0007"
+      ],
+      "candidate_chunks": [
+        "pydantic-ee5e61e684cebea8-0001",
+        "all-in-rag-0f547d9809323312-0004",
+        "pydantic-e17ab58e36e40d79-0000",
+        "all-in-rag-0f547d9809323312-0005",
+        "pydantic-8d8cc811f2c3674e-0007",
+        "rag-quickstart-0009",
+        "pydantic-b99d7f6050e48bd5-0004",
+        "all-in-rag-0f547d9809323312-0001",
+        "pydantic-8d8cc811f2c3674e-0001",
+        "milvus-practice-0003"
+      ],
+      "rerank_tokens": 3077,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-ee5e61e684cebea8-0001",
+        "pydantic-8d8cc811f2c3674e-0007",
+        "pydantic-e17ab58e36e40d79-0000",
+        "pydantic-b99d7f6050e48bd5-0004",
+        "pydantic-8d8cc811f2c3674e-0001"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng027",
+      "question_type": "keyword_exact",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "pydantic-0e03a20c50e0471b"
+      ],
+      "rewrite_queries": [
+        "在 Pydantic 与 Logfire 集成中，若要监控模型校验失败，应在定义或导入这些模型之前调用哪个函数进行插桩？"
+      ],
+      "dense_chunks": [
+        "pydantic-0e03a20c50e0471b-0000",
+        "pydantic-f1cc879932f59329-0000",
+        "pydantic-f1cc879932f59329-0001",
+        "pydantic-f1cc879932f59329-0003",
+        "pydantic-0e03a20c50e0471b-0005"
+      ],
+      "hybrid_chunks": [
+        "pydantic-0e03a20c50e0471b-0000",
+        "all-in-rag-89b21f3b799d5449-0007",
+        "pydantic-f1cc879932f59329-0000",
+        "all-in-rag-0f547d9809323312-0008",
+        "pydantic-f1cc879932f59329-0001"
+      ],
+      "candidate_chunks": [
+        "pydantic-0e03a20c50e0471b-0000",
+        "all-in-rag-89b21f3b799d5449-0007",
+        "pydantic-f1cc879932f59329-0000",
+        "all-in-rag-0f547d9809323312-0008",
+        "pydantic-f1cc879932f59329-0001",
+        "vector-embedding-0003",
+        "pydantic-f1cc879932f59329-0003",
+        "rag-quickstart-0008",
+        "pydantic-0e03a20c50e0471b-0005",
+        "all-in-rag-0f547d9809323312-0004"
+      ],
+      "rerank_tokens": 3107,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-f1cc879932f59329-0001",
+        "pydantic-0e03a20c50e0471b-0000",
+        "pydantic-f1cc879932f59329-0000",
+        "pydantic-0e03a20c50e0471b-0005",
+        "pydantic-f1cc879932f59329-0003"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng028",
+      "question_type": "keyword_exact",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "pydantic-5b852a658564cc84"
+      ],
+      "rewrite_queries": [
+        "在 mypy 配置文件中，用来设置 Pydantic mypy 插件各项严格性选项（如 init_typed、warn_required_dynamic_aliases）的配置段落名称是什么？"
+      ],
+      "dense_chunks": [
+        "pydantic-5b852a658564cc84-0007",
+        "pydantic-5b852a658564cc84-0010",
+        "pydantic-5b852a658564cc84-0008",
+        "pydantic-5b852a658564cc84-0003",
+        "pydantic-5b852a658564cc84-0004"
+      ],
+      "hybrid_chunks": [
+        "pydantic-5b852a658564cc84-0007",
+        "all-in-rag-62141e970e368ea6-0008",
+        "pydantic-5b852a658564cc84-0010",
+        "all-in-rag-c9c044e21d68d022-0000",
+        "pydantic-5b852a658564cc84-0008"
+      ],
+      "candidate_chunks": [
+        "pydantic-5b852a658564cc84-0007",
+        "all-in-rag-62141e970e368ea6-0008",
+        "pydantic-5b852a658564cc84-0010",
+        "all-in-rag-c9c044e21d68d022-0000",
+        "pydantic-5b852a658564cc84-0008",
+        "all-in-rag-c9c044e21d68d022-0001",
+        "pydantic-5b852a658564cc84-0003",
+        "all-in-rag-62141e970e368ea6-0007",
+        "pydantic-5b852a658564cc84-0004",
+        "all-in-rag-62141e970e368ea6-0004"
+      ],
+      "rerank_tokens": 3260,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-5b852a658564cc84-0007",
+        "pydantic-5b852a658564cc84-0008",
+        "pydantic-5b852a658564cc84-0004",
+        "pydantic-5b852a658564cc84-0010",
+        "pydantic-5b852a658564cc84-0003"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng029",
+      "question_type": "keyword_exact",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "pydantic-bb98baed6d6634c6"
+      ],
+      "rewrite_queries": [
+        "Pydantic 在大多数公共类上实现哪个方法，从而与 python-devtools 的 `debug()` 工具集成？"
+      ],
+      "dense_chunks": [
+        "pydantic-bb98baed6d6634c6-0000",
+        "pydantic-bb98baed6d6634c6-0001",
+        "pydantic-1afd84298fa1594f-0009",
+        "pydantic-b4d68dc855d0f947-0006",
+        "pydantic-cee3fb0be5eeb423-0043"
+      ],
+      "hybrid_chunks": [
+        "pydantic-bb98baed6d6634c6-0000",
+        "all-in-rag-0f547d9809323312-0000",
+        "pydantic-bb98baed6d6634c6-0001",
+        "all-in-rag-89b21f3b799d5449-0001",
+        "pydantic-1afd84298fa1594f-0009"
+      ],
+      "candidate_chunks": [
+        "pydantic-bb98baed6d6634c6-0000",
+        "all-in-rag-0f547d9809323312-0000",
+        "pydantic-bb98baed6d6634c6-0001",
+        "all-in-rag-89b21f3b799d5449-0001",
+        "pydantic-1afd84298fa1594f-0009",
+        "all-in-rag-c0ff3b2321a2d08a-0016",
+        "pydantic-b4d68dc855d0f947-0006",
+        "knowledge-graph-rag-0002",
+        "pydantic-cee3fb0be5eeb423-0043",
+        "system-evaluation-0006"
+      ],
+      "rerank_tokens": 3174,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-bb98baed6d6634c6-0000",
+        "pydantic-bb98baed6d6634c6-0001",
+        "pydantic-b4d68dc855d0f947-0006",
+        "pydantic-1afd84298fa1594f-0009",
+        "pydantic-cee3fb0be5eeb423-0043"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng030",
+      "question_type": "keyword_exact",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "pydantic-fbe31c45747e9b94"
+      ],
+      "rewrite_queries": [
+        "在 Pydantic 中，当传入的字符串长度超过字段 `max_length` 约束时，`ValidationError` 中对应错误的 type 值是什么？"
+      ],
+      "dense_chunks": [
+        "pydantic-fbe31c45747e9b94-0055",
+        "pydantic-fbe31c45747e9b94-0056",
+        "pydantic-fbe31c45747e9b94-0062",
+        "pydantic-fbe31c45747e9b94-0034",
+        "pydantic-fbe31c45747e9b94-0004"
+      ],
+      "hybrid_chunks": [
+        "pydantic-fbe31c45747e9b94-0055",
+        "text-chunking-0005",
+        "pydantic-fbe31c45747e9b94-0056",
+        "all-in-rag-0f547d9809323312-0004",
+        "pydantic-fbe31c45747e9b94-0062"
+      ],
+      "candidate_chunks": [
+        "pydantic-fbe31c45747e9b94-0055",
+        "text-chunking-0005",
+        "pydantic-fbe31c45747e9b94-0056",
+        "all-in-rag-0f547d9809323312-0004",
+        "pydantic-fbe31c45747e9b94-0062",
+        "all-in-rag-954b892bf84a68d6-0001",
+        "pydantic-fbe31c45747e9b94-0034",
+        "all-in-rag-0f547d9809323312-0001",
+        "pydantic-fbe31c45747e9b94-0004",
+        "milvus-practice-0004"
+      ],
+      "rerank_tokens": 3354,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-fbe31c45747e9b94-0055",
+        "pydantic-fbe31c45747e9b94-0034",
+        "pydantic-fbe31c45747e9b94-0062",
+        "pydantic-fbe31c45747e9b94-0004",
+        "pydantic-fbe31c45747e9b94-0056"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng031",
+      "question_type": "keyword_exact",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "pydantic-72b819cb97851fb7"
+      ],
+      "rewrite_queries": [
+        "Pydantic 中用于开启部分校验、允许输入数据不完整的参数名称是什么？"
+      ],
+      "dense_chunks": [
+        "pydantic-72b819cb97851fb7-0016",
+        "pydantic-8d8cc811f2c3674e-0023",
+        "pydantic-72b819cb97851fb7-0011",
+        "pydantic-09859bcc5d3bd8d0-0006",
+        "pydantic-72b819cb97851fb7-0010"
+      ],
+      "hybrid_chunks": [
+        "pydantic-72b819cb97851fb7-0016",
+        "milvus-practice-0005",
+        "pydantic-8d8cc811f2c3674e-0023",
+        "all-in-rag-89b21f3b799d5449-0007",
+        "pydantic-72b819cb97851fb7-0011"
+      ],
+      "candidate_chunks": [
+        "pydantic-72b819cb97851fb7-0016",
+        "milvus-practice-0005",
+        "pydantic-8d8cc811f2c3674e-0023",
+        "all-in-rag-89b21f3b799d5449-0007",
+        "pydantic-72b819cb97851fb7-0011",
+        "rag-quickstart-0004",
+        "pydantic-09859bcc5d3bd8d0-0006",
+        "all-in-rag-89b21f3b799d5449-0004",
+        "pydantic-72b819cb97851fb7-0010",
+        "rag-intro-0000"
+      ],
+      "rerank_tokens": 2965,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-72b819cb97851fb7-0010",
+        "pydantic-72b819cb97851fb7-0016",
+        "pydantic-72b819cb97851fb7-0011",
+        "pydantic-09859bcc5d3bd8d0-0006",
+        "pydantic-8d8cc811f2c3674e-0023"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng032",
+      "question_type": "troubleshooting",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "pydantic-9201ee7e8d173a02"
+      ],
+      "rewrite_queries": [
+        "在 IDE 中编写 Pydantic 模型时，调用带 validation_alias 参数的构造函数没有参数签名提示，模型字段也无法跳转定义和自动补全，应安装哪个工具来修复？"
+      ],
+      "dense_chunks": [
+        "pydantic-9201ee7e8d173a02-0000",
+        "pydantic-7c6c6b9f43db638d-0000",
+        "pydantic-f36e63ffa40b3485-0000",
+        "pydantic-f36e63ffa40b3485-0005",
+        "pydantic-5b852a658564cc84-0010"
+      ],
+      "hybrid_chunks": [
+        "pydantic-9201ee7e8d173a02-0000",
+        "all-in-rag-0f547d9809323312-0008",
+        "pydantic-7c6c6b9f43db638d-0000",
+        "all-in-rag-0f547d9809323312-0006",
+        "pydantic-f36e63ffa40b3485-0000"
+      ],
+      "candidate_chunks": [
+        "pydantic-9201ee7e8d173a02-0000",
+        "all-in-rag-0f547d9809323312-0008",
+        "pydantic-7c6c6b9f43db638d-0000",
+        "all-in-rag-0f547d9809323312-0006",
+        "pydantic-f36e63ffa40b3485-0000",
+        "all-in-rag-b5d4c9e317ecd156-0002",
+        "pydantic-f36e63ffa40b3485-0005",
+        "data-loading-0012",
+        "pydantic-5b852a658564cc84-0010",
+        "all-in-rag-0f547d9809323312-0005"
+      ],
+      "rerank_tokens": 2977,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-9201ee7e8d173a02-0000",
+        "pydantic-7c6c6b9f43db638d-0000",
+        "pydantic-f36e63ffa40b3485-0000",
+        "pydantic-5b852a658564cc84-0010",
+        "pydantic-f36e63ffa40b3485-0005"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng033",
+      "question_type": "troubleshooting",
+      "dense_hit": true,
+      "hybrid_hit": true,
+      "expected_source_ids": [
+        "pydantic-8cd5050dd67a7443"
+      ],
+      "rewrite_queries": [
+        "用 Pydantic 校验接口收到的 JSON 字符串时，先调用 json.loads 再走普通校验流程，既拖慢解析速度又难以定制错误提示，应该改用模型的哪个内置方法直接对 JSON 数据做校验？"
+      ],
+      "dense_chunks": [
+        "pydantic-c6bfeba04fa65e00-0014",
+        "pydantic-6f2c2ee7a088cc3d-0003",
+        "pydantic-8cd5050dd67a7443-0002",
+        "pydantic-8cd5050dd67a7443-0000",
+        "pydantic-cee3fb0be5eeb423-0028"
+      ],
+      "hybrid_chunks": [
+        "pydantic-c6bfeba04fa65e00-0014",
+        "all-in-rag-0f547d9809323312-0004",
+        "pydantic-6f2c2ee7a088cc3d-0003",
+        "all-in-rag-0f547d9809323312-0005",
+        "pydantic-8cd5050dd67a7443-0002"
+      ],
+      "candidate_chunks": [
+        "pydantic-c6bfeba04fa65e00-0014",
+        "all-in-rag-0f547d9809323312-0004",
+        "pydantic-6f2c2ee7a088cc3d-0003",
+        "all-in-rag-0f547d9809323312-0005",
+        "pydantic-8cd5050dd67a7443-0002",
+        "all-in-rag-0f547d9809323312-0001",
+        "pydantic-8cd5050dd67a7443-0000",
+        "all-in-rag-0f547d9809323312-0003",
+        "pydantic-cee3fb0be5eeb423-0028",
+        "system-evaluation-0002"
+      ],
+      "rerank_tokens": 3368,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-cee3fb0be5eeb423-0028",
+        "pydantic-8cd5050dd67a7443-0000",
+        "pydantic-8cd5050dd67a7443-0002",
+        "all-in-rag-0f547d9809323312-0004",
+        "pydantic-c6bfeba04fa65e00-0014"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg_at_k": 0.5,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.2,
+        "ndcg_at_k": 0.38685280723454163,
+        "all_sources": 1
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "all_sources": 1
+      }
+    },
+    {
+      "id": "eng034",
+      "question_type": "troubleshooting",
+      "dense_hit": true,
+      "hybrid_hit": false,
+      "expected_source_ids": [
+        "pydantic-e17ab58e36e40d79"
+      ],
+      "rewrite_queries": [
+        "用 mkdocstrings 在 mkdocs.yml 中生成 pydantic.BaseModel 的 API 页面时，发现文档里既没有列出 __init__，成员顺序也无法按需要排列，应该在配置里怎么修正？"
+      ],
+      "dense_chunks": [
+        "pydantic-f297baea6d277e7d-0000",
+        "pydantic-f297baea6d277e7d-0001",
+        "pydantic-f297baea6d277e7d-0002",
+        "pydantic-e17ab58e36e40d79-0002",
+        "pydantic-e17ab58e36e40d79-0001"
+      ],
+      "hybrid_chunks": [
+        "pydantic-f297baea6d277e7d-0000",
+        "all-in-rag-0f547d9809323312-0000",
+        "pydantic-f297baea6d277e7d-0001",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "pydantic-f297baea6d277e7d-0002"
+      ],
+      "candidate_chunks": [
+        "pydantic-f297baea6d277e7d-0000",
+        "all-in-rag-0f547d9809323312-0000",
+        "pydantic-f297baea6d277e7d-0001",
+        "all-in-rag-9e2b5094df9e155b-0000",
+        "pydantic-f297baea6d277e7d-0002",
+        "all-in-rag-9e2b5094df9e155b-0001",
+        "pydantic-e17ab58e36e40d79-0002",
+        "system-evaluation-0000",
+        "pydantic-e17ab58e36e40d79-0001",
+        "all-in-rag-9e2b5094df9e155b-0006"
+      ],
+      "rerank_tokens": 3101,
+      "rerank_hit": true,
+      "rerank_chunks": [
+        "pydantic-e17ab58e36e40d79-0001",
+        "pydantic-f297baea6d277e7d-0000",
+        "pydantic-f297baea6d277e7d-0001",
+        "pydantic-e17ab58e36e40d79-0002",
+        "pydantic-f297baea6d277e7d-0002"
+      ],
+      "dense_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.25,
+        "ndcg_at_k": 0.43067655807339306,
+        "all_sources": 1
+      },
+      "hybrid_scores": {
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_k": 0.0,
+        "all_sources": 0
+      },
+      "rerank_scores": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      }
+    }
+  ],
+  "rerank": {
+    "model": "qwen3-rerank",
+    "hit_count": 34,
+    "recall_at_k": 0.9714285714285714,
+    "candidate_limit": 10,
+    "source_metrics": {
+      "scored": 35,
+      "hit_at_k": 0.9714285714285714,
+      "recall_at_k": 0.8571428571428571,
+      "precision_at_k": 0.2285714285714286,
+      "ndcg_at_k": 0.840888719195405,
+      "all_sources": 0.7428571428571429,
+      "mrr": 0.9071428571428571
+    },
+    "by_type": {
+      "comparison": {
+        "scored": 6,
+        "hit_at_k": 1,
+        "recall_at_k": 0.6666666666666666,
+        "precision_at_k": 0.26666666666666666,
+        "ndcg_at_k": 0.691002529113184,
+        "all_sources": 0.3333333333333333,
+        "mrr": 0.9166666666666666
+      },
+      "keyword_exact": {
+        "scored": 6,
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "ndcg_at_k": 0.9384882922619096,
+        "all_sources": 1,
+        "mrr": 0.9166666666666666
+      },
+      "multi_hop": {
+        "scored": 8,
+        "hit_at_k": 1,
+        "recall_at_k": 0.75,
+        "precision_at_k": 0.30000000000000004,
+        "ndcg_at_k": 0.7529038112521442,
+        "all_sources": 0.5,
+        "mrr": 0.90625
+      },
+      "single_hop": {
+        "scored": 8,
+        "hit_at_k": 0.875,
+        "recall_at_k": 0.875,
+        "precision_at_k": 0.17500000000000002,
+        "ndcg_at_k": 0.875,
+        "all_sources": 0.875,
+        "mrr": 0.875
+      },
+      "troubleshooting": {
+        "scored": 3,
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "ndcg_at_k": 0.8769765845238192,
+        "all_sources": 1,
+        "mrr": 0.8333333333333334
+      },
+      "version_sensitive": {
+        "scored": 4,
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1,
+        "mrr": 1.0
+      }
+    }
+  },
+  "config": {
+    "embedding": "text-embedding-v4",
+    "questions_sha256": "3bf5f49382575b4134ea8b7f8e4ffe9bcc052eb4d1f7ec9f200d66db88a09b2f",
+    "chunks_sha256": "9a5bcb4b548ca9aa8702977cb5b42b9ab351fe433244b1868ac8e0b537fac98e"
+  }
+}

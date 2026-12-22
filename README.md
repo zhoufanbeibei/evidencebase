@@ -47,7 +47,9 @@ Compose 中 FastAPI 独占实验向量库，Streamlit 独立维护个人库。�
 | [工程开发集](experiments/ranking/engineering_v2.json) · 原问重排 → [拆分重排](experiments/ranking/phase31_decompose.json) | 来源 Recall@5 从 80.36% 到 89.29% | 140 道正例，多来源题受益，MRR 略降 |
 | 拆分重排 → [Adaptive](experiments/ranking/phase31_adaptive.json) | 重排调用 140 → 44，重排 Token 降低 68.31% | 来源 Recall@5 持平，MRR 从 0.8788 降到 0.8400 |
 
-Hit 只需命中一个标注来源，Recall 对每题计算找回的来源占比再取均值。两者都不能代表答案准确率。开发集标注仍需人工审核，40 题测试集保留。
+Hit 只需命中一个标注来源，Recall 对每题计算找回的来源占比再取均值。两者都不能代表答案准确率。上表为审核前的历史实验。
+
+**[审核后评估与复现](docs/REVIEWED.md)** · 在 35 道保留正例上，原问重排到拆分重排，来源 Recall@5 从 85.71% 提升到 92.86%。Adaptive 保持该召回率，重排 Token 相对拆分全量重排减少 68.20%，MRR 从 0.9143 降至 0.8833。另测 5 道拒答题。
 
 ## 离线复核
 
@@ -59,4 +61,4 @@ python -m pytest -q
 python scripts/check_release.py
 ```
 
-检查已保存的 1520 组问题与策略结果、发布复跑排名、来源隔离、重排用量、引用范围和交付链接。CI 使用同一入口。在线复测见[交付记录](docs/DELIVERY.md)。
+检查已保存的 1520 组历史和 1414 组新增问题与策略结果、发布复跑排名、来源隔离、重排用量、引用范围和交付链接。CI 使用同一入口。在线复测见[交付记录](docs/DELIVERY.md)。

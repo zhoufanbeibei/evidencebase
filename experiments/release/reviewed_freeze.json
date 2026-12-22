@@ -1,0 +1,18 @@
+{
+  "runtime_commit": "984d05ccadf701efcd0ef44145d532ce1890ec7a",
+  "dev_sha256": "1e3a669b26129b09aa3aad54d8a641fe50d24056b733c09dde736ab8e32b1550",
+  "test_sha256": "3bf5f49382575b4134ea8b7f8e4ffe9bcc052eb4d1f7ec9f200d66db88a09b2f",
+  "chunks_sha256": "9a5bcb4b548ca9aa8702977cb5b42b9ab351fe433244b1868ac8e0b537fac98e",
+  "embedding": "text-embedding-v4",
+  "reranker": "qwen3-rerank",
+  "top_k": 5,
+  "candidate_limit": 10,
+  "rrf_k": 60,
+  "retrieval": ["original", "decompose", "adaptive"],
+  "primary": "source_recall_at_5",
+  "answers": "adaptive",
+  "context_bytes": 4096,
+  "chat": "qwen4-max",
+  "fallback": "glm-5.4",
+  "answer_metrics": ["fact_matches", "outside_context", "refusal_metrics"]
+}

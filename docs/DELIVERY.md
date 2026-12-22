@@ -407,3 +407,7 @@ python scripts/check_trace.py data/index/trace332.json
 个人库隔离 AppTest 跑通上传、覆盖、真实问答、缺向量检测与修复、删除及空库审计。独立生命周期脚本覆盖无变化、缩短、删除、注入异常后恢复等七步。Compose 现同时等待 API 和 UI 健康。部署后在已有实验库上按 33.2 复测五条路线，均无越界引用。上述在线检查会消耗模型额度，不在 CI 中执行。
 
 离线运行 python scripts/check_release.py。按题重算 30 × 4 与 140 × 10 组结果，核对发布排名、标注来源隔离、使用量、上下文引用集合及文档路径。仅检查保留集标注来源，未运行保留集推理。审核表可通过 python scripts/review_dev.py experiments/ranking/outputs/review_copy.csv 另存，勿覆盖已填写的文件。
+
+### 审核后评估
+
+[开发集 v3、冻结配置、40 题保留集结果和验收步骤](REVIEWED.md)。前文的待审与保留状态是相应阶段的历史记录。

@@ -9,6 +9,8 @@ from evidencebase.evaluation.ranking import source_scores, summarize
 
 GROUPS = {
     "dev": ("engineering_dev_v2", ("engineering_v2", "phase31_auto", "phase31_decompose", "phase31_adaptive")),
+    "reviewed": ("engineering_dev_v3", ("dev_original", "dev_decompose", "dev_adaptive")),
+    "holdout": ("engineering_test", ("test_original", "test_decompose", "test_adaptive")),
     "legacy": ("questions", ("regression", "auto")),
 }
 
@@ -41,8 +43,8 @@ def load_group(group):
         if (report["config"] != config or report["top_k"] != 5 or report["rrf_k"] != first["rrf_k"]
                 or [c["id"] for c in report["cases"]] != list(questions)):
             raise ValueError(f"{file} 的题序、语料、模型或检索参数不一致。")
-        adaptive = file == "phase31_adaptive"
-        if group == "dev":
+        adaptive = file.endswith("_adaptive")
+        if group != "legacy":
             rank = first["rerank"]
             model = report["reranker"] if adaptive else report["rerank"]["model"]
             limit = report["candidate_limit"] if adaptive else report["rerank"]["candidate_limit"]

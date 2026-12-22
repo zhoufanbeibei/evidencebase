@@ -1,0 +1,1702 @@
+{
+  "config": {
+    "embedding": "text-embedding-v4",
+    "questions_sha256": "3bf5f49382575b4134ea8b7f8e4ffe9bcc052eb4d1f7ec9f200d66db88a09b2f",
+    "chunks_sha256": "9a5bcb4b548ca9aa8702977cb5b42b9ab351fe433244b1868ac8e0b537fac98e"
+  },
+  "reranker": "qwen3-rerank",
+  "top_k": 5,
+  "candidate_limit": 10,
+  "rrf_k": 60,
+  "rerank_calls": 11,
+  "embedding_tokens": 1514,
+  "rerank_tokens": 34832,
+  "mean_ms": 267.7744628612085,
+  "scores": {
+    "baseline": {
+      "scored": 35,
+      "hit_at_k": 0.9714285714285714,
+      "recall_at_k": 0.9285714285714286,
+      "precision_at_k": 0.2571428571428572,
+      "ndcg_at_k": 0.8856290044007437,
+      "all_sources": 0.8857142857142857,
+      "mrr": 0.9142857142857143
+    },
+    "adaptive": {
+      "scored": 35,
+      "hit_at_k": 0.9714285714285714,
+      "recall_at_k": 0.9285714285714286,
+      "precision_at_k": 0.2571428571428572,
+      "ndcg_at_k": 0.8633280785050329,
+      "all_sources": 0.8857142857142857,
+      "mrr": 0.8833333333333333
+    },
+    "protected": {
+      "scored": 35,
+      "hit_at_k": 0.9714285714285714,
+      "recall_at_k": 0.9285714285714286,
+      "precision_at_k": 0.2571428571428572,
+      "ndcg_at_k": 0.8633280785050329,
+      "all_sources": 0.8857142857142857,
+      "mrr": 0.8833333333333333
+    }
+  },
+  "cases": [
+    {
+      "id": "eng000",
+      "route": "dense",
+      "queries": [
+        "FastAPI 从哪个版本开始允许配置 separate_input_output_schemas？"
+      ],
+      "latency_ms": 281.00780001841486,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-4ab68a032ab83440-0006",
+        "fastapi-4ab68a032ab83440-0000",
+        "fastapi-4ab68a032ab83440-0005",
+        "fastapi-4ab68a032ab83440-0001",
+        "fastapi-4ab68a032ab83440-0004"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-4ab68a032ab83440-0006",
+        "fastapi-4ab68a032ab83440-0000",
+        "fastapi-4ab68a032ab83440-0005",
+        "fastapi-4ab68a032ab83440-0001",
+        "fastapi-4ab68a032ab83440-0004"
+      ]
+    },
+    {
+      "id": "eng001",
+      "route": "dense",
+      "queries": [
+        "FastAPI 从 0.95.0 版本开始新增支持并开始推荐使用哪一种类型注解写法来声明依赖等参数？"
+      ],
+      "latency_ms": 154.22939998097718,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-c7672386ae759bd6-0003",
+        "fastapi-dc0571d580ba925d-0005",
+        "fastapi-c7672386ae759bd6-0007",
+        "fastapi-dc0571d580ba925d-0009",
+        "fastapi-c7672386ae759bd6-0006"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-c7672386ae759bd6-0003",
+        "fastapi-dc0571d580ba925d-0005",
+        "fastapi-c7672386ae759bd6-0007",
+        "fastapi-dc0571d580ba925d-0009",
+        "fastapi-c7672386ae759bd6-0006"
+      ]
+    },
+    {
+      "id": "eng002",
+      "route": "dense",
+      "queries": [
+        "在 FastAPI 中，表单字段用 Pydantic 模型整体接收需要至少哪个版本？"
+      ],
+      "latency_ms": 120.08900003274903,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-aea4f04469545850-0000",
+        "fastapi-aea4f04469545850-0001",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-1fa63c53860dfe9c-0002",
+        "fastapi-65375f5ff08ae004-0006"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-aea4f04469545850-0000",
+        "fastapi-aea4f04469545850-0001",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-1fa63c53860dfe9c-0002",
+        "fastapi-65375f5ff08ae004-0006"
+      ]
+    },
+    {
+      "id": "eng003",
+      "route": "dense",
+      "queries": [
+        "FastAPI 表单模型拒绝未声明字段的支持是哪个版本加入的？"
+      ],
+      "latency_ms": 102.42070001550019,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-aea4f04469545850-0001",
+        "fastapi-aea4f04469545850-0000",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-aea4f04469545850-0004",
+        "fastapi-aea4f04469545850-0002"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-aea4f04469545850-0001",
+        "fastapi-aea4f04469545850-0000",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-aea4f04469545850-0004",
+        "fastapi-aea4f04469545850-0002"
+      ]
+    },
+    {
+      "id": "eng004",
+      "route": "rerank",
+      "queries": [
+        "在 FastAPI 项目中启用跨域支持时，除了使用 FastAPI 提供的中间件外，还可以从哪个模块导入 CORSMiddleware",
+        "生产环境中若用服务器上的一台程序统一接收加密的 HTTPS 请求、把解密后的 HTTP 请求转给 FastAPI 应用再把响应加密回传，这种服务器通常被称为什么"
+      ],
+      "latency_ms": 593.7417999957688,
+      "rerank_tokens": 3477,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-98eb7415261d50f5-0004",
+        "fastapi-1b46ab9d53508467-0008",
+        "fastapi-57ba9e7d2f639f50-0000",
+        "fastapi-1b46ab9d53508467-0002",
+        "fastapi-98eb7415261d50f5-0012"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-98eb7415261d50f5-0004",
+        "fastapi-1b46ab9d53508467-0008",
+        "fastapi-57ba9e7d2f639f50-0000",
+        "fastapi-1b46ab9d53508467-0002",
+        "fastapi-98eb7415261d50f5-0012"
+      ]
+    },
+    {
+      "id": "eng005",
+      "route": "rerank",
+      "queries": [
+        "在准备一份 FastAPI 团队分享稿时：第一步，查阅依赖测试相关文档，指出当测试期间不希望运行原始依赖及其子依赖、而只想在测试中提供替代依赖时，文档给出的做法标题是什么",
+        "第二步，查阅项目历史文档，指出 FastAPI 的历史在很大程度上是谁的历史。"
+      ],
+      "latency_ms": 581.9385999930091,
+      "rerank_tokens": 3164,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "fastapi-c2364da5e1166caa-0000",
+        "fastapi-c2364da5e1166caa-0002",
+        "fastapi-a414a2f838b1a32d-0010",
+        "fastapi-c2364da5e1166caa-0003"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "fastapi-c2364da5e1166caa-0000",
+        "fastapi-c2364da5e1166caa-0002",
+        "fastapi-a414a2f838b1a32d-0010",
+        "fastapi-c2364da5e1166caa-0003"
+      ]
+    },
+    {
+      "id": "eng006",
+      "route": "rerank",
+      "queries": [
+        "在规划 FastAPI 应用的生产部署时，同一台服务器上负责接收加密的 HTTPS 请求、把解密后的 HTTP 请求转交给应用的那个程序被称为什么",
+        "FastAPI 项目的历史在很大程度上是哪一部分的历史"
+      ],
+      "latency_ms": 554.368200013414,
+      "rerank_tokens": 2802,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-98eb7415261d50f5-0004",
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "fastapi-badcb4857822329c-0025",
+        "fastapi-a414a2f838b1a32d-0010",
+        "fastapi-bcb69b26ed03a0a2-0004"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-98eb7415261d50f5-0004",
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "fastapi-badcb4857822329c-0025",
+        "fastapi-a414a2f838b1a32d-0010",
+        "fastapi-bcb69b26ed03a0a2-0004"
+      ]
+    },
+    {
+      "id": "eng007",
+      "route": "rerank",
+      "queries": [
+        "为一个支持第三方账号登录的 FastAPI 项目做安全设计与接口测试时：先确认 Google 登录所采用的、建立在 OAuth2 之上的规范名称是什么",
+        "再确认编写测试用例时，TestClient 除 fastapi.testclient 外还可以直接从哪个模块导入"
+      ],
+      "latency_ms": 533.1524999928661,
+      "rerank_tokens": 3354,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6509209298071326,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6509209298071326,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-496505484404e408-0002",
+        "fastapi-726b6c39bbaac2eb-0001",
+        "fastapi-92b9a93963086183-0020",
+        "fastapi-ca04805426fc5ea9-0000",
+        "fastapi-ca04805426fc5ea9-0006"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6509209298071326,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-496505484404e408-0002",
+        "fastapi-726b6c39bbaac2eb-0001",
+        "fastapi-92b9a93963086183-0020",
+        "fastapi-ca04805426fc5ea9-0000",
+        "fastapi-b2607322384554ee-0004"
+      ]
+    },
+    {
+      "id": "eng008",
+      "route": "rerank",
+      "queries": [
+        "FastAPI 项目的历史在很大程度上是谁的历史",
+        "另外在手动部署 FastAPI 应用时，若不用安装后自带的 fastapi run 启动方式，而改用 uv 手动安装 Uvicorn 这个 ASGI 服务器，应执行哪条命令"
+      ],
+      "latency_ms": 529.8361000022851,
+      "rerank_tokens": 3148,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "fastapi-34b5853ca9872535-0007",
+        "fastapi-34b5853ca9872535-0004",
+        "fastapi-34b5853ca9872535-0006",
+        "fastapi-a414a2f838b1a32d-0001"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-d64d75bdaf65ccf4-0000",
+        "fastapi-34b5853ca9872535-0007",
+        "fastapi-34b5853ca9872535-0004",
+        "fastapi-34b5853ca9872535-0006",
+        "fastapi-a414a2f838b1a32d-0010"
+      ]
+    },
+    {
+      "id": "eng009",
+      "route": "rerank",
+      "queries": [
+        "在 FastAPI 中同时声明多个 body 参数时，如果想再额外增加一个可选的查询参数而不显式使用 Query，可以直接写的参数声明语句是什么",
+        "该接口上线后需要允许浏览器跨域调用，CORS 中间件判定“简单请求”所依据的请求头是哪一个"
+      ],
+      "latency_ms": 536.973400041461,
+      "rerank_tokens": 3030,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8772153153380493,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8772153153380493,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-a88cf9a7c49fc12d-0004",
+        "fastapi-a88cf9a7c49fc12d-0000",
+        "fastapi-a88cf9a7c49fc12d-0007",
+        "fastapi-1b46ab9d53508467-0005",
+        "fastapi-1b46ab9d53508467-0003"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8772153153380493,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-a88cf9a7c49fc12d-0004",
+        "fastapi-a88cf9a7c49fc12d-0000",
+        "fastapi-a88cf9a7c49fc12d-0007",
+        "fastapi-1b46ab9d53508467-0005",
+        "fastapi-1b46ab9d53508467-0006"
+      ]
+    },
+    {
+      "id": "eng010",
+      "route": "rerank",
+      "queries": [
+        "在 FastAPI 安全教程中，上一章已让路径操作函数拿到 token 字符串，接下来要先定义 Pydantic 用户模型，再新建哪个依赖来返回当前用户",
+        "若想让该项目的接口文档关闭语法高亮，应在创建 FastAPI() 应用对象时传入哪个参数来传递这些配置"
+      ],
+      "latency_ms": 578.038000036031,
+      "rerank_tokens": 3418,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-967634d5c083980f-0000",
+        "fastapi-967634d5c083980f-0001",
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-967634d5c083980f-0002",
+        "fastapi-86bbec388e420543-0009"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-967634d5c083980f-0000",
+        "fastapi-967634d5c083980f-0001",
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-967634d5c083980f-0002",
+        "fastapi-86bbec388e420543-0009"
+      ]
+    },
+    {
+      "id": "eng011",
+      "route": "rerank",
+      "queries": [
+        "手动部署 FastAPI 项目时，若要额外安装带标准依赖的 Uvicorn 作为 ASGI 服务器，应执行哪条命令",
+        "如果该项目还需要在某个路径下挂载 WSGI（Flask）应用，原先从 fastapi.middleware.wsgi 导入 WSGIMiddleware 的方式已被弃用，现在应该改为从哪个包导入"
+      ],
+      "latency_ms": 582.0674999849871,
+      "rerank_tokens": 3424,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-bdd03da2050601fe-0001",
+        "fastapi-34b5853ca9872535-0007",
+        "fastapi-bdd03da2050601fe-0000",
+        "fastapi-34b5853ca9872535-0006",
+        "fastapi-34b5853ca9872535-0004"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-bdd03da2050601fe-0001",
+        "fastapi-34b5853ca9872535-0007",
+        "fastapi-bdd03da2050601fe-0000",
+        "fastapi-34b5853ca9872535-0006",
+        "fastapi-34b5853ca9872535-0004"
+      ]
+    },
+    {
+      "id": "eng012",
+      "route": "dense",
+      "queries": [
+        "在接口规范与认证规范的处理方式上，FastAPI 对含默认值的 Pydantic 模型会在生成的 OpenAPI 中产生几套 JSON Schema，而 OpenID Connect 又是在哪一个规范的基础上扩展制定的？"
+      ],
+      "latency_ms": 125.16340002184734,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.38685280723454163,
+        "all_sources": 0
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "adaptive_chunks": [
+        "fastapi-726b6c39bbaac2eb-0003",
+        "fastapi-e81db0900884e749-0002",
+        "fastapi-496505484404e408-0004",
+        "fastapi-108541048b4c8475-0000",
+        "fastapi-58f027be180a7e25-0005"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "protected_chunks": [
+        "fastapi-726b6c39bbaac2eb-0003",
+        "fastapi-e81db0900884e749-0002",
+        "fastapi-496505484404e408-0004",
+        "fastapi-108541048b4c8475-0000",
+        "fastapi-58f027be180a7e25-0005"
+      ]
+    },
+    {
+      "id": "eng013",
+      "route": "rerank",
+      "queries": [
+        "在 FastAPI 中，表单请求使用可选的联合模型时，是靠哪个字段来决定用哪个模型校验数据",
+        "而若要自定义 Swagger UI 的行为，又是通过哪个参数把配置项传入的"
+      ],
+      "latency_ms": 531.0190999880433,
+      "rerank_tokens": 2919,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-8f625843ad5dc716-0002",
+        "fastapi-aea4f04469545850-0004",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-aea4f04469545850-0002"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.9197207891481876,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-8f625843ad5dc716-0002",
+        "fastapi-aea4f04469545850-0004",
+        "fastapi-aea4f04469545850-0006",
+        "fastapi-8f625843ad5dc716-0004"
+      ]
+    },
+    {
+      "id": "eng014",
+      "route": "rerank",
+      "queries": [
+        "在 FastAPI 的文档中，WebSocketDisconnect、WebSocketState 这类附加类是由哪个库直接提供的",
+        "而 OpenID Connect 这一附加规范又是在哪个规范的基础上扩展出来的"
+      ],
+      "latency_ms": 509.0722999884747,
+      "rerank_tokens": 2907,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8772153153380493,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8772153153380493,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-4f631122f248d063-0002",
+        "fastapi-4f631122f248d063-0001",
+        "fastapi-6cb1b67d90e4d935-0007",
+        "fastapi-726b6c39bbaac2eb-0002",
+        "fastapi-726b6c39bbaac2eb-0005"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8772153153380493,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-4f631122f248d063-0002",
+        "fastapi-4f631122f248d063-0001",
+        "fastapi-6cb1b67d90e4d935-0007",
+        "fastapi-726b6c39bbaac2eb-0002",
+        "fastapi-726b6c39bbaac2eb-0005"
+      ]
+    },
+    {
+      "id": "eng015",
+      "route": "dense",
+      "queries": [
+        "在让 FastAPI 应用跑起来并支持浏览器前端调用的过程中，uv 对虚拟环境采取什么处理方式，而后端面对跨源请求又必须准备什么？"
+      ],
+      "latency_ms": 100.7798999780789,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "adaptive_chunks": [
+        "fastapi-8fbd2f0ebc98bda3-0000",
+        "fastapi-8fbd2f0ebc98bda3-0001",
+        "fastapi-bcb69b26ed03a0a2-0009",
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "fastapi-1bcaa1ea24df371c-0005"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "protected_chunks": [
+        "fastapi-8fbd2f0ebc98bda3-0000",
+        "fastapi-8fbd2f0ebc98bda3-0001",
+        "fastapi-bcb69b26ed03a0a2-0009",
+        "all-in-rag-dc93cc0a34492f81-0000",
+        "fastapi-1bcaa1ea24df371c-0005"
+      ]
+    },
+    {
+      "id": "eng016",
+      "route": "rerank",
+      "queries": [
+        "FastAPI 文档的“Technical Details”提示块分别给出了两种替代做法：在自定义响应中，声明什么可以不经过 JSONResponse 类而直接序列化数据获得最佳性能",
+        "在编写测试时，测试客户端除了 fastapi.testclient 之外还可以从哪个模块导入"
+      ],
+      "latency_ms": 559.8742000292987,
+      "rerank_tokens": 3189,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8772153153380493,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8772153153380493,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-9cba0eef06c231b7-0008",
+        "fastapi-9cba0eef06c231b7-0002",
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "fastapi-ca04805426fc5ea9-0000",
+        "fastapi-b2607322384554ee-0002"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.8772153153380493,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-9cba0eef06c231b7-0008",
+        "fastapi-9cba0eef06c231b7-0002",
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "fastapi-ca04805426fc5ea9-0000",
+        "fastapi-b2607322384554ee-0002"
+      ]
+    },
+    {
+      "id": "eng017",
+      "route": "dense",
+      "queries": [
+        "在响应处理方面，FastAPI 对 datetime.timedelta 类型的值以什么形式输出，而对通过 Response 参数声明的临时响应对象又要从中提取什么内容？"
+      ],
+      "latency_ms": 109.62689999723807,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 0.6131471927654584,
+        "all_sources": 0
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg_at_k": 0.3065735963827292,
+        "all_sources": 0
+      },
+      "adaptive_chunks": [
+        "fastapi-68e6cdad0b2c418f-0002",
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-9cba0eef06c231b7-0007",
+        "fastapi-68e6cdad0b2c418f-0001"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg_at_k": 0.3065735963827292,
+        "all_sources": 0
+      },
+      "protected_chunks": [
+        "fastapi-68e6cdad0b2c418f-0002",
+        "fastapi-a52ed83bfa60e0e5-0001",
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-9cba0eef06c231b7-0007",
+        "fastapi-68e6cdad0b2c418f-0001"
+      ]
+    },
+    {
+      "id": "eng018",
+      "route": "dense",
+      "queries": [
+        "在 FastAPI 中通过路径挂载 WSGI（如 Flask）应用时，原先从 fastapi.middleware.wsgi 导入的 WSGIMiddleware 已被弃用，官方建议改为使用哪个包来导入 WSGIMiddleware？"
+      ],
+      "latency_ms": 384.5733999623917,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-bdd03da2050601fe-0001",
+        "fastapi-bdd03da2050601fe-0000",
+        "fastapi-19ea9b83323d9080-0001",
+        "fastapi-1b46ab9d53508467-0008",
+        "fastapi-57ba9e7d2f639f50-0000"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-bdd03da2050601fe-0001",
+        "fastapi-bdd03da2050601fe-0000",
+        "fastapi-19ea9b83323d9080-0001",
+        "fastapi-1b46ab9d53508467-0008",
+        "fastapi-57ba9e7d2f639f50-0000"
+      ]
+    },
+    {
+      "id": "eng019",
+      "route": "dense",
+      "queries": [
+        "在 FastAPI 中自定义 Swagger UI 的各项参数时，创建 FastAPI() 应用对象或调用 get_swagger_ui_html() 需要传入哪个参数名？"
+      ],
+      "latency_ms": 113.73320000711828,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-8f625843ad5dc716-0002",
+        "fastapi-8f625843ad5dc716-0003",
+        "fastapi-741b012421f9db95-0002",
+        "fastapi-741b012421f9db95-0009"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-8f625843ad5dc716-0000",
+        "fastapi-8f625843ad5dc716-0002",
+        "fastapi-8f625843ad5dc716-0003",
+        "fastapi-741b012421f9db95-0002",
+        "fastapi-741b012421f9db95-0009"
+      ]
+    },
+    {
+      "id": "eng020",
+      "route": "dense",
+      "queries": [
+        "FastAPI 官方在 Bluesky 平台上使用的账号名称是什么？"
+      ],
+      "latency_ms": 111.34659999515861,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-0fd864643121ba53-0008",
+        "fastapi-8486293a3fb1f9cc-0002",
+        "fastapi-8486293a3fb1f9cc-0000",
+        "fastapi-0fd864643121ba53-0011",
+        "fastapi-a414a2f838b1a32d-0001"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-0fd864643121ba53-0008",
+        "fastapi-8486293a3fb1f9cc-0002",
+        "fastapi-8486293a3fb1f9cc-0000",
+        "fastapi-0fd864643121ba53-0011",
+        "fastapi-a414a2f838b1a32d-0001"
+      ]
+    },
+    {
+      "id": "eng021",
+      "route": "dense",
+      "queries": [
+        "在 FastAPI 中，路径 /items/{item_id} 的路径参数 item_id 应该是什么数据类型？"
+      ],
+      "latency_ms": 120.41770003270358,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_k": 0.0,
+        "all_sources": 0
+      },
+      "adaptive": {
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_k": 0.0,
+        "all_sources": 0
+      },
+      "adaptive_chunks": [
+        "fastapi-f6ff428f4af2a559-0002",
+        "fastapi-43ba58c42d0a363b-0003",
+        "fastapi-f6ff428f4af2a559-0001",
+        "fastapi-8a1c44f20e1e937c-0002",
+        "fastapi-a6c2a30dd45b95f0-0002"
+      ],
+      "protected": {
+        "hit_at_k": 0,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "reciprocal_rank": 0,
+        "ndcg_at_k": 0.0,
+        "all_sources": 0
+      },
+      "protected_chunks": [
+        "fastapi-f6ff428f4af2a559-0002",
+        "fastapi-43ba58c42d0a363b-0003",
+        "fastapi-f6ff428f4af2a559-0001",
+        "fastapi-8a1c44f20e1e937c-0002",
+        "fastapi-a6c2a30dd45b95f0-0002"
+      ]
+    },
+    {
+      "id": "eng022",
+      "route": "dense",
+      "queries": [
+        "在FastAPI的OAuth2与JWT登录教程中，为了避免用户ID冲突，示例里建议给JWT的`sub`键值加上用户名前缀，此时`sub`的值可以写成什么？"
+      ],
+      "latency_ms": 113.93679998582229,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-94f246071faf0d33-0011",
+        "fastapi-94f246071faf0d33-0009",
+        "fastapi-92b9a93963086183-0012",
+        "fastapi-94f246071faf0d33-0010",
+        "fastapi-496505484404e408-0000"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-94f246071faf0d33-0011",
+        "fastapi-94f246071faf0d33-0009",
+        "fastapi-92b9a93963086183-0012",
+        "fastapi-94f246071faf0d33-0010",
+        "fastapi-496505484404e408-0000"
+      ]
+    },
+    {
+      "id": "eng023",
+      "route": "dense",
+      "queries": [
+        "在 FastAPI 的路径操作函数中，若要在响应里设置自定义响应头，需要声明哪种类型的参数？"
+      ],
+      "latency_ms": 127.47870001476258,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-f85d4bf6437d3448-0001",
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-dbf0ee86e2a6591a-0001",
+        "fastapi-a83714d887ac00da-0001"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-a83714d887ac00da-0000",
+        "fastapi-f85d4bf6437d3448-0001",
+        "fastapi-ae99fa6bc737c809-0000",
+        "fastapi-dbf0ee86e2a6591a-0001",
+        "fastapi-a83714d887ac00da-0001"
+      ]
+    },
+    {
+      "id": "eng024",
+      "route": "dense",
+      "queries": [
+        "在将已有 Pydantic 模型的数据解包用于构造 UserInDB 时，额外传入的那个关键字参数名是什么？"
+      ],
+      "latency_ms": 112.1166999801062,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "fastapi-58f027be180a7e25-0003",
+        "fastapi-58f027be180a7e25-0002",
+        "fastapi-58f027be180a7e25-0004",
+        "fastapi-370651ad61c86cb3-0011",
+        "fastapi-58f027be180a7e25-0001"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "fastapi-58f027be180a7e25-0003",
+        "fastapi-58f027be180a7e25-0002",
+        "fastapi-58f027be180a7e25-0004",
+        "fastapi-370651ad61c86cb3-0011",
+        "fastapi-58f027be180a7e25-0001"
+      ]
+    },
+    {
+      "id": "eng025",
+      "route": "dense",
+      "queries": [
+        "在 Pydantic 的校验错误详情中，loc 列表的第一项代表什么内容？"
+      ],
+      "latency_ms": 100.51060002297163,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-6ae390d6c7eac33f-0015",
+        "pydantic-6ae390d6c7eac33f-0003",
+        "pydantic-6ae390d6c7eac33f-0006",
+        "pydantic-6ae390d6c7eac33f-0004",
+        "pydantic-6ae390d6c7eac33f-0018"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-6ae390d6c7eac33f-0015",
+        "pydantic-6ae390d6c7eac33f-0003",
+        "pydantic-6ae390d6c7eac33f-0006",
+        "pydantic-6ae390d6c7eac33f-0004",
+        "pydantic-6ae390d6c7eac33f-0018"
+      ]
+    },
+    {
+      "id": "eng026",
+      "route": "dense",
+      "queries": [
+        "在 Pydantic 中定义模型时，元类会分析模型主体，把已定义的注解收集起来构建模型字段，这些字段最终存放在哪个属性中？"
+      ],
+      "latency_ms": 135.32750000013039,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-ee5e61e684cebea8-0001",
+        "pydantic-e17ab58e36e40d79-0000",
+        "pydantic-8d8cc811f2c3674e-0007",
+        "pydantic-b99d7f6050e48bd5-0004",
+        "pydantic-8d8cc811f2c3674e-0001"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-ee5e61e684cebea8-0001",
+        "pydantic-e17ab58e36e40d79-0000",
+        "pydantic-8d8cc811f2c3674e-0007",
+        "pydantic-b99d7f6050e48bd5-0004",
+        "pydantic-8d8cc811f2c3674e-0001"
+      ]
+    },
+    {
+      "id": "eng027",
+      "route": "dense",
+      "queries": [
+        "在 Pydantic 与 Logfire 集成中，若要监控模型校验失败，应在定义或导入这些模型之前调用哪个函数进行插桩？"
+      ],
+      "latency_ms": 108.13060001237318,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-0e03a20c50e0471b-0000",
+        "pydantic-f1cc879932f59329-0000",
+        "pydantic-f1cc879932f59329-0001",
+        "pydantic-f1cc879932f59329-0003",
+        "pydantic-0e03a20c50e0471b-0005"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-0e03a20c50e0471b-0000",
+        "pydantic-f1cc879932f59329-0000",
+        "pydantic-f1cc879932f59329-0001",
+        "pydantic-f1cc879932f59329-0003",
+        "pydantic-0e03a20c50e0471b-0005"
+      ]
+    },
+    {
+      "id": "eng028",
+      "route": "dense",
+      "queries": [
+        "在 mypy 配置文件中，用来设置 Pydantic mypy 插件各项严格性选项（如 init_typed、warn_required_dynamic_aliases）的配置段落名称是什么？"
+      ],
+      "latency_ms": 176.99199996422976,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-5b852a658564cc84-0007",
+        "pydantic-5b852a658564cc84-0010",
+        "pydantic-5b852a658564cc84-0008",
+        "pydantic-5b852a658564cc84-0003",
+        "pydantic-5b852a658564cc84-0004"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-5b852a658564cc84-0007",
+        "pydantic-5b852a658564cc84-0010",
+        "pydantic-5b852a658564cc84-0008",
+        "pydantic-5b852a658564cc84-0003",
+        "pydantic-5b852a658564cc84-0004"
+      ]
+    },
+    {
+      "id": "eng029",
+      "route": "dense",
+      "queries": [
+        "Pydantic 在大多数公共类上实现哪个方法，从而与 python-devtools 的 `debug()` 工具集成？"
+      ],
+      "latency_ms": 110.28490000171587,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-bb98baed6d6634c6-0000",
+        "pydantic-bb98baed6d6634c6-0001",
+        "pydantic-1afd84298fa1594f-0009",
+        "pydantic-b4d68dc855d0f947-0006",
+        "pydantic-cee3fb0be5eeb423-0043"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-bb98baed6d6634c6-0000",
+        "pydantic-bb98baed6d6634c6-0001",
+        "pydantic-1afd84298fa1594f-0009",
+        "pydantic-b4d68dc855d0f947-0006",
+        "pydantic-cee3fb0be5eeb423-0043"
+      ]
+    },
+    {
+      "id": "eng030",
+      "route": "dense",
+      "queries": [
+        "在 Pydantic 中，当传入的字符串长度超过字段 `max_length` 约束时，`ValidationError` 中对应错误的 type 值是什么？"
+      ],
+      "latency_ms": 107.86320001352578,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-fbe31c45747e9b94-0055",
+        "pydantic-fbe31c45747e9b94-0056",
+        "pydantic-fbe31c45747e9b94-0062",
+        "pydantic-fbe31c45747e9b94-0034",
+        "pydantic-fbe31c45747e9b94-0004"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-fbe31c45747e9b94-0055",
+        "pydantic-fbe31c45747e9b94-0056",
+        "pydantic-fbe31c45747e9b94-0062",
+        "pydantic-fbe31c45747e9b94-0034",
+        "pydantic-fbe31c45747e9b94-0004"
+      ]
+    },
+    {
+      "id": "eng031",
+      "route": "dense",
+      "queries": [
+        "Pydantic 中用于开启部分校验、允许输入数据不完整的参数名称是什么？"
+      ],
+      "latency_ms": 108.89259999385104,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-72b819cb97851fb7-0016",
+        "pydantic-8d8cc811f2c3674e-0023",
+        "pydantic-72b819cb97851fb7-0011",
+        "pydantic-09859bcc5d3bd8d0-0006",
+        "pydantic-72b819cb97851fb7-0010"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-72b819cb97851fb7-0016",
+        "pydantic-8d8cc811f2c3674e-0023",
+        "pydantic-72b819cb97851fb7-0011",
+        "pydantic-09859bcc5d3bd8d0-0006",
+        "pydantic-72b819cb97851fb7-0010"
+      ]
+    },
+    {
+      "id": "eng032",
+      "route": "dense",
+      "queries": [
+        "在 IDE 中编写 Pydantic 模型时，调用带 validation_alias 参数的构造函数没有参数签名提示，模型字段也无法跳转定义和自动补全，应安装哪个工具来修复？"
+      ],
+      "latency_ms": 104.3564000283368,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-9201ee7e8d173a02-0000",
+        "pydantic-7c6c6b9f43db638d-0000",
+        "pydantic-f36e63ffa40b3485-0000",
+        "pydantic-f36e63ffa40b3485-0005",
+        "pydantic-5b852a658564cc84-0010"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-9201ee7e8d173a02-0000",
+        "pydantic-7c6c6b9f43db638d-0000",
+        "pydantic-f36e63ffa40b3485-0000",
+        "pydantic-f36e63ffa40b3485-0005",
+        "pydantic-5b852a658564cc84-0010"
+      ]
+    },
+    {
+      "id": "eng033",
+      "route": "dense",
+      "queries": [
+        "用 Pydantic 校验接口收到的 JSON 字符串时，先调用 json.loads 再走普通校验流程，既拖慢解析速度又难以定制错误提示，应该改用模型的哪个内置方法直接对 JSON 数据做校验？"
+      ],
+      "latency_ms": 137.9836000269279,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.5,
+        "ndcg_at_k": 0.6309297535714575,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg_at_k": 0.5,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-c6bfeba04fa65e00-0014",
+        "pydantic-6f2c2ee7a088cc3d-0003",
+        "pydantic-8cd5050dd67a7443-0002",
+        "pydantic-8cd5050dd67a7443-0000",
+        "pydantic-cee3fb0be5eeb423-0028"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.3333333333333333,
+        "ndcg_at_k": 0.5,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-c6bfeba04fa65e00-0014",
+        "pydantic-6f2c2ee7a088cc3d-0003",
+        "pydantic-8cd5050dd67a7443-0002",
+        "pydantic-8cd5050dd67a7443-0000",
+        "pydantic-cee3fb0be5eeb423-0028"
+      ]
+    },
+    {
+      "id": "eng034",
+      "route": "dense",
+      "queries": [
+        "用 mkdocstrings 在 mkdocs.yml 中生成 pydantic.BaseModel 的 API 页面时，发现文档里既没有列出 __init__，成员顺序也无法按需要排列，应该在配置里怎么修正？"
+      ],
+      "latency_ms": 114.76289998972788,
+      "rerank_tokens": 0,
+      "baseline": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "ndcg_at_k": 1.0,
+        "all_sources": 1
+      },
+      "adaptive": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.25,
+        "ndcg_at_k": 0.43067655807339306,
+        "all_sources": 1
+      },
+      "adaptive_chunks": [
+        "pydantic-f297baea6d277e7d-0000",
+        "pydantic-f297baea6d277e7d-0001",
+        "pydantic-f297baea6d277e7d-0002",
+        "pydantic-e17ab58e36e40d79-0002",
+        "pydantic-e17ab58e36e40d79-0001"
+      ],
+      "protected": {
+        "hit_at_k": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "reciprocal_rank": 0.25,
+        "ndcg_at_k": 0.43067655807339306,
+        "all_sources": 1
+      },
+      "protected_chunks": [
+        "pydantic-f297baea6d277e7d-0000",
+        "pydantic-f297baea6d277e7d-0001",
+        "pydantic-f297baea6d277e7d-0002",
+        "pydantic-e17ab58e36e40d79-0002",
+        "pydantic-e17ab58e36e40d79-0001"
+      ]
+    }
+  ]
+}
